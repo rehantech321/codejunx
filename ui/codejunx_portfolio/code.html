@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio | CodeJunx Laboratory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#dee3e6",
+                    "on-primary-container": "#00424f",
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "on-tertiary-fixed": "#2d1600",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "tertiary": "#ffb873",
+                    "secondary": "#ddb7ff",
+                    "tertiary-fixed": "#ffdcbf",
+                    "surface-dim": "#0e1416",
+                    "surface-tint": "#4cd7f6",
+                    "secondary-container": "#6f00be",
+                    "secondary-fixed": "#f0dbff",
+                    "on-secondary": "#490080",
+                    "surface-container-highest": "#303638",
+                    "on-tertiary-fixed-variant": "#6a3b00",
+                    "on-primary-fixed-variant": "#004e5c",
+                    "surface-bright": "#343a3c",
+                    "on-background": "#dee3e6",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-high": "#252b2d",
+                    "inverse-primary": "#00687a",
+                    "tertiary-container": "#e89337",
+                    "primary-container": "#06b6d4",
+                    "on-error": "#690005",
+                    "surface": "#0e1416",
+                    "on-tertiary-container": "#5b3200",
+                    "primary-fixed": "#acedff",
+                    "on-primary-fixed": "#001f26",
+                    "on-secondary-container": "#d6a9ff",
+                    "background": "#0e1416",
+                    "primary": "#4cd7f6",
+                    "surface-variant": "#303638",
+                    "inverse-surface": "#dee3e6",
+                    "error": "#ffb4ab",
+                    "outline-variant": "#3d494c",
+                    "inverse-on-surface": "#2b3133",
+                    "on-tertiary": "#4b2800",
+                    "tertiary-fixed-dim": "#ffb873",
+                    "outline": "#869397",
+                    "primary-fixed-dim": "#4cd7f6",
+                    "surface-container-lowest": "#090f11",
+                    "error-container": "#93000a",
+                    "on-primary": "#003640",
+                    "surface-container": "#1b2122",
+                    "surface-container-low": "#171d1e",
+                    "on-surface-variant": "#bcc9cd",
+                    "on-secondary-fixed": "#2c0051"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "48px",
+                    "margin": "32px",
+                    "base": "4px",
+                    "sm": "16px",
+                    "xl": "80px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "xs": "8px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"],
+                    "headline-xl": ["Space Grotesk"],
+                    "body-md": ["Inter"],
+                    "label-mono": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(48, 54, 56, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="bg-zinc-950/70 backdrop-blur-xl font-space-grotesk tracking-tight docked full-width top-0 sticky z-50 border-b border-white/10 shadow-[0_0_20px_rgba(6,182,212,0.05)]">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-bold tracking-tighter text-cyan-500 uppercase italic">CodeJunx</div>
+<div class="hidden md:flex items-center gap-xs">
+<a class="text-zinc-400 hover:text-white transition-colors px-4 py-2 text-label-mono" href="#">Home</a>
+<a class="text-zinc-400 hover:text-white transition-colors px-4 py-2 text-label-mono" href="#">Services</a>
+<a class="text-cyan-400 border-b-2 border-cyan-500 pb-1 px-4 py-2 text-label-mono" href="#">Portfolio</a>
+<a class="text-zinc-400 hover:text-white transition-colors px-4 py-2 text-label-mono" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-cyan-500 cursor-pointer hover:bg-white/5 p-2 rounded transition-all duration-300">terminal</span>
+<button class="bg-cyan-500 text-on-primary-container font-label-mono px-6 py-2 uppercase tracking-widest active:scale-95 duration-200">Hire Us</button>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-6 py-xl">
+<!-- Header Section -->
+<header class="mb-xl">
+<h1 class="font-headline-xl text-white mb-sm">Selected Works</h1>
+<p class="font-body-lg text-on-surface-variant max-w-2xl">
+                A gallery of architectural excellence. Explore how we transform complex business logic into high-performance digital ecosystems.
+            </p>
+</header>
+<!-- Gallery & Filter Layout -->
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Industry Filter Sidebar -->
+<aside class="w-full lg:w-64 flex-shrink-0">
+<div class="sticky top-md">
+<h3 class="font-label-mono text-cyan-500 uppercase mb-md border-l-2 border-cyan-500 pl-4">Industry</h3>
+<div class="flex flex-col gap-xs">
+<button class="flex items-center justify-between text-left px-4 py-2 glass-card border-cyan-500/50 text-white font-medium">
+                            All Projects <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+<button class="flex items-center justify-between text-left px-4 py-2 text-zinc-500 hover:text-cyan-400 hover:bg-white/5 transition-all">
+                            FinTech <span class="material-symbols-outlined text-sm opacity-0">chevron_right</span>
+</button>
+<button class="flex items-center justify-between text-left px-4 py-2 text-zinc-500 hover:text-cyan-400 hover:bg-white/5 transition-all">
+                            HealthTech <span class="material-symbols-outlined text-sm opacity-0">chevron_right</span>
+</button>
+<button class="flex items-center justify-between text-left px-4 py-2 text-zinc-500 hover:text-cyan-400 hover:bg-white/5 transition-all">
+                            Web3 / Crypto <span class="material-symbols-outlined text-sm opacity-0">chevron_right</span>
+</button>
+<button class="flex items-center justify-between text-left px-4 py-2 text-zinc-500 hover:text-cyan-400 hover:bg-white/5 transition-all">
+                            SaaS Systems <span class="material-symbols-outlined text-sm opacity-0">chevron_right</span>
+</button>
+<button class="flex items-center justify-between text-left px-4 py-2 text-zinc-500 hover:text-cyan-400 hover:bg-white/5 transition-all">
+                            E-Commerce <span class="material-symbols-outlined text-sm opacity-0">chevron_right</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Project Grid -->
+<div class="flex-grow">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Project 1 -->
+<div class="glass-card group overflow-hidden transition-all duration-300 hover:border-cyan-500/50">
+<div class="aspect-video relative overflow-hidden">
+<img alt="Fintech Dashboard" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Modern dark fintech dashboard mockup on a computer screen with neon cyan data visualizations and charts in a high-tech office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYf8wBOYhfb20xV-ZFxV1GokeiKytLXQPZx-VT1yhAAq9Umb-ujV4ru5wZETELr1dpTTKsFdg3Tg2-tv9Qp8Um-gDTGBCjdgqrG9tTDW21ocOcaNpPvkF3IQhxEU9T_CPMuI0PXEWE-ZM77lioFaGbwLLh-hSbF2wBYaa7IJdIZpJuCPAuuhmXDFQHl2yuFLFTn-cGCtF6zkKPjCU2gSIMgv6rNw3GeeoN58gUukoDOoy-P20zNEelubrovu812wW8jVnfq6Li2hw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-80"></div>
+</div>
+<div class="p-md">
+<div class="flex gap-xs mb-sm">
+<span class="text-[10px] font-label-mono bg-secondary-container/20 text-secondary border border-secondary/20 px-2 py-0.5 uppercase">FinTech</span>
+<span class="text-[10px] font-label-mono bg-white/5 text-zinc-400 border border-white/10 px-2 py-0.5 uppercase">Enterprise</span>
+</div>
+<h3 class="font-headline-md text-white mb-xs">Aura Capital Engine</h3>
+<p class="font-body-md text-on-surface-variant mb-md">
+                                Built a real-time risk assessment engine processing 50k transactions per second. Reduced latency by 40% through custom database sharding.
+                            </p>
+<div class="flex flex-wrap gap-xs">
+<span class="font-label-mono text-xs text-cyan-400">React</span>
+<span class="text-zinc-600">•</span>
+<span class="font-label-mono text-xs text-cyan-400">Go</span>
+<span class="text-zinc-600">•</span>
+<span class="font-label-mono text-xs text-cyan-400">Kubernetes</span>
+<span class="text-zinc-600">•</span>
+<span class="font-label-mono text-xs text-cyan-400">Kafka</span>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="glass-card group overflow-hidden transition-all duration-300 hover:border-cyan-500/50">
+<div class="aspect-video relative overflow-hidden">
+<img alt="Cloud Infrastructure" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Abstract visualization of digital cloud infrastructure with glowing nodes and interconnected data paths in deep blue and purple" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_DesTKy6dMioTqbyxw8Dsn6oxBjnlEmRzDfOquh176OeMTCUmlQr5Rymtl0GbGulWtrlGunY-YUgdPYc7ecTGG0EK1WeCZt559eM1CiydDrVeiwIHV6AKjpVZaylgf_LVG5pf3vMiyAO5PDjCQx6mLNVADAe52P46p0mi4I23J-jr4XhUPzG9fAqt4QzBBfERlAfjaHKcMEfRlSJaZXSoekH0Hm83A40ongk2HsCCCCAUCvTdJQ_G0yFhHc7RcRYEQf3ATd_nMkE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-80"></div>
+</div>
+<div class="p-md">
+<div class="flex gap-xs mb-sm">
+<span class="text-[10px] font-label-mono bg-secondary-container/20 text-secondary border border-secondary/20 px-2 py-0.5 uppercase">SaaS</span>
+<span class="text-[10px] font-label-mono bg-white/5 text-zinc-400 border border-white/10 px-2 py-0.5 uppercase">DevOps</span>
+</div>
+<h3 class="font-headline-md text-white mb-xs">Nebula CI/CD Shell</h3>
+<p class="font-body-md text-on-surface-variant mb-md">
+                                Developing an automated deployment pipeline for global edge nodes. Seamlessly integrates with existing cloud providers for zero-downtime releases.
+                            </p>
+<div class="flex flex-wrap gap-xs">
+<span class="font-label-mono text-xs text-cyan-400">Python</span>
+<span class="text-zinc-600">•</span>
+<span class="font-label-mono text-xs text-cyan-400">AWS</span>
+<span class="text-zinc-600">•</span>
+<span class="font-label-mono text-xs text-cyan-400">Terraform</span>
+<span class="text-zinc-600">•</span>
+<span class="font-label-mono text-xs text-cyan-400">Rust</span>
+</div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="glass-card group overflow-hidden transition-all duration-300 hover:border-cyan-500/50">
+<div class="aspect-video relative overflow-hidden">
+<img alt="Web3 Platform" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Stylized 3D rendering of blockchain blocks and cryptocurrency symbols floating in a dark futuristic void with cyan lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeTq_1-o3qsQFNA7oDmzG66FcrhahfVcy123fJuDNJq_KgIfzWHXY1O1gLcwT1SwYY9EakqAfUb4RHot9NvdHSUd_4QjbtBrzcTwgEa6vkf3DHyL6z3qEReu2sa--eXUOIq93-YhExOwu8IXP_thtoEm6QQeNQGPo_hc0ESTSvRW2HOOk20wcFJvCFiqJNaVYdMeJ1tFGfP4i22lrlUAItxnV1-lvEXe0PHnOqD4_DLoLRSFvRV86Y8mOyOxnVHWRtN-z8iJ10N00"/>
+<div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-80"></div>
+</div>
+<div class="p-md">
+<div class="flex gap-xs mb-sm">
+<span class="text-[10px] font-label-mono bg-secondary-container/20 text-secondary border border-secondary/20 px-2 py-0.5 uppercase">Web3</span>
+<span class="text-[10px] font-label-mono bg-white/5 text-zinc-400 border border-white/10 px-2 py-0.5 uppercase">Blockchain</span>
+</div>
+<h3 class="font-headline-md text-white mb-xs">Vertex DEX Protocol</h3>
+<p class="font-body-md text-on-surface-variant mb-md">
+                                Architected a decentralized exchange with optimized smart contracts. Achieved a 65% reduction in gas fees for end-users on Ethereum L2.
+                            </p>
+<div class="flex flex-wrap gap-xs">
+<span class="font-label-mono text-xs text-cyan-400">Solidity</span>
+<span class="text-zinc-600">•</span>
+<span class="font-label-mono text-xs text-cyan-400">TypeScript</span>
+<span class="text-zinc-600">•</span>
+<span class="font-label-mono text-xs text-cyan-400">Ethers.js</span>
+<span class="text-zinc-600">•</span>
+<span class="font-label-mono text-xs text-cyan-400">Graph Protocol</span>
+</div>
+</div>
+</div>
+<!-- Project 4 -->
+<div class="glass-card group overflow-hidden transition-all duration-300 hover:border-cyan-500/50">
+<div class="aspect-video relative overflow-hidden">
+<img alt="Healthtech App" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Minimalist smartphone mockup displaying a health tracking app with clean typography and soft medical blue accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa1T2Oni99WWQ9bU4X25G83JSeK5q4Uf1GSkHAS_ahUQj8HA7fzTMWfAkynln0m0PxD2F7NgJJhlgO7DSERmo7ygy5wSeTDYp2lZRKMVxQe00mXnfVvmfESUPVCB5mr21ckBL5ZGrKYzUgcDui5rT0a2dLAeewSQ98jpkzhE0thDq8J_uIPi4BfLp72sf1iaDyKR3zbwWP42E5ez1_U8BUGMs7fLaFZhNs3JH2YzvoWoEnw3YtwEwy98gwNYLb7N5ru0Z6cb3xldM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-80"></div>
+</div>
+<div class="p-md">
+<div class="flex gap-xs mb-sm">
+<span class="text-[10px] font-label-mono bg-secondary-container/20 text-secondary border border-secondary/20 px-2 py-0.5 uppercase">HealthTech</span>
+<span class="text-[10px] font-label-mono bg-white/5 text-zinc-400 border border-white/10 px-2 py-0.5 uppercase">Mobile</span>
+</div>
+<h3 class="font-headline-md text-white mb-xs">Pulse Portal V2</h3>
+<p class="font-body-md text-on-surface-variant mb-md">
+                                A HIPAA-compliant patient management system for private clinics. Includes AI-driven appointment scheduling and secure document sharing.
+                            </p>
+<div class="flex flex-wrap gap-xs">
+<span class="font-label-mono text-xs text-cyan-400">React Native</span>
+<span class="text-zinc-600">•</span>
+<span class="font-label-mono text-xs text-cyan-400">Node.js</span>
+<span class="text-zinc-600">•</span>
+<span class="font-label-mono text-xs text-cyan-400">PostgreSQL</span>
+<span class="text-zinc-600">•</span>
+<span class="font-label-mono text-xs text-cyan-400">OpenAI API</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination / Load More -->
+<div class="mt-xl flex justify-center">
+<button class="flex items-center gap-sm bg-transparent border border-white/10 px-8 py-4 font-label-mono uppercase tracking-widest hover:bg-white/5 hover:border-cyan-500/50 transition-all duration-300">
+                        Initialize More Projects <span class="material-symbols-outlined text-cyan-500">sync</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-zinc-950 full-width border-t border-white/5 flex flex-col md:flex-row justify-between items-center px-8 py-12 gap-6">
+<div>
+<div class="text-lg font-black text-white uppercase italic">CodeJunx Laboratory</div>
+<p class="font-space-grotesk text-sm uppercase tracking-widest text-zinc-500 mt-2">© 2024 CodeJunx Laboratory. All rights reserved.</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-space-grotesk text-sm uppercase tracking-widest text-zinc-500 hover:text-cyan-300 transition-colors" href="#">Privacy Policy</a>
+<a class="font-space-grotesk text-sm uppercase tracking-widest text-zinc-500 hover:text-cyan-300 transition-colors" href="#">Terms of Service</a>
+<a class="font-space-grotesk text-sm uppercase tracking-widest text-zinc-500 hover:text-cyan-300 transition-colors" href="#">Github</a>
+<a class="font-space-grotesk text-sm uppercase tracking-widest text-zinc-500 hover:text-cyan-300 transition-colors" href="#">LinkedIn</a>
+</div>
+</footer>
+</body></html>

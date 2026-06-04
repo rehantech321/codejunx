@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { scroll-behavior: smooth; }
+
+body {
+  background-color: #0e1416;
+  color: #dee3e6;
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0e1416; }
+::-webkit-scrollbar-thumb { background: rgba(76, 215, 246, 0.25); border-radius: 10px; }
+
+@layer components {
+  .glass-panel {
+    background: rgba(27, 33, 34, 0.4);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+  .glass-card {
+    background: rgba(15, 15, 15, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .premium-glow {
+    box-shadow: 0 0 40px rgba(6, 182, 212, 0.15);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .text-gradient {
+    background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .nav-link {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #4cd7f6;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+  .input-glow {
+    background: rgba(48, 54, 56, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .input-glow:focus {
+    outline: none;
+    border-color: rgba(76, 215, 246, 0.5);
+    background: rgba(48, 54, 56, 0.5);
+    box-shadow: 0 0 15px rgba(76, 215, 246, 0.1);
+  }
+  .text-glow {
+    text-shadow: 0 0 10px rgba(76, 215, 246, 0.3);
+  }
+  .tech-tag {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+  }
+  .tech-tag:hover {
+    background: rgba(6, 182, 212, 0.1);
+    border-color: rgba(6, 182, 212, 0.3);
+    color: #22d3ee;
+  }
+  .card-hover {
+    @apply transition duration-300 ease-in-out;
+  }
+  .card-hover:hover {
+    @apply -translate-y-6 shadow-[0_20px_40px_rgba(76,215,246,0.08)];
+  }
+}

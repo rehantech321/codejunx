@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#dee3e6",
+                    "on-primary-container": "#00424f",
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "on-tertiary-fixed": "#2d1600",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "tertiary": "#ffb873",
+                    "secondary": "#ddb7ff",
+                    "tertiary-fixed": "#ffdcbf",
+                    "surface-dim": "#0e1416",
+                    "surface-tint": "#4cd7f6",
+                    "secondary-container": "#6f00be",
+                    "secondary-fixed": "#f0dbff",
+                    "on-secondary": "#490080",
+                    "surface-container-highest": "#303638",
+                    "on-tertiary-fixed-variant": "#6a3b00",
+                    "on-primary-fixed-variant": "#004e5c",
+                    "surface-bright": "#343a3c",
+                    "on-background": "#dee3e6",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-high": "#252b2d",
+                    "inverse-primary": "#00687a",
+                    "tertiary-container": "#e89337",
+                    "primary-container": "#06b6d4",
+                    "on-error": "#690005",
+                    "surface": "#0e1416",
+                    "on-tertiary-container": "#5b3200",
+                    "primary-fixed": "#acedff",
+                    "on-primary-fixed": "#001f26",
+                    "on-secondary-container": "#d6a9ff",
+                    "background": "#0e1416",
+                    "primary": "#4cd7f6",
+                    "surface-variant": "#303638",
+                    "inverse-surface": "#dee3e6",
+                    "error": "#ffb4ab",
+                    "outline-variant": "#3d494c",
+                    "inverse-on-surface": "#2b3133",
+                    "on-tertiary": "#4b2800",
+                    "tertiary-fixed-dim": "#ffb873",
+                    "outline": "#869397",
+                    "primary-fixed-dim": "#4cd7f6",
+                    "surface-container-lowest": "#090f11",
+                    "error-container": "#93000a",
+                    "on-primary": "#003640",
+                    "surface-container": "#1b2122",
+                    "surface-container-low": "#171d1e",
+                    "on-surface-variant": "#bcc9cd",
+                    "on-secondary-fixed": "#2c0051"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "48px",
+                    "margin": "32px",
+                    "base": "4px",
+                    "sm": "16px",
+                    "xl": "80px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "xs": "8px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"],
+                    "headline-xl": ["Space Grotesk"],
+                    "body-md": ["Inter"],
+                    "label-mono": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0e1416;
+            color: #dee3e6;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(48, 54, 56, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .input-glow:focus {
+            outline: none;
+            border-bottom: 2px solid #4cd7f6;
+            box-shadow: 0 4px 12px -4px rgba(6, 182, 212, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- TopNavBar -->
+<nav class="bg-zinc-950/70 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-white/10 shadow-[0_0_20px_rgba(6,182,212,0.05)]">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto font-space-grotesk tracking-tight">
+<div class="text-2xl font-bold tracking-tighter text-cyan-500 uppercase italic">
+                CodeJunx
+            </div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-zinc-400 hover:text-white transition-colors duration-300" href="#">Home</a>
+<a class="text-zinc-400 hover:text-white transition-colors duration-300" href="#">Services</a>
+<a class="text-zinc-400 hover:text-white transition-colors duration-300" href="#">Portfolio</a>
+<a class="text-cyan-400 border-b-2 border-cyan-500 pb-1" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-cyan-500" data-icon="terminal">terminal</span>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 font-bold hover:bg-white/5 hover:text-cyan-400 transition-all duration-300 active:scale-95">
+                    Hire Us
+                </button>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-6 py-xl">
+<div class="mb-xl text-center md:text-left">
+<h1 class="font-headline-xl text-headline-xl text-white mb-sm">
+                Let's Build Something <span class="text-primary italic">Extraordinary</span> Together
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Ready to transform your architectural vision into a technical masterpiece? Our engineers are standing by.
+            </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Contact Form Section -->
+<div class="lg:col-span-7">
+<div class="glass-panel p-lg rounded-xl">
+<form class="space-y-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-mono text-label-mono text-primary uppercase">Full Name</label>
+<input class="w-full bg-surface-container-highest border-b border-outline-variant p-sm text-on-surface input-glow transition-all" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-mono text-label-mono text-primary uppercase">Company</label>
+<input class="w-full bg-surface-container-highest border-b border-outline-variant p-sm text-on-surface input-glow transition-all" placeholder="Nexus Corp" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-mono text-label-mono text-primary uppercase">Email Address</label>
+<input class="w-full bg-surface-container-highest border-b border-outline-variant p-sm text-on-surface input-glow transition-all" placeholder="john@nexus.com" type="email"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-mono text-label-mono text-primary uppercase">Project Type</label>
+<select class="w-full bg-surface-container-highest border-b border-outline-variant p-sm text-on-surface input-glow transition-all appearance-none">
+<option>Enterprise Software</option>
+<option>Fintech Platform</option>
+<option>AI/ML Integration</option>
+<option>Blockchain Solutions</option>
+<option>Other Architectural Inquiry</option>
+</select>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-mono text-label-mono text-primary uppercase">Message</label>
+<textarea class="w-full bg-surface-container-highest border-b border-outline-variant p-sm text-on-surface input-glow transition-all resize-none" placeholder="Describe the project scope and technical requirements..." rows="6"></textarea>
+</div>
+<button class="w-full md:w-auto bg-primary text-on-primary font-headline-md px-xl py-md rounded-lg hover:shadow-[0_0_20px_rgba(76,215,246,0.3)] transition-all active:scale-95 flex items-center justify-center gap-xs" type="submit">
+                            Initialize Project
+                            <span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+</button>
+</form>
+</div>
+</div>
+<!-- Sidebar Info Section -->
+<div class="lg:col-span-5 space-y-gutter">
+<!-- Location & Map -->
+<div class="glass-panel rounded-xl overflow-hidden">
+<div class="h-64 bg-surface-container-highest relative">
+<div class="absolute inset-0 opacity-40 grayscale contrast-125" data-alt="Dark stylized aerial map of a modern urban technology district with cyan data line overlays and glowing points of interest" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuChKGGD2fNkOctMHPdkCMKL043lUmudQUjwG-VKzXVmO2QWuY5MSYn5GZpzI_1cSNxN1jH3Y8GDXhkty-EPXUsS4C091b8IOAFJdQJRurow8jao_8CeoO82I-IrczlI4GZS7j1ciz7COr5E8FqKaHfLaQPNgXKCOmh-wIcmD3g6b_u3L_3QOJZC9lbjQOKv7xEw3yWIvZgzmcHUX7RTQ8kcuOLkcvhKhnYqXCltGXU1mEgfJeo1dS10Mw-ApL7OwJ3N5isTbn1mStA'); background-size: cover; background-position: center;"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+<div class="absolute bottom-4 left-4 flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="font-label-mono text-white text-label-mono">LABORATORY HEADQUARTERS</span>
+</div>
+</div>
+<div class="p-md space-y-sm">
+<div>
+<h3 class="font-headline-md text-headline-md text-white">San Francisco</h3>
+<p class="text-on-surface-variant font-body-md">780 Cybernetic Drive, Level 4<br/>Innovation District, CA 94103</p>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-cyan-500" data-icon="mail">mail</span>
+<span class="font-body-md">ops@codejunx.lab</span>
+</div>
+</div>
+</div>
+<!-- Connect Socials -->
+<div class="glass-panel p-md rounded-xl">
+<h3 class="font-label-mono text-label-mono text-primary uppercase mb-md">Secure Channels</h3>
+<div class="grid grid-cols-2 gap-sm">
+<a class="flex items-center gap-sm p-sm bg-surface-container hover:bg-white/5 border border-white/5 rounded transition-all group" href="#">
+<span class="material-symbols-outlined text-zinc-500 group-hover:text-cyan-400" data-icon="code">code</span>
+<span class="font-body-md font-medium">Github</span>
+</a>
+<a class="flex items-center gap-sm p-sm bg-surface-container hover:bg-white/5 border border-white/5 rounded transition-all group" href="#">
+<span class="material-symbols-outlined text-zinc-500 group-hover:text-cyan-400" data-icon="hub">hub</span>
+<span class="font-body-md font-medium">LinkedIn</span>
+</a>
+<a class="flex items-center gap-sm p-sm bg-surface-container hover:bg-white/5 border border-white/5 rounded transition-all group" href="#">
+<span class="material-symbols-outlined text-zinc-500 group-hover:text-cyan-400" data-icon="alternate_email">alternate_email</span>
+<span class="font-body-md font-medium">Twitter</span>
+</a>
+<a class="flex items-center gap-sm p-sm bg-surface-container hover:bg-white/5 border border-white/5 rounded transition-all group" href="#">
+<span class="material-symbols-outlined text-zinc-500 group-hover:text-cyan-400" data-icon="forum">forum</span>
+<span class="font-body-md font-medium">Discord</span>
+</a>
+</div>
+</div>
+<!-- Status Card -->
+<div class="bg-cyan-500/10 border border-cyan-500/30 p-md rounded-xl flex items-center gap-md">
+<div class="w-3 h-3 bg-cyan-400 rounded-full animate-pulse shadow-[0_0_8px_#4cd7f6]"></div>
+<div>
+<p class="font-label-mono text-xs text-cyan-400 uppercase tracking-widest">System Status</p>
+<p class="font-body-md text-white font-semibold">Ready for New Deployments</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-zinc-950 full-width border-t border-white/5 mt-xl">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-12 gap-6 max-w-7xl mx-auto">
+<div class="text-lg font-black text-white uppercase font-space-grotesk">
+                CodeJunx Laboratory
+            </div>
+<div class="flex flex-wrap justify-center gap-gutter font-space-grotesk text-sm uppercase tracking-widest">
+<a class="text-zinc-500 hover:text-cyan-300 transition-colors" href="#">Privacy Policy</a>
+<a class="text-zinc-500 hover:text-cyan-300 transition-colors" href="#">Terms of Service</a>
+<a class="text-zinc-500 hover:text-cyan-300 transition-colors" href="#">Github</a>
+<a class="text-zinc-500 hover:text-cyan-300 transition-colors" href="#">LinkedIn</a>
+</div>
+<div class="text-zinc-500 font-space-grotesk text-xs uppercase tracking-widest">
+                © 2024 CodeJunx Laboratory. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

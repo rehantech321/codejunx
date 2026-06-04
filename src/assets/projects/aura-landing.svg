@@ -1,0 +1,30 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="r1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(320 250) rotate(35) scale(540 420)">
+      <stop stop-color="#00F5FF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#00F5FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="r2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(900 280) rotate(-20) scale(560 440)">
+      <stop stop-color="#7C3AED" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stroke" x1="140" y1="150" x2="1060" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00F5FF"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="#0A0A0F"/>
+  <rect width="1200" height="800" fill="url(#r1)"/>
+  <rect width="1200" height="800" fill="url(#r2)"/>
+  <rect x="140" y="150" width="920" height="500" rx="32" fill="#13131A" stroke="url(#stroke)" stroke-width="2"/>
+  <rect x="200" y="210" width="380" height="42" rx="14" fill="#1C1C27"/>
+  <rect x="200" y="270" width="520" height="20" rx="10" fill="#1C1C27"/>
+  <rect x="200" y="304" width="480" height="20" rx="10" fill="#1C1C27"/>
+  <rect x="200" y="338" width="440" height="20" rx="10" fill="#1C1C27"/>
+  <rect x="200" y="405" width="200" height="52" rx="18" fill="#00F5FF" fill-opacity="0.18" stroke="#00F5FF" stroke-opacity="0.35"/>
+  <rect x="420" y="405" width="200" height="52" rx="18" fill="#7C3AED" fill-opacity="0.16" stroke="#7C3AED" stroke-opacity="0.35"/>
+  <rect x="720" y="220" width="300" height="400" rx="24" fill="#1C1C27" stroke="#00F5FF" stroke-opacity="0.18"/>
+  <circle cx="870" cy="340" r="96" fill="#00F5FF" fill-opacity="0.16"/>
+  <circle cx="870" cy="340" r="66" fill="#7C3AED" fill-opacity="0.14"/>
+  <path d="M820 375 C840 320, 865 312, 920 300" stroke="#00F5FF" stroke-width="5" stroke-linecap="round"/>
+</svg>
