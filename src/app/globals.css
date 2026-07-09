@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #252b3b;
+  --foreground: #ffffff;
+}
+
+* {
+  scrollbar-color: #2ee6d6 #252b3b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(46, 230, 214, 0.3);
+  color: #ffffff;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display uppercase tracking-wide;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    @apply outline-none ring-2 ring-teal ring-offset-2 ring-offset-navy;
+  }
+}
+
+@layer components {
+  .bracket-motif {
+    background-image: radial-gradient(
+        circle at 15% 20%,
+        rgba(46, 230, 214, 0.08) 0%,
+        transparent 40%
+      ),
+      radial-gradient(circle at 85% 80%, rgba(46, 230, 214, 0.06) 0%, transparent 40%);
+  }
+
+  .grid-pattern {
+    background-image: linear-gradient(rgba(46, 230, 214, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46, 230, 214, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .glass {
+    background: rgba(37, 43, 59, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-teal via-teal-light to-white;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

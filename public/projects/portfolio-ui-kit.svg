@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg-8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="hsl(195, 45%, 16%)"/>
+      <stop offset="100%" stop-color="hsl(195, 55%, 10%)"/>
+    </linearGradient>
+    <linearGradient id="line-8" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="hsl(195, 85%, 62%)" stop-opacity="0"/>
+      <stop offset="50%" stop-color="hsl(195, 85%, 62%)" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="hsl(195, 85%, 62%)" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid-8" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="hsl(195, 85%, 62%)" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg-8)"/>
+  <rect width="800" height="500" fill="url(#grid-8)"/>
+  <text x="517.7" y="245.2" font-family="monospace" font-size="29.7" fill="hsl(195, 85%, 62%)" opacity="0.11" font-weight="700">{ }</text><text x="286.7" y="297.9" font-family="monospace" font-size="32.5" fill="hsl(195, 85%, 62%)" opacity="0.10" font-weight="700">< ></text><text x="693.5" y="133.5" font-family="monospace" font-size="30.7" fill="hsl(195, 85%, 62%)" opacity="0.11" font-weight="700">( )</text><text x="231.9" y="356.1" font-family="monospace" font-size="35.1" fill="hsl(195, 85%, 62%)" opacity="0.08" font-weight="700">[ ]</text><text x="634.1" y="211.3" font-family="monospace" font-size="34.1" fill="hsl(195, 85%, 62%)" opacity="0.12" font-weight="700">//</text><text x="591.2" y="101.1" font-family="monospace" font-size="30.7" fill="hsl(195, 85%, 62%)" opacity="0.11" font-weight="700">{ }</text>
+  <path d="M0 340 Q 200 275 400 340 T 800 340" fill="none" stroke="url(#line-8)" stroke-width="3"/>
+  <circle cx="400" cy="200" r="70" fill="hsl(195, 85%, 62%)" opacity="0.08"/>
+  <text x="50%" y="464" text-anchor="middle" font-family="'Arial', sans-serif" font-size="26" letter-spacing="2" fill="#FFFFFF" font-weight="700" opacity="0.92">Portfolio UI Kit</text>
+  <text x="50%" y="488" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="4" fill="hsl(195, 85%, 62%)" opacity="0.8">PREVIEW</text>
+</svg>

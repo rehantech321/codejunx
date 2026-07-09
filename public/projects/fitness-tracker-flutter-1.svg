@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <defs>
+    <linearGradient id="bg-22" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="hsl(176, 45%, 16%)"/>
+      <stop offset="100%" stop-color="hsl(176, 55%, 10%)"/>
+    </linearGradient>
+    <linearGradient id="line-22" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="hsl(176, 85%, 62%)" stop-opacity="0"/>
+      <stop offset="50%" stop-color="hsl(176, 85%, 62%)" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="hsl(176, 85%, 62%)" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid-22" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="hsl(176, 85%, 62%)" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg-22)"/>
+  <rect width="1280" height="800" fill="url(#grid-22)"/>
+  <text x="427.5" y="480.3" font-family="monospace" font-size="25.4" fill="hsl(176, 85%, 62%)" opacity="0.09" font-weight="700">{ }</text><text x="1229.5" y="388.8" font-family="monospace" font-size="20.5" fill="hsl(176, 85%, 62%)" opacity="0.05" font-weight="700">< ></text><text x="922.5" y="672.5" font-family="monospace" font-size="28.1" fill="hsl(176, 85%, 62%)" opacity="0.08" font-weight="700">( )</text><text x="831.2" y="114.6" font-family="monospace" font-size="29.7" fill="hsl(176, 85%, 62%)" opacity="0.06" font-weight="700">[ ]</text><text x="255.6" y="401.8" font-family="monospace" font-size="34.3" fill="hsl(176, 85%, 62%)" opacity="0.12" font-weight="700">//</text><text x="1009.4" y="408.4" font-family="monospace" font-size="27.0" fill="hsl(176, 85%, 62%)" opacity="0.10" font-weight="700">{ }</text>
+  <path d="M0 544 Q 320 440.00000000000006 640 544 T 1280 544" fill="none" stroke="url(#line-22)" stroke-width="3"/>
+  <circle cx="640" cy="320" r="70" fill="hsl(176, 85%, 62%)" opacity="0.08"/>
+  <text x="50%" y="764" text-anchor="middle" font-family="'Arial', sans-serif" font-size="26" letter-spacing="2" fill="#FFFFFF" font-weight="700" opacity="0.92">Fitness Tracker</text>
+  <text x="50%" y="788" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="4" fill="hsl(176, 85%, 62%)" opacity="0.8">SCREEN 1</text>
+</svg>

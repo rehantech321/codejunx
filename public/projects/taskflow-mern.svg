@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg-5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="hsl(170, 45%, 16%)"/>
+      <stop offset="100%" stop-color="hsl(170, 55%, 10%)"/>
+    </linearGradient>
+    <linearGradient id="line-5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="hsl(170, 85%, 62%)" stop-opacity="0"/>
+      <stop offset="50%" stop-color="hsl(170, 85%, 62%)" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="hsl(170, 85%, 62%)" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid-5" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="hsl(170, 85%, 62%)" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg-5)"/>
+  <rect width="800" height="500" fill="url(#grid-5)"/>
+  <text x="512.6" y="116.8" font-family="monospace" font-size="23.4" fill="hsl(170, 85%, 62%)" opacity="0.07" font-weight="700">{ }</text><text x="674.5" y="256.3" font-family="monospace" font-size="34.4" fill="hsl(170, 85%, 62%)" opacity="0.11" font-weight="700">< ></text><text x="304.4" y="427.9" font-family="monospace" font-size="39.6" fill="hsl(170, 85%, 62%)" opacity="0.12" font-weight="700">( )</text><text x="206.7" y="366.5" font-family="monospace" font-size="24.1" fill="hsl(170, 85%, 62%)" opacity="0.12" font-weight="700">[ ]</text><text x="220.6" y="381.6" font-family="monospace" font-size="22.1" fill="hsl(170, 85%, 62%)" opacity="0.12" font-weight="700">//</text><text x="139.2" y="207.8" font-family="monospace" font-size="29.0" fill="hsl(170, 85%, 62%)" opacity="0.09" font-weight="700">{ }</text>
+  <path d="M0 340 Q 200 275 400 340 T 800 340" fill="none" stroke="url(#line-5)" stroke-width="3"/>
+  <circle cx="400" cy="200" r="70" fill="hsl(170, 85%, 62%)" opacity="0.08"/>
+  <text x="50%" y="464" text-anchor="middle" font-family="'Arial', sans-serif" font-size="26" letter-spacing="2" fill="#FFFFFF" font-weight="700" opacity="0.92">TaskFlow MERN</text>
+  <text x="50%" y="488" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="4" fill="hsl(170, 85%, 62%)" opacity="0.8">PREVIEW</text>
+</svg>

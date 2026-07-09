@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="hsl(174, 45%, 16%)"/>
+      <stop offset="100%" stop-color="hsl(174, 55%, 10%)"/>
+    </linearGradient>
+    <linearGradient id="line-1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="hsl(174, 85%, 62%)" stop-opacity="0"/>
+      <stop offset="50%" stop-color="hsl(174, 85%, 62%)" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="hsl(174, 85%, 62%)" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid-1" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="hsl(174, 85%, 62%)" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg-1)"/>
+  <rect width="800" height="500" fill="url(#grid-1)"/>
+  <text x="310.4" y="130.2" font-family="monospace" font-size="33.4" fill="hsl(174, 85%, 62%)" opacity="0.08" font-weight="700">{ }</text><text x="127.9" y="421.3" font-family="monospace" font-size="31.7" fill="hsl(174, 85%, 62%)" opacity="0.09" font-weight="700">< ></text><text x="279.4" y="299.3" font-family="monospace" font-size="27.9" fill="hsl(174, 85%, 62%)" opacity="0.06" font-weight="700">( )</text><text x="431.5" y="215.3" font-family="monospace" font-size="39.5" fill="hsl(174, 85%, 62%)" opacity="0.12" font-weight="700">[ ]</text><text x="298.4" y="419.1" font-family="monospace" font-size="25.2" fill="hsl(174, 85%, 62%)" opacity="0.06" font-weight="700">//</text><text x="637.1" y="419.3" font-family="monospace" font-size="28.5" fill="hsl(174, 85%, 62%)" opacity="0.13" font-weight="700">{ }</text>
+  <path d="M0 340 Q 200 275 400 340 T 800 340" fill="none" stroke="url(#line-1)" stroke-width="3"/>
+  <circle cx="400" cy="200" r="70" fill="hsl(174, 85%, 62%)" opacity="0.08"/>
+  <text x="50%" y="464" text-anchor="middle" font-family="'Arial', sans-serif" font-size="26" letter-spacing="2" fill="#FFFFFF" font-weight="700" opacity="0.92">Aura Landing</text>
+  <text x="50%" y="488" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="4" fill="hsl(174, 85%, 62%)" opacity="0.8">PREVIEW</text>
+</svg>

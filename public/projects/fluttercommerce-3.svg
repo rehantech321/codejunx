@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <defs>
+    <linearGradient id="bg-43" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="hsl(200, 45%, 16%)"/>
+      <stop offset="100%" stop-color="hsl(200, 55%, 10%)"/>
+    </linearGradient>
+    <linearGradient id="line-43" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="hsl(200, 85%, 62%)" stop-opacity="0"/>
+      <stop offset="50%" stop-color="hsl(200, 85%, 62%)" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="hsl(200, 85%, 62%)" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid-43" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="hsl(200, 85%, 62%)" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg-43)"/>
+  <rect width="1280" height="800" fill="url(#grid-43)"/>
+  <text x="343.3" y="249.7" font-family="monospace" font-size="33.9" fill="hsl(200, 85%, 62%)" opacity="0.13" font-weight="700">{ }</text><text x="863.4" y="712.2" font-family="monospace" font-size="36.7" fill="hsl(200, 85%, 62%)" opacity="0.12" font-weight="700">< ></text><text x="385.1" y="110.4" font-family="monospace" font-size="25.4" fill="hsl(200, 85%, 62%)" opacity="0.05" font-weight="700">( )</text><text x="82.7" y="387.5" font-family="monospace" font-size="35.3" fill="hsl(200, 85%, 62%)" opacity="0.08" font-weight="700">[ ]</text><text x="372.0" y="237.1" font-family="monospace" font-size="35.2" fill="hsl(200, 85%, 62%)" opacity="0.11" font-weight="700">//</text><text x="236.9" y="417.0" font-family="monospace" font-size="22.2" fill="hsl(200, 85%, 62%)" opacity="0.07" font-weight="700">{ }</text>
+  <path d="M0 544 Q 320 440.00000000000006 640 544 T 1280 544" fill="none" stroke="url(#line-43)" stroke-width="3"/>
+  <circle cx="640" cy="320" r="70" fill="hsl(200, 85%, 62%)" opacity="0.08"/>
+  <text x="50%" y="764" text-anchor="middle" font-family="'Arial', sans-serif" font-size="26" letter-spacing="2" fill="#FFFFFF" font-weight="700" opacity="0.92">FlutterCommerce</text>
+  <text x="50%" y="788" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="4" fill="hsl(200, 85%, 62%)" opacity="0.8">SCREEN 3</text>
+</svg>

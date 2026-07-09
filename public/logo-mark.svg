@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mark-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2EE6D6"/>
+      <stop offset="100%" stop-color="#1B8F84"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 3 L59 32 L32 61 L5 32 Z" fill="#2E3547" stroke="url(#mark-grad)" stroke-width="2.5"/>
+  <text x="22" y="39" font-family="'Courier New', monospace" font-size="20" font-weight="700" fill="#2EE6D6">{</text>
+  <text x="34" y="39" font-family="'Courier New', monospace" font-size="20" font-weight="700" fill="#FFFFFF">}</text>
+  <path d="M14 32 Q 23 24, 32 32 T 50 32" stroke="#2EE6D6" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.85"/>
+</svg>
