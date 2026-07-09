@@ -11,11 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/login",
     "/signup",
+    "/privacy",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.8,
+    priority: path === "" ? 1 : path === "/privacy" ? 0.3 : 0.8,
   }));
 
   const projectRoutes = projects.map((p) => ({

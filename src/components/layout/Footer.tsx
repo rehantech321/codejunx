@@ -77,7 +77,12 @@ export default function Footer() {
           <p className="text-xs text-muted">
             &copy; {new Date().getFullYear()} CodeJunx. All rights reserved.
           </p>
-          <p className="text-xs text-muted">Built for developers who ship.</p>
+          <div className="flex items-center gap-5">
+            <Link href="/privacy" className="text-xs text-muted transition-colors hover:text-teal">
+              Privacy Policy
+            </Link>
+            <p className="text-xs text-muted">Built for developers who ship.</p>
+          </div>
         </div>
       </div>
     </footer>
