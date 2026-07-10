@@ -12,8 +12,9 @@ import { BUDGET_RANGES } from "@/lib/constants";
 import { useStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth-context";
 
-export function ServicesGrid() {
-  const { services, addOrder } = useStore();
+export function ServicesGrid({ initialServices = [] }: { initialServices?: Service[] }) {
+  const { services: liveServices, loadingServices, addOrder } = useStore();
+  const services = loadingServices ? initialServices : liveServices;
   const { user } = useAuth();
   const [activeService, setActiveService] = useState<Service | null>(null);
   const [submitting, setSubmitting] = useState(false);

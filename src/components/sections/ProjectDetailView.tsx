@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ExternalLink, FileCode2, FileText, ListChecks } from "lucide-react";
+import type { Project } from "@/types";
 import { Badge } from "@/components/ui/Badge";
 import { Rating } from "@/components/ui/Rating";
 import { TechChip } from "@/components/shared/TechChip";
@@ -17,8 +18,9 @@ import { useStore } from "@/lib/store";
 
 const includeIcons = [FileCode2, FileText, ListChecks];
 
-export function ProjectDetailView({ slug }: { slug: string }) {
-  const { projects } = useStore();
+export function ProjectDetailView({ slug, initialProjects = [] }: { slug: string; initialProjects?: Project[] }) {
+  const { projects: liveProjects, loadingProjects } = useStore();
+  const projects = loadingProjects ? initialProjects : liveProjects;
   const project = projects.find((p) => p.slug === slug);
 
   if (!project) {
@@ -125,8 +127,17 @@ export function ProjectDetailView({ slug }: { slug: string }) {
         </div>
 
         <div className="lg:col-span-1">
-          <div className="sticky top-24">
+          <div className="sticky top-24 space-y-4">
             <ProjectActions project={project} />
+            <div className="rounded-2xl border border-white/5 bg-surface p-5 text-center">
+              <p className="text-sm font-medium text-white">Need it customized or deployed?</p>
+              <p className="mt-1 text-xs text-muted-light">
+                Our team offers {project.category} development, custom features, and deployment services.
+              </p>
+              <LinkButton href="/services" variant="outline" size="sm" className="mt-4 w-full">
+                View Development Services
+              </LinkButton>
+            </div>
           </div>
         </div>
       </div>

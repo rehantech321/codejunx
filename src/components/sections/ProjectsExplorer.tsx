@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useEffect } from "react";
 import { Search } from "lucide-react";
+import type { Project } from "@/types";
 import { PROJECT_CATEGORIES } from "@/lib/constants";
 import { ProjectCard } from "@/components/shared/ProjectCard";
 import { ProjectCardSkeleton } from "@/components/ui/Skeleton";
@@ -12,9 +13,18 @@ const PAGE_SIZE = 6;
 
 type PricingFilter = "all" | "free" | "paid";
 
-export function ProjectsExplorer() {
-  const { projects } = useStore();
-  const [query, setQuery] = useState("");
+export function ProjectsExplorer({
+  initialProjects = [],
+  initialQuery = "",
+}: {
+  initialProjects?: Project[];
+  initialQuery?: string;
+}) {
+  const { projects: liveProjects, loadingProjects } = useStore();
+  // Server-rendered data first (so crawlers/first paint see real content),
+  // then hand off to the live Firestore listener once it has loaded.
+  const projects = loadingProjects ? initialProjects : liveProjects;
+  const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState<(typeof PROJECT_CATEGORIES)[number]>("All");
   const [pricing, setPricing] = useState<PricingFilter>("all");
   const [visible, setVisible] = useState(PAGE_SIZE);

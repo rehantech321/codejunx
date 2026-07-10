@@ -5,12 +5,20 @@ import { SocialIcon } from "@/components/shared/SocialIcon";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Reveal } from "@/components/shared/Reveal";
 import { Accordion } from "@/components/ui/Accordion";
+import { FAQJsonLd } from "@/components/shared/JsonLd";
 import { faqs } from "@/lib/data";
-import { CONTACT_EMAIL, CONTACT_WHATSAPP, SOCIAL_LINKS } from "@/lib/constants";
+import { CONTACT_EMAIL, CONTACT_WHATSAPP, SITE_URL, SOCIAL_LINKS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with the CodeJunx team via email, WhatsApp, or the contact form. Frequently asked questions answered.",
+  title: "Contact CodeJunx | Get a Quote for Your Dev Project",
+  description:
+    "Contact the CodeJunx team for source code questions, custom development quotes, or support via email and WhatsApp. Read our FAQ on buying and licensing code.",
+  alternates: { canonical: `${SITE_URL}/contact` },
+  openGraph: {
+    title: "Contact CodeJunx",
+    description: "Get in touch for source code questions, custom development quotes, or support.",
+    url: `${SITE_URL}/contact`,
+  },
 };
 
 export default function ContactPage() {
@@ -18,6 +26,7 @@ export default function ContactPage() {
     <div className="grid-pattern relative">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeading
+          as="h1"
           eyebrow="Get in touch"
           title="Contact Us"
           description="Questions about a project, a service request, or partnership? We'd love to hear from you."
@@ -76,6 +85,7 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </div>
+      <FAQJsonLd faqs={faqs} />
     </div>
   );
 }

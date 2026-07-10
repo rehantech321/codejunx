@@ -1,30 +1,42 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/lib/data";
+import { getServerProjects } from "@/lib/server-data";
+import { blogPosts } from "@/lib/blog-data";
 import { SITE_URL } from "@/lib/constants";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 1800;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
-    "",
-    "/projects",
-    "/services",
-    "/invite",
-    "/contact",
-    "/login",
-    "/signup",
-    "/privacy",
-  ].map((path) => ({
+    { path: "", priority: 1, freq: "weekly" as const },
+    { path: "/projects", priority: 0.9, freq: "daily" as const },
+    { path: "/services", priority: 0.9, freq: "weekly" as const },
+    { path: "/blog", priority: 0.7, freq: "weekly" as const },
+    { path: "/invite", priority: 0.6, freq: "weekly" as const },
+    { path: "/contact", priority: 0.6, freq: "monthly" as const },
+    { path: "/login", priority: 0.3, freq: "yearly" as const },
+    { path: "/signup", priority: 0.3, freq: "yearly" as const },
+    { path: "/privacy", priority: 0.2, freq: "yearly" as const },
+  ].map(({ path, priority, freq }) => ({
     url: `${SITE_URL}${path}`,
     lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : path === "/privacy" ? 0.3 : 0.8,
+    changeFrequency: freq,
+    priority,
   }));
 
+  const projects = await getServerProjects();
   const projectRoutes = projects.map((p) => ({
     url: `${SITE_URL}/projects/${p.slug}`,
     lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  const blogRoutes = blogPosts.map((post) => ({
+    url: `${SITE_URL}/blog/${post.slug}`,
+    lastModified: new Date(post.publishedAt),
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+
+  return [...staticRoutes, ...projectRoutes, ...blogRoutes];
 }

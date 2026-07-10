@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import type { Service } from "@/types";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Reveal } from "@/components/shared/Reveal";
 import { LinkButton } from "@/components/ui/Button";
@@ -9,8 +10,9 @@ import { formatPrice } from "@/lib/utils";
 import { getServiceIcon } from "@/lib/service-icons";
 import { useStore } from "@/lib/store";
 
-export function ServicesPreview() {
-  const { services } = useStore();
+export function ServicesPreview({ initialServices = [] }: { initialServices?: Service[] }) {
+  const { services: liveServices, loadingServices } = useStore();
+  const services = loadingServices ? initialServices : liveServices;
   const preview = services.slice(0, 3);
 
   return (

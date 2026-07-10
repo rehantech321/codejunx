@@ -1,14 +1,16 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import type { Project } from "@/types";
 import { ProjectCard } from "@/components/shared/ProjectCard";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Reveal } from "@/components/shared/Reveal";
 import { LinkButton } from "@/components/ui/Button";
 import { useStore } from "@/lib/store";
 
-export function FeaturedProjects() {
-  const { projects } = useStore();
+export function FeaturedProjects({ initialProjects = [] }: { initialProjects?: Project[] }) {
+  const { projects: liveProjects, loadingProjects } = useStore();
+  const projects = loadingProjects ? initialProjects : liveProjects;
   const featured = projects.filter((p) => p.featured).slice(0, 6);
 
   return (

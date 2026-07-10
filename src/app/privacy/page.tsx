@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Reveal } from "@/components/shared/Reveal";
-import { CONTACT_EMAIL, SITE_NAME } from "@/lib/constants";
+import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: "Privacy Policy | CodeJunx",
   description: `Learn how ${SITE_NAME} collects, uses, and protects your personal information across the site, downloads, purchases, and referral program.`,
+  alternates: { canonical: `${SITE_URL}/privacy` },
 };
 
 const LAST_UPDATED = "July 9, 2026";
@@ -82,6 +83,7 @@ export default function PrivacyPolicyPage() {
     <div className="grid-pattern relative">
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeading
+          as="h1"
           eyebrow="Legal"
           title="Privacy Policy"
           description={`Last updated: ${LAST_UPDATED}`}

@@ -1,7 +1,7 @@
 export const SITE_NAME = "CodeJunx";
-export const SITE_URL = "https://codejunx.dev";
+export const SITE_URL = "https://codejunx.com";
 export const SITE_DESCRIPTION =
-  "CodeJunx is a marketplace for developer projects and services — ship faster with real MERN, Next.js, React & Flutter source code, or hire the team to build it for you.";
+  "Buy Next.js, MERN stack, and Flutter app source code with full documentation and setup guides, or hire our team for custom web and mobile development services.";
 
 export const COLORS = {
   navy: "#252B3B",
@@ -29,6 +29,7 @@ export const FOOTER_LINKS = {
     { label: "Dashboard", href: "/dashboard" },
   ],
   company: [
+    { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
     { label: "Sign In", href: "/login" },
     { label: "Create Account", href: "/signup" },

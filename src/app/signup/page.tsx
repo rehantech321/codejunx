@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { AuthLayout } from "@/components/layout/AuthLayout";
 import { SignupForm } from "@/components/sections/SignupForm";
+import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Create Account",
+  title: "Create Free Account | CodeJunx",
   description: "Create a free CodeJunx account to download projects, request services, and earn referral rewards.",
+  alternates: { canonical: `${SITE_URL}/signup` },
 };
 
 export default function SignupPage() {

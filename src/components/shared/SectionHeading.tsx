@@ -7,12 +7,14 @@ export function SectionHeading({
   description,
   align = "center",
   className,
+  as: Heading = "h2",
 }: {
   eyebrow?: string;
   title: React.ReactNode;
   description?: string;
   align?: "center" | "left";
   className?: string;
+  as?: "h1" | "h2";
 }) {
   return (
     <Reveal
@@ -27,7 +29,7 @@ export function SectionHeading({
           {eyebrow}
         </span>
       )}
-      <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">{title}</h2>
+      <Heading className="font-display text-3xl font-bold text-white sm:text-4xl">{title}</Heading>
       {description && (
         <p className={cn("max-w-2xl text-base text-muted-light", align === "center" && "mx-auto")}>
           {description}

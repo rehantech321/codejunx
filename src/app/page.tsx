@@ -7,20 +7,34 @@ import { InviteSteps } from "@/components/sections/InviteSteps";
 import { StatsBar } from "@/components/sections/StatsBar";
 import { TestimonialsCarousel } from "@/components/sections/TestimonialsCarousel";
 import { FinalCTA } from "@/components/sections/FinalCTA";
-import { SITE_DESCRIPTION } from "@/lib/constants";
+import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/shared/JsonLd";
+import { getServerProjects, getServerServices } from "@/lib/server-data";
+import { SITE_DESCRIPTION, SITE_URL } from "@/lib/constants";
+
+export const revalidate = 1800;
 
 export const metadata: Metadata = {
-  title: "Real Projects. Real Code. Ship Faster.",
+  title: "Buy Next.js, MERN & Flutter App Source Code | CodeJunx",
   description: SITE_DESCRIPTION,
+  alternates: { canonical: SITE_URL },
+  openGraph: {
+    title: "Buy Next.js, MERN & Flutter App Source Code | CodeJunx",
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+  },
 };
 
-export default function Home() {
+export default async function Home() {
+  const [projects, services] = await Promise.all([getServerProjects(), getServerServices()]);
+
   return (
     <>
+      <OrganizationJsonLd />
+      <WebSiteJsonLd />
       <Hero />
       <TechMarquee />
-      <FeaturedProjects />
-      <ServicesPreview />
+      <FeaturedProjects initialProjects={projects} />
+      <ServicesPreview initialServices={services} />
       <InviteSteps />
       <StatsBar />
       <TestimonialsCarousel />
