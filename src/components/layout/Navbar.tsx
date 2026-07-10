@@ -1,19 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, User, LogOut, ChevronDown, LayoutDashboard } from "lucide-react";
+import { toast } from "sonner";
 import { Logo } from "./Logo";
 import { NAV_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { LinkButton } from "@/components/ui/Button";
+import { useAuth } from "@/lib/auth-context";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, isAnonymous, loading, logout } = useAuth();
+  const signedIn = !loading && user && !isAnonymous;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -24,6 +31,7 @@ export default function Navbar() {
 
   useEffect(() => {
     setOpen(false);
+    setMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -32,6 +40,21 @@ export default function Navbar() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onClick = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, [menuOpen]);
+
+  const handleLogout = async () => {
+    await logout();
+    toast.success("Signed out");
+    router.push("/");
+  };
 
   return (
     <header
@@ -62,9 +85,50 @@ export default function Navbar() {
         </div>
 
         <div className="hidden md:block">
-          <LinkButton href="/login" size="sm">
-            Sign In
-          </LinkButton>
+          {signedIn ? (
+            <div className="relative" ref={menuRef}>
+              <button
+                onClick={() => setMenuOpen((v) => !v)}
+                className="flex items-center gap-2 rounded-full border border-white/10 py-1.5 pl-1.5 pr-3 text-sm font-medium text-white/85 transition-colors hover:border-teal/40"
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal/15 text-teal">
+                  <User className="h-3.5 w-3.5" />
+                </span>
+                {user?.displayName?.split(" ")[0] ?? "Account"}
+                <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", menuOpen && "rotate-180")} />
+              </button>
+              <AnimatePresence>
+                {menuOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute right-0 top-full mt-2 w-48 overflow-hidden rounded-xl border border-white/10 bg-surface shadow-teal-glow"
+                  >
+                    <Link
+                      href="/dashboard"
+                      className="flex items-center gap-2 px-4 py-3 text-sm text-white/85 transition-colors hover:bg-white/5 hover:text-teal"
+                    >
+                      <LayoutDashboard className="h-4 w-4" />
+                      Dashboard
+                    </Link>
+                    <button
+                      onClick={handleLogout}
+                      className="flex w-full items-center gap-2 px-4 py-3 text-sm text-red-400/90 transition-colors hover:bg-red-500/10"
+                    >
+                      <LogOut className="h-4 w-4" />
+                      Logout
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          ) : (
+            <LinkButton href="/login" size="sm">
+              Sign In
+            </LinkButton>
+          )}
         </div>
 
         <button
@@ -107,9 +171,27 @@ export default function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <LinkButton href="/login" className="mt-4 w-full">
-                Sign In
-              </LinkButton>
+              {signedIn ? (
+                <>
+                  <Link
+                    href="/dashboard"
+                    className="rounded-lg px-3 py-3 text-base font-medium text-white/85 transition-colors hover:bg-white/5 hover:text-teal"
+                  >
+                    Dashboard
+                  </Link>
+                  <button
+                    onClick={handleLogout}
+                    className="mt-2 flex items-center gap-2 rounded-lg px-3 py-3 text-base font-medium text-red-400/90 transition-colors hover:bg-red-500/10"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <LinkButton href="/login" className="mt-4 w-full">
+                  Sign In
+                </LinkButton>
+              )}
             </motion.div>
           </>
         )}

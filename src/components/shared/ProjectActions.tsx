@@ -12,10 +12,12 @@ import { SetupAssistanceStep } from "@/components/shared/SetupAssistanceStep";
 import { StepIndicator, type StepState } from "@/components/shared/StepIndicator";
 import { formatPrice } from "@/lib/utils";
 import { useStore } from "@/lib/store";
+import { useAuth } from "@/lib/auth-context";
 import { getStage } from "@/lib/order-stage";
 
 export function ProjectActions({ project }: { project: Project }) {
   const { orders, addOrder, updateOrder } = useStore();
+  const { user } = useAuth();
   const [submitting, setSubmitting] = useState(false);
 
   const order = orders.find(
@@ -37,56 +39,66 @@ export function ProjectActions({ project }: { project: Project }) {
     return { label, state };
   });
 
-  const handleGetProject = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleGetProject = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const name = String(form.get("name") ?? "");
     const email = String(form.get("email") ?? "");
 
     setSubmitting(true);
-    setTimeout(() => {
-      addOrder({
+    try {
+      await addOrder({
         type: project.pricing === "free" ? "download" : "purchase",
         item: project.title,
         itemSlug: project.slug,
         customerName: name,
         customerEmail: email,
+        userId: user?.uid,
         amount: project.pricing === "free" ? 0 : project.price ?? 0,
       });
-      setSubmitting(false);
       toast.success(project.pricing === "free" ? `${project.title} download started` : "Purchase confirmed", {
         description:
           project.pricing === "free"
             ? "Check your downloads folder."
             : `${project.title} — ${formatPrice(project.price ?? 0)}`,
       });
-    }, 700);
+    } catch {
+      toast.error("Something went wrong", { description: "Please try again." });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const handleChooseSetup = (setup: SetupRequest) => {
+  const handleChooseSetup = async (setup: SetupRequest) => {
     if (!order) return;
     setSubmitting(true);
-    setTimeout(() => {
+    try {
       if (setup.method === "self_setup") {
-        updateOrder(order.id, { setup, status: "completed" });
+        await updateOrder(order.id, { setup, status: "completed" });
         toast.success("You're all set!", { description: "Check the included setup guide to get started." });
       } else {
-        updateOrder(order.id, { setup });
+        await updateOrder(order.id, { setup });
       }
+    } catch {
+      toast.error("Something went wrong", { description: "Please try again." });
+    } finally {
       setSubmitting(false);
-    }, 400);
+    }
   };
 
-  const handlePaySetupFee = () => {
+  const handlePaySetupFee = async () => {
     if (!order || !order.setup) return;
     setSubmitting(true);
-    setTimeout(() => {
-      updateOrder(order.id, { setup: { ...order.setup!, paid: true } });
+    try {
+      await updateOrder(order.id, { setup: { ...order.setup, paid: true } });
       toast.success("Payment received", {
         description: "Our team has been notified and will reach out shortly.",
       });
+    } catch {
+      toast.error("Something went wrong", { description: "Please try again." });
+    } finally {
       setSubmitting(false);
-    }, 700);
+    }
   };
 
   return (

@@ -110,7 +110,11 @@ export function AdminOrdersPanel() {
                 <td className="py-3 pr-4">
                   <select
                     value={order.status}
-                    onChange={(e) => updateOrderStatus(order.id, e.target.value as OrderStatus)}
+                    onChange={(e) =>
+                      updateOrderStatus(order.id, e.target.value as OrderStatus).catch(() =>
+                        toast.error("Could not update status")
+                      )
+                    }
                     className={cn(
                       "rounded-full border-0 px-2.5 py-1 text-xs font-medium capitalize focus:outline-none focus:ring-2 focus:ring-teal/40",
                       STATUS_STYLES[order.status]
@@ -125,10 +129,11 @@ export function AdminOrdersPanel() {
                 </td>
                 <td className="py-3 text-right">
                   <button
-                    onClick={() => {
-                      deleteOrder(order.id);
-                      toast.success("Order removed");
-                    }}
+                    onClick={() =>
+                      deleteOrder(order.id)
+                        .then(() => toast.success("Order removed"))
+                        .catch(() => toast.error("Could not remove order"))
+                    }
                     aria-label="Delete order"
                     className="text-muted hover:text-red-400"
                   >

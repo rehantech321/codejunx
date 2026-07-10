@@ -6,7 +6,7 @@ import { AdminOverview } from "./AdminOverview";
 import { AdminProjectsPanel } from "./AdminProjectsPanel";
 import { AdminServicesPanel } from "./AdminServicesPanel";
 import { AdminOrdersPanel } from "./AdminOrdersPanel";
-import { setAdminAuthed } from "@/lib/admin-auth";
+import { useAuth } from "@/lib/auth-context";
 
 const TITLES: Record<AdminTab, string> = {
   overview: "Overview",
@@ -15,17 +15,13 @@ const TITLES: Record<AdminTab, string> = {
   orders: "Orders",
 };
 
-export function AdminShell({ onLogout }: { onLogout: () => void }) {
+export function AdminShell() {
   const [tab, setTab] = useState<AdminTab>("overview");
-
-  const handleLogout = () => {
-    setAdminAuthed(false);
-    onLogout();
-  };
+  const { logout } = useAuth();
 
   return (
     <div className="flex min-h-[calc(100vh-4rem)]">
-      <AdminSidebar active={tab} onChange={setTab} onLogout={handleLogout} />
+      <AdminSidebar active={tab} onChange={setTab} onLogout={logout} />
       <div className="flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
         <h1 className="font-display text-2xl font-bold text-white">{TITLES[tab]}</h1>
         <div className="mt-6">

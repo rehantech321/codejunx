@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Public catalog — anyone can browse, only admins can publish/edit.
+    match /projects/{slug} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /services/{slug} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Orders — anyone can place one (guest checkout supported), only the
+    // owning signed-in user or an admin can read it, only admins can
+    // update status / delete.
+    match /orders/{orderId} {
+      allow create: if true;
+      allow read: if isAdmin() ||
+        (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // Admin allow-list — bootstrapped manually from the Firebase console,
+    // never writable from the client.
+    match /admins/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // User profile docs (referral code, etc.) — owner or admin only.
+    match /users/{uid} {
+      allow read, write: if isSignedIn() && request.auth.uid == uid;
+      allow read: if isAdmin();
+    }
+  }
+}

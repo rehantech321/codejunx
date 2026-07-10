@@ -59,7 +59,7 @@ export function AdminProjectForm({
     setTechStack((prev) => (prev.includes(tech) ? prev.filter((t) => t !== tech) : [...prev, tech]));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!title.trim() || !description.trim() || techStack.length === 0) {
       toast.error("Please fill in title, description, and at least one tech stack tag.");
@@ -83,17 +83,20 @@ export function AdminProjectForm({
       featured,
     };
 
-    setTimeout(() => {
+    try {
       if (isEdit && project) {
-        updateProject(project.slug, payload);
+        await updateProject(project.slug, payload);
         toast.success("Project updated");
       } else {
-        addProject(payload);
+        await addProject(payload);
         toast.success("Project published", { description: "It's now live on the Projects page." });
       }
-      setSubmitting(false);
       onDone();
-    }, 500);
+    } catch {
+      toast.error("Something went wrong", { description: "Please try again." });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

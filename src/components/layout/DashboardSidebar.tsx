@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   Download,
@@ -15,6 +16,7 @@ import {
 import { toast } from "sonner";
 import { Logo } from "./Logo";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/lib/auth-context";
 
 export type DashboardTab =
   | "overview"
@@ -41,6 +43,15 @@ export function DashboardSidebar({
   onChange: (tab: DashboardTab) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const { logout } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await logout();
+    toast.success("Logged out");
+    setOpen(false);
+    router.push("/");
+  };
 
   const nav = (
     <nav className="flex flex-1 flex-col gap-1">
@@ -85,7 +96,7 @@ export function DashboardSidebar({
         </div>
         {nav}
         <button
-          onClick={() => toast("Logged out")}
+          onClick={handleLogout}
           className="mt-4 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-400/90 transition-colors hover:bg-red-500/10"
         >
           <LogOut className="h-4 w-4" />
@@ -105,10 +116,7 @@ export function DashboardSidebar({
             </div>
             {nav}
             <button
-              onClick={() => {
-                toast("Logged out");
-                setOpen(false);
-              }}
+              onClick={handleLogout}
               className="mt-4 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-400/90 transition-colors hover:bg-red-500/10"
             >
               <LogOut className="h-4 w-4" />

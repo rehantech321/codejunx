@@ -77,9 +77,13 @@ export function AdminProjectsPanel() {
                 <Pencil className="h-4 w-4" />
               </button>
               <button
-                onClick={() => {
-                  deleteProject(project.slug);
-                  toast.success(`${project.title} removed`);
+                onClick={async () => {
+                  try {
+                    await deleteProject(project.slug);
+                    toast.success(`${project.title} removed`);
+                  } catch {
+                    toast.error("Could not remove project");
+                  }
                 }}
                 aria-label="Delete project"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-muted-light transition-colors hover:border-red-400/40 hover:text-red-400"

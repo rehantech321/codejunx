@@ -1,20 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AdminGate } from "@/components/sections/AdminGate";
+import { AdminSignIn, AdminDenied } from "@/components/sections/AdminGate";
 import { AdminShell } from "@/components/sections/AdminShell";
-import { isAdminAuthed } from "@/lib/admin-auth";
+import { useAuth } from "@/lib/auth-context";
 
 export default function AdminPage() {
-  const [authed, setAuthed] = useState(false);
-  const [checked, setChecked] = useState(false);
+  const { user, isAdmin, isAnonymous, loading, logout } = useAuth();
 
-  useEffect(() => {
-    setAuthed(isAdminAuthed());
-    setChecked(true);
-  }, []);
+  if (loading) return null;
 
-  if (!checked) return null;
+  if (!user || isAnonymous) return <AdminSignIn />;
+  if (!isAdmin) return <AdminDenied email={user.email ?? "This account"} onLogout={logout} />;
 
-  return authed ? <AdminShell onLogout={() => setAuthed(false)} /> : <AdminGate onAuthed={() => setAuthed(true)} />;
+  return <AdminShell />;
 }

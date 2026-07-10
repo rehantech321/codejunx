@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollToTop from "@/components/layout/ScrollToTop";
 import { StoreProvider } from "@/lib/store";
+import { AuthProvider } from "@/lib/auth-context";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
 
 const spaceGrotesk = Space_Grotesk({
@@ -63,23 +64,25 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-navy font-body text-white antialiased">
-        <StoreProvider>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-          <ScrollToTop />
-          <Toaster
-            theme="dark"
-            position="bottom-right"
-            toastOptions={{
-              style: {
-                background: "#2E3547",
-                border: "1px solid rgba(46,230,214,0.3)",
-                color: "#FFFFFF",
-              },
-            }}
-          />
-        </StoreProvider>
+        <AuthProvider>
+          <StoreProvider>
+            <Navbar />
+            <main>{children}</main>
+            <Footer />
+            <ScrollToTop />
+            <Toaster
+              theme="dark"
+              position="bottom-right"
+              toastOptions={{
+                style: {
+                  background: "#2E3547",
+                  border: "1px solid rgba(46,230,214,0.3)",
+                  color: "#FFFFFF",
+                },
+              }}
+            />
+          </StoreProvider>
+        </AuthProvider>
       </body>
     </html>
   );

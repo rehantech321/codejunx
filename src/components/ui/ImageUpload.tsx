@@ -1,26 +1,24 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
-import { ImagePlus, X } from "lucide-react";
-
-function readAsDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
+import { toast } from "sonner";
+import { ImagePlus, Loader2, X } from "lucide-react";
+import { uploadImage } from "@/lib/storage";
 
 export function ImageUploadSingle({
   label,
   value,
   onChange,
+  folder = "projects",
 }: {
   label: string;
   value: string;
-  onChange: (dataUrl: string) => void;
+  onChange: (url: string) => void;
+  folder?: string;
 }) {
+  const [uploading, setUploading] = useState(false);
+
   return (
     <div>
       <p className="mb-1.5 text-sm font-medium text-white/80">{label}</p>
@@ -30,20 +28,29 @@ export function ImageUploadSingle({
             <Image src={value} alt="" fill className="object-cover" unoptimized />
           ) : (
             <div className="flex h-full items-center justify-center text-muted">
-              <ImagePlus className="h-5 w-5" />
+              {uploading ? <Loader2 className="h-5 w-5 animate-spin" /> : <ImagePlus className="h-5 w-5" />}
             </div>
           )}
         </div>
         <label className="cursor-pointer rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-white/80 transition-colors hover:border-teal/40 hover:text-teal">
-          {value ? "Replace" : "Upload"}
+          {uploading ? "Uploading..." : value ? "Replace" : "Upload"}
           <input
             type="file"
             accept="image/*"
             className="hidden"
+            disabled={uploading}
             onChange={async (e) => {
               const file = e.target.files?.[0];
-              if (file) onChange(await readAsDataUrl(file));
               e.target.value = "";
+              if (!file) return;
+              setUploading(true);
+              try {
+                onChange(await uploadImage(file, folder));
+              } catch {
+                toast.error("Image upload failed", { description: "Please try again." });
+              } finally {
+                setUploading(false);
+              }
             }}
           />
         </label>
@@ -57,12 +64,16 @@ export function ImageUploadMulti({
   values,
   onChange,
   max = 4,
+  folder = "projects",
 }: {
   label: string;
   values: string[];
   onChange: (next: string[]) => void;
   max?: number;
+  folder?: string;
 }) {
+  const [uploading, setUploading] = useState(false);
+
   return (
     <div>
       <p className="mb-1.5 text-sm font-medium text-white/80">
@@ -84,16 +95,25 @@ export function ImageUploadMulti({
         ))}
         {values.length < max && (
           <label className="flex h-20 w-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-white/15 text-muted transition-colors hover:border-teal/40 hover:text-teal">
-            <ImagePlus className="h-5 w-5" />
-            <span className="text-[10px]">Add image</span>
+            {uploading ? <Loader2 className="h-5 w-5 animate-spin" /> : <ImagePlus className="h-5 w-5" />}
+            <span className="text-[10px]">{uploading ? "Uploading..." : "Add image"}</span>
             <input
               type="file"
               accept="image/*"
               className="hidden"
+              disabled={uploading}
               onChange={async (e) => {
                 const file = e.target.files?.[0];
-                if (file) onChange([...values, await readAsDataUrl(file)]);
                 e.target.value = "";
+                if (!file) return;
+                setUploading(true);
+                try {
+                  onChange([...values, await uploadImage(file, folder)]);
+                } catch {
+                  toast.error("Image upload failed", { description: "Please try again." });
+                } finally {
+                  setUploading(false);
+                }
               }}
             />
           </label>

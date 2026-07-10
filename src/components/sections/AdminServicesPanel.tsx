@@ -62,9 +62,13 @@ export function AdminServicesPanel() {
                   <Pencil className="h-4 w-4" />
                 </button>
                 <button
-                  onClick={() => {
-                    deleteService(service.slug);
-                    toast.success(`${service.title} removed`);
+                  onClick={async () => {
+                    try {
+                      await deleteService(service.slug);
+                      toast.success(`${service.title} removed`);
+                    } catch {
+                      toast.error("Could not remove service");
+                    }
                   }}
                   aria-label="Delete service"
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-muted-light transition-colors hover:border-red-400/40 hover:text-red-400"

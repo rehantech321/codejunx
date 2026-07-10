@@ -21,7 +21,7 @@ export function AdminServiceForm({ service, onDone }: { service?: Service; onDon
   const [deliverables, setDeliverables] = useState<string[]>(service?.deliverables ?? []);
   const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!title.trim() || !description.trim() || !startingPrice) {
       toast.error("Please fill in title, description, and starting price.");
@@ -37,17 +37,20 @@ export function AdminServiceForm({ service, onDone }: { service?: Service; onDon
       deliverables: deliverables.length > 0 ? deliverables : ["Delivered by the CodeJunx team"],
     };
 
-    setTimeout(() => {
+    try {
       if (isEdit && service) {
-        updateService(service.slug, payload);
+        await updateService(service.slug, payload);
         toast.success("Service updated");
       } else {
-        addService(payload);
+        await addService(payload);
         toast.success("Service published", { description: "It's now live on the Services page." });
       }
-      setSubmitting(false);
       onDone();
-    }, 400);
+    } catch {
+      toast.error("Something went wrong", { description: "Please try again." });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

@@ -10,15 +10,17 @@ import { Input, Select, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { BUDGET_RANGES } from "@/lib/constants";
 import { useStore } from "@/lib/store";
+import { useAuth } from "@/lib/auth-context";
 
 export function ServicesGrid() {
   const { services, addOrder } = useStore();
+  const { user } = useAuth();
   const [activeService, setActiveService] = useState<Service | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const closeModal = () => setActiveService(null);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!activeService) return;
     const form = new FormData(e.currentTarget);
@@ -29,14 +31,14 @@ export function ServicesGrid() {
     const budget = String(form.get("budget") ?? "");
 
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
-      addOrder({
+    try {
+      await addOrder({
         type: "service_request",
         item: activeService.title,
         itemSlug: activeService.slug,
         customerName: name,
         customerEmail: email,
+        userId: user?.uid,
         details: [whatsapp && `WhatsApp: ${whatsapp}`, budget && `Budget: ${budget}`, details]
           .filter(Boolean)
           .join(" — "),
@@ -45,7 +47,11 @@ export function ServicesGrid() {
       toast.success("Quote request sent!", {
         description: "Our team will reach out within 24 hours.",
       });
-    }, 900);
+    } catch {
+      toast.error("Something went wrong", { description: "Please try again." });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

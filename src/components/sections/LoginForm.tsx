@@ -2,16 +2,22 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { GoogleIcon } from "@/components/shared/GoogleIcon";
+import { useAuth } from "@/lib/auth-context";
+import { getAuthErrorMessage } from "@/lib/utils";
 
 export function LoginForm() {
+  const { signIn, signInWithGoogle } = useAuth();
+  const router = useRouter();
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [submitting, setSubmitting] = useState(false);
+  const [googleSubmitting, setGoogleSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const email = String(form.get("email") ?? "");
@@ -23,10 +29,28 @@ export function LoginForm() {
     if (Object.keys(nextErrors).length) return;
 
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      await signIn(email, password);
       toast.success("Signed in successfully", { description: "Welcome back to CodeJunx." });
-    }, 800);
+      router.push("/dashboard");
+    } catch (error) {
+      toast.error(getAuthErrorMessage(error));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogle = async () => {
+    setGoogleSubmitting(true);
+    try {
+      await signInWithGoogle();
+      toast.success("Signed in with Google");
+      router.push("/dashboard");
+    } catch (error) {
+      toast.error(getAuthErrorMessage(error));
+    } finally {
+      setGoogleSubmitting(false);
+    }
   };
 
   return (
@@ -58,11 +82,12 @@ export function LoginForm() {
 
       <button
         type="button"
-        onClick={() => toast("Google sign-in is coming soon")}
-        className="flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-navy-dark/60 px-6 py-3 text-sm font-medium text-white transition-colors hover:border-teal/40"
+        onClick={handleGoogle}
+        disabled={googleSubmitting}
+        className="flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-navy-dark/60 px-6 py-3 text-sm font-medium text-white transition-colors hover:border-teal/40 disabled:opacity-50"
       >
         <GoogleIcon className="h-4 w-4" />
-        Continue with Google
+        {googleSubmitting ? "Signing in..." : "Continue with Google"}
       </button>
 
       <p className="mt-4 text-center text-sm text-muted-light">
