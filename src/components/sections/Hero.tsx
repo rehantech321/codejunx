@@ -98,31 +98,7 @@ export function Hero() {
         transition={{ duration: 0.7, delay: 0.3 }}
         className="relative mx-auto w-full max-w-3xl px-4 pb-20 sm:px-6 lg:pb-32"
       >
-        <div className="relative mx-auto w-full">
-          <div className="animate-float overflow-hidden rounded-2xl border border-white/10 bg-navy-dark/90 shadow-teal-glow-lg backdrop-blur">
-            <div className="flex items-center gap-1.5 border-b border-white/5 px-4 py-3">
-              <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-              <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
-              <span className="ml-3 text-xs text-muted">ship.ts</span>
-            </div>
-            <pre className="overflow-x-auto p-6 font-mono text-sm leading-8 text-white/85 sm:text-base">
-              {codeLines.map((line, i) => (
-                <div key={i} style={{ paddingLeft: `${line.indent * 1.25}rem` }}>
-                  <span className="mr-3 select-none text-muted/50">{i + 1}</span>
-                  <span className={line.text.includes("codejunx") ? "text-teal" : "text-white/85"}>
-                    {line.text}
-                  </span>
-                </div>
-              ))}
-            </pre>
-          </div>
-
-          <div
-            className="pointer-events-none absolute -bottom-6 -right-6 h-32 w-32 rounded-full bg-teal/20 blur-3xl"
-            aria-hidden="true"
-          />
-        </div>
+  
       </motion.div>
     </section>
   );
