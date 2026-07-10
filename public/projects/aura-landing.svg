@@ -1,23 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
   <defs>
-    <linearGradient id="bg-1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="hsl(174, 45%, 16%)"/>
-      <stop offset="100%" stop-color="hsl(174, 55%, 10%)"/>
-    </linearGradient>
-    <linearGradient id="line-1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="hsl(174, 85%, 62%)" stop-opacity="0"/>
-      <stop offset="50%" stop-color="hsl(174, 85%, 62%)" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="hsl(174, 85%, 62%)" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="grid-1" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="hsl(174, 85%, 62%)" stroke-opacity="0.06" stroke-width="1"/>
-    </pattern>
+    <clipPath id="clip-7">
+      <rect x="0" y="34" width="800" height="466" rx="0"/>
+    </clipPath>
   </defs>
-  <rect width="800" height="500" fill="url(#bg-1)"/>
-  <rect width="800" height="500" fill="url(#grid-1)"/>
-  <text x="310.4" y="130.2" font-family="monospace" font-size="33.4" fill="hsl(174, 85%, 62%)" opacity="0.08" font-weight="700">{ }</text><text x="127.9" y="421.3" font-family="monospace" font-size="31.7" fill="hsl(174, 85%, 62%)" opacity="0.09" font-weight="700">< ></text><text x="279.4" y="299.3" font-family="monospace" font-size="27.9" fill="hsl(174, 85%, 62%)" opacity="0.06" font-weight="700">( )</text><text x="431.5" y="215.3" font-family="monospace" font-size="39.5" fill="hsl(174, 85%, 62%)" opacity="0.12" font-weight="700">[ ]</text><text x="298.4" y="419.1" font-family="monospace" font-size="25.2" fill="hsl(174, 85%, 62%)" opacity="0.06" font-weight="700">//</text><text x="637.1" y="419.3" font-family="monospace" font-size="28.5" fill="hsl(174, 85%, 62%)" opacity="0.13" font-weight="700">{ }</text>
-  <path d="M0 340 Q 200 275 400 340 T 800 340" fill="none" stroke="url(#line-1)" stroke-width="3"/>
-  <circle cx="400" cy="200" r="70" fill="hsl(174, 85%, 62%)" opacity="0.08"/>
-  <text x="50%" y="464" text-anchor="middle" font-family="'Arial', sans-serif" font-size="26" letter-spacing="2" fill="#FFFFFF" font-weight="700" opacity="0.92">Aura Landing</text>
-  <text x="50%" y="488" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="4" fill="hsl(174, 85%, 62%)" opacity="0.8">PREVIEW</text>
+  <rect x="0.0" y="0.0" width="800.0" height="500.0" rx="14" fill="#1B202C" opacity="1"/>
+  
+  <rect x="0.0" y="0.0" width="800.0" height="500.0" rx="14" fill="#1B202C" opacity="1"/>
+  <rect x="0.0" y="0.0" width="800.0" height="34.0" rx="14" fill="#232A3A" opacity="1"/>
+  <rect x="0.0" y="20.0" width="800.0" height="14.0" rx="0" fill="#232A3A" opacity="1"/>
+  <circle cx="20.0" cy="17.0" r="4.5" fill="#F87171" opacity="1"/>
+  <circle cx="36.0" cy="17.0" r="4.5" fill="#FBBF24" opacity="1"/>
+  <circle cx="52.0" cy="17.0" r="4.5" fill="#4ADE80" opacity="1"/>
+  <rect x="310.0" y="8.0" width="180.0" height="18.0" rx="9" fill="#2A3244" opacity="1"/>
+  <text x="400.0" y="21.0" font-family="monospace" font-size="10" font-weight="500" fill="rgba(255,255,255,0.35)" text-anchor="middle">codejunx.dev/aura-landing</text>
+  
+  <g clip-path="url(#clip-7)" transform="translate(0, 34)">
+    <rect x="0.0" y="0.0" width="800.0" height="56.0" rx="0" fill="#232A3A" opacity="1"/><circle cx="28.0" cy="28.0" r="9" fill="#2EE6D6" opacity="1"/><text x="46.0" y="33.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="rgba(255,255,255,0.9)" text-anchor="start">Aura</text><text x="330.0" y="33.0" font-family="Arial, sans-serif" font-size="11" font-weight="500" fill="rgba(255,255,255,0.55)" text-anchor="start">Product</text><text x="410.0" y="33.0" font-family="Arial, sans-serif" font-size="11" font-weight="500" fill="rgba(255,255,255,0.55)" text-anchor="start">Pricing</text><text x="490.0" y="33.0" font-family="Arial, sans-serif" font-size="11" font-weight="500" fill="rgba(255,255,255,0.55)" text-anchor="start">Docs</text><rect x="670.0" y="14.0" width="100.0" height="28.0" rx="14" fill="#2EE6D6" opacity="1"/><text x="720.0" y="31.9" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0B1620" text-anchor="middle">Get Started</text><text x="400.0" y="90.0" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="rgba(255,255,255,0.9)" text-anchor="middle">Aura Landing</text><text x="400.0" y="116.0" font-family="Arial, sans-serif" font-size="12" font-weight="500" fill="rgba(255,255,255,0.55)" text-anchor="middle">Automated, animated, and ready for production.</text><rect x="330.0" y="134.0" width="140.0" height="34.0" rx="17" fill="#2EE6D6" opacity="1"/><text x="400.0" y="154.8" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0B1620" text-anchor="middle">Start Free Trial</text><rect x="24.0" y="198.0" width="237.3" height="278.0" rx="4" fill="#232A3A" opacity="1"/><circle cx="50.0" cy="228.0" r="14" fill="rgba(46,230,214,0.12)" opacity="1"/><text x="50.0" y="233.0" font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.9)" text-anchor="middle">⚡</text><text x="40.0" y="264.0" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="rgba(255,255,255,0.9)" text-anchor="start">Fast by default</text><rect x="40.0" y="280.0" width="197.3" height="7.0" rx="3.5" fill="rgba(255,255,255,0.35)" opacity="0.5"/><rect x="40.0" y="294.0" width="167.3" height="7.0" rx="3.5" fill="rgba(255,255,255,0.35)" opacity="0.5"/><rect x="281.3" y="198.0" width="237.3" height="278.0" rx="4" fill="#232A3A" opacity="1"/><circle cx="307.3" cy="228.0" r="14" fill="rgba(46,230,214,0.12)" opacity="1"/><text x="307.3" y="233.0" font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.9)" text-anchor="middle">🔒</text><text x="297.3" y="264.0" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="rgba(255,255,255,0.9)" text-anchor="start">Secure auth</text><rect x="297.3" y="280.0" width="197.3" height="7.0" rx="3.5" fill="rgba(255,255,255,0.35)" opacity="0.5"/><rect x="297.3" y="294.0" width="167.3" height="7.0" rx="3.5" fill="rgba(255,255,255,0.35)" opacity="0.5"/><rect x="538.7" y="198.0" width="237.3" height="278.0" rx="4" fill="#232A3A" opacity="1"/><circle cx="564.7" cy="228.0" r="14" fill="rgba(46,230,214,0.12)" opacity="1"/><text x="564.7" y="233.0" font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.9)" text-anchor="middle">📊</text><text x="554.7" y="264.0" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="rgba(255,255,255,0.9)" text-anchor="start">Live analytics</text><rect x="554.7" y="280.0" width="197.3" height="7.0" rx="3.5" fill="rgba(255,255,255,0.35)" opacity="0.5"/><rect x="554.7" y="294.0" width="167.3" height="7.0" rx="3.5" fill="rgba(255,255,255,0.35)" opacity="0.5"/>
+  </g>
+  <rect x="0.0" y="0.0" width="800.0" height="500.0" rx="14" fill="none" opacity="1" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
 </svg>

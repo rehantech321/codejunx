@@ -30,7 +30,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-orbitron)", "sans-serif"],
+        display: ["var(--font-space-grotesk)", "sans-serif"],
         body: ["var(--font-inter)", "sans-serif"],
       },
       backgroundImage: {

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Braces } from "lucide-react";
+import { ArrowRight, Braces, Check, Rocket } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
 
 const codeLines = [
@@ -10,6 +10,18 @@ const codeLines = [
   { indent: 1, text: "await codejunx.deploy(stack);" },
   { indent: 1, text: "return 'shipped 🚀';" },
   { indent: 0, text: "};" },
+];
+
+const checklistItems = [
+  { label: "Domain & SSL configured", done: true },
+  { label: "CI/CD pipeline live", done: true },
+  { label: "Performance audit", done: false },
+];
+
+const heroStats = [
+  { label: "Ready-to-ship projects", value: "150+" },
+  { label: "Professional services", value: "5" },
+  { label: "Avg. response time", value: "24h" },
 ];
 
 export function Hero() {
@@ -33,7 +45,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-teal/30 bg-teal/5 px-4 py-1.5 text-xs font-medium text-teal"
           >
             <Braces className="h-3.5 w-3.5" />
-            The marketplace for developer projects
+            Buy ready-made projects or hire us to build yours
           </motion.span>
 
           <motion.h1
@@ -57,8 +69,8 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="max-w-lg text-base text-muted-light sm:text-lg"
           >
-            Production-ready MERN, Next.js, React & Flutter source code — free or premium.
-            Download, customize, and ship. Or let our team build it for you.
+            Production-ready MERN, Next.js, React &amp; Flutter source code — free or premium.
+            Download, customize, and ship. Or hire our team to design, build, and deploy it for you.
           </motion.p>
 
           <motion.div
@@ -71,9 +83,24 @@ export function Hero() {
               Explore Projects
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </LinkButton>
-            <LinkButton href="/services" variant="outline" size="lg">
-              Hire Us
+            <LinkButton href="/services" variant="outline" size="lg" className="group">
+              <Rocket className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
+              Hire Us for Services
             </LinkButton>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="grid w-full max-w-md grid-cols-3 gap-4 border-t border-white/5 pt-6"
+          >
+            {heroStats.map((stat) => (
+              <div key={stat.label}>
+                <p className="font-display text-xl font-bold text-white sm:text-2xl">{stat.value}</p>
+                <p className="mt-0.5 text-xs leading-snug text-muted-light">{stat.label}</p>
+              </div>
+            ))}
           </motion.div>
         </div>
 
@@ -81,9 +108,9 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="relative mx-auto w-full max-w-md animate-float lg:max-w-lg"
+          className="relative mx-auto w-full max-w-md pb-16 pr-6 lg:max-w-lg"
         >
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-navy-dark/90 shadow-teal-glow-lg backdrop-blur">
+          <div className="animate-float overflow-hidden rounded-2xl border border-white/10 bg-navy-dark/90 shadow-teal-glow-lg backdrop-blur">
             <div className="flex items-center gap-1.5 border-b border-white/5 px-4 py-3">
               <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
               <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
@@ -105,6 +132,41 @@ export function Hero() {
               ))}
             </pre>
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.5 }}
+            className="absolute -bottom-2 -left-6 w-56 rounded-xl border border-white/10 bg-surface/95 p-4 shadow-teal-glow backdrop-blur sm:-left-10 sm:w-64"
+            style={{ animation: "float 6s ease-in-out infinite", animationDelay: "-3s" }}
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-light">
+                Service Request #0231
+              </span>
+              <span className="rounded-full bg-teal/15 px-2 py-0.5 text-[10px] font-semibold text-teal">
+                In Progress
+              </span>
+            </div>
+            <p className="mt-1.5 text-sm font-semibold text-white">Website Deployment</p>
+            <ul className="mt-3 space-y-1.5">
+              {checklistItems.map((item) => (
+                <li key={item.label} className="flex items-center gap-2 text-xs text-muted-light">
+                  <span
+                    className={
+                      item.done
+                        ? "flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-teal/20 text-teal"
+                        : "h-4 w-4 shrink-0 rounded-full border border-white/15"
+                    }
+                  >
+                    {item.done && <Check className="h-2.5 w-2.5" />}
+                  </span>
+                  {item.label}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
           <div className="pointer-events-none absolute -bottom-6 -right-6 h-32 w-32 rounded-full bg-teal/20 blur-3xl" aria-hidden="true" />
         </motion.div>
       </div>

@@ -1,23 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
   <defs>
-    <linearGradient id="bg-3" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="hsl(160, 45%, 16%)"/>
-      <stop offset="100%" stop-color="hsl(160, 55%, 10%)"/>
-    </linearGradient>
-    <linearGradient id="line-3" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="hsl(160, 85%, 62%)" stop-opacity="0"/>
-      <stop offset="50%" stop-color="hsl(160, 85%, 62%)" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="hsl(160, 85%, 62%)" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="grid-3" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="hsl(160, 85%, 62%)" stroke-opacity="0.06" stroke-width="1"/>
-    </pattern>
+    <clipPath id="clip-21">
+      <rect x="0" y="34" width="800" height="466" rx="0"/>
+    </clipPath>
   </defs>
-  <rect width="800" height="500" fill="url(#bg-3)"/>
-  <rect width="800" height="500" fill="url(#grid-3)"/>
-  <text x="699.7" y="65.7" font-family="monospace" font-size="28.6" fill="hsl(160, 85%, 62%)" opacity="0.11" font-weight="700">{ }</text><text x="62.3" y="431.2" font-family="monospace" font-size="36.3" fill="hsl(160, 85%, 62%)" opacity="0.07" font-weight="700">< ></text><text x="189.0" y="275.8" font-family="monospace" font-size="23.5" fill="hsl(160, 85%, 62%)" opacity="0.12" font-weight="700">( )</text><text x="187.2" y="60.1" font-family="monospace" font-size="22.2" fill="hsl(160, 85%, 62%)" opacity="0.11" font-weight="700">[ ]</text><text x="329.5" y="293.2" font-family="monospace" font-size="36.8" fill="hsl(160, 85%, 62%)" opacity="0.11" font-weight="700">//</text><text x="380.7" y="36.4" font-family="monospace" font-size="22.1" fill="hsl(160, 85%, 62%)" opacity="0.09" font-weight="700">{ }</text>
-  <path d="M0 340 Q 200 275 400 340 T 800 340" fill="none" stroke="url(#line-3)" stroke-width="3"/>
-  <circle cx="400" cy="200" r="70" fill="hsl(160, 85%, 62%)" opacity="0.08"/>
-  <text x="50%" y="464" text-anchor="middle" font-family="'Arial', sans-serif" font-size="26" letter-spacing="2" fill="#FFFFFF" font-weight="700" opacity="0.92">Automation Kit</text>
-  <text x="50%" y="488" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="4" fill="hsl(160, 85%, 62%)" opacity="0.8">PREVIEW</text>
+  <rect x="0.0" y="0.0" width="800.0" height="500.0" rx="14" fill="#1B202C" opacity="1"/>
+  
+  <rect x="0.0" y="0.0" width="800.0" height="500.0" rx="14" fill="#1B202C" opacity="1"/>
+  <rect x="0.0" y="0.0" width="800.0" height="34.0" rx="14" fill="#232A3A" opacity="1"/>
+  <rect x="0.0" y="20.0" width="800.0" height="14.0" rx="0" fill="#232A3A" opacity="1"/>
+  <circle cx="20.0" cy="17.0" r="4.5" fill="#F87171" opacity="1"/>
+  <circle cx="36.0" cy="17.0" r="4.5" fill="#FBBF24" opacity="1"/>
+  <circle cx="52.0" cy="17.0" r="4.5" fill="#4ADE80" opacity="1"/>
+  <rect x="310.0" y="8.0" width="180.0" height="18.0" rx="9" fill="#2A3244" opacity="1"/>
+  <text x="400.0" y="21.0" font-family="monospace" font-size="10" font-weight="500" fill="rgba(255,255,255,0.35)" text-anchor="middle">codejunx.dev/automation-kit</text>
+  
+  <g clip-path="url(#clip-21)" transform="translate(0, 34)">
+    <rect x="0.0" y="0.0" width="800.0" height="36.0" rx="0" fill="#232A3A" opacity="1"/><rect x="16.0" y="0.0" width="100.0" height="36.0" rx="0" fill="#1B202C" opacity="1"/><circle cx="28.0" cy="18.0" r="4" fill="#2EE6D6" opacity="1"/><text x="38.0" y="22.0" font-family="monospace" font-size="10" font-weight="600" fill="rgba(255,255,255,0.9)" text-anchor="start">index.js</text><circle cx="138.0" cy="18.0" r="4" fill="rgba(255,255,255,0.35)" opacity="1"/><text x="148.0" y="22.0" font-family="monospace" font-size="10" font-weight="600" fill="rgba(255,255,255,0.35)" text-anchor="start">queue.js</text><circle cx="248.0" cy="18.0" r="4" fill="rgba(255,255,255,0.35)" opacity="1"/><text x="258.0" y="22.0" font-family="monospace" font-size="10" font-weight="600" fill="rgba(255,255,255,0.35)" text-anchor="start">cron.js</text><rect x="0.0" y="36.0" width="800.0" height="290.0" rx="0" fill="#1B202C" opacity="1"/><text x="20.0" y="62.0" font-family="monospace" font-size="11.5" font-weight="400" fill="rgba(255,255,255,0.75)" text-anchor="start">import { Queue, Worker } from 'bullmq';</text><text x="20.0" y="81.0" font-family="monospace" font-size="11.5" font-weight="400" fill="rgba(255,255,255,0.75)" text-anchor="start"></text><text x="20.0" y="100.0" font-family="monospace" font-size="11.5" font-weight="400" fill="rgba(255,255,255,0.75)" text-anchor="start">const queue = new Queue('automation-kit');</text><text x="20.0" y="119.0" font-family="monospace" font-size="11.5" font-weight="400" fill="rgba(255,255,255,0.75)" text-anchor="start"></text><text x="20.0" y="138.0" font-family="monospace" font-size="11.5" font-weight="400" fill="rgba(255,255,255,0.75)" text-anchor="start">queue.add('sync-inventory', payload, {</text><text x="20.0" y="157.0" font-family="monospace" font-size="11.5" font-weight="400" fill="rgba(255,255,255,0.75)" text-anchor="start">  attempts: 3,</text><text x="20.0" y="176.0" font-family="monospace" font-size="11.5" font-weight="400" fill="rgba(255,255,255,0.75)" text-anchor="start">  backoff: { type: 'exponential', delay: 2000 },</text><text x="20.0" y="195.0" font-family="monospace" font-size="11.5" font-weight="400" fill="rgba(255,255,255,0.75)" text-anchor="start">});</text><text x="20.0" y="214.0" font-family="monospace" font-size="11.5" font-weight="400" fill="rgba(255,255,255,0.75)" text-anchor="start"></text><text x="20.0" y="233.0" font-family="monospace" font-size="11.5" font-weight="400" fill="rgba(255,255,255,0.75)" text-anchor="start">worker.on('completed', (job) => {</text><text x="20.0" y="252.0" font-family="monospace" font-size="11.5" font-weight="400" fill="rgba(255,255,255,0.75)" text-anchor="start">  logger.info(`job ${job.id} done`);</text><text x="20.0" y="271.0" font-family="monospace" font-size="11.5" font-weight="400" fill="rgba(255,255,255,0.75)" text-anchor="start">});</text><rect x="4.0" y="50.0" width="2.0" height="260.0" rx="4" fill="none" opacity="1"/><rect x="0.0" y="326.0" width="800.0" height="174.0" rx="0" fill="#0D1219" opacity="1"/><text x="16.0" y="348.0" font-family="monospace" font-size="11" font-weight="600" fill="#4ADE80" text-anchor="start">$ node worker.js</text><text x="16.0" y="368.0" font-family="monospace" font-size="10" font-weight="600" fill="rgba(255,255,255,0.55)" text-anchor="start">[queue] job #4471 completed in 212ms</text><text x="16.0" y="384.0" font-family="monospace" font-size="10" font-weight="600" fill="rgba(255,255,255,0.55)" text-anchor="start">[cron] next run scheduled in 5m</text><text x="16.0" y="400.0" font-family="monospace" font-size="10" font-weight="600" fill="rgba(255,255,255,0.55)" text-anchor="start">[worker] listening on 3 queues...</text>
+  </g>
+  <rect x="0.0" y="0.0" width="800.0" height="500.0" rx="14" fill="none" opacity="1" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
 </svg>

@@ -1,23 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
   <defs>
-    <linearGradient id="bg-8" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="hsl(195, 45%, 16%)"/>
-      <stop offset="100%" stop-color="hsl(195, 55%, 10%)"/>
-    </linearGradient>
-    <linearGradient id="line-8" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="hsl(195, 85%, 62%)" stop-opacity="0"/>
-      <stop offset="50%" stop-color="hsl(195, 85%, 62%)" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="hsl(195, 85%, 62%)" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="grid-8" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="hsl(195, 85%, 62%)" stroke-opacity="0.06" stroke-width="1"/>
-    </pattern>
+    <clipPath id="clip-56">
+      <rect x="0" y="34" width="800" height="466" rx="0"/>
+    </clipPath>
   </defs>
-  <rect width="800" height="500" fill="url(#bg-8)"/>
-  <rect width="800" height="500" fill="url(#grid-8)"/>
-  <text x="517.7" y="245.2" font-family="monospace" font-size="29.7" fill="hsl(195, 85%, 62%)" opacity="0.11" font-weight="700">{ }</text><text x="286.7" y="297.9" font-family="monospace" font-size="32.5" fill="hsl(195, 85%, 62%)" opacity="0.10" font-weight="700">< ></text><text x="693.5" y="133.5" font-family="monospace" font-size="30.7" fill="hsl(195, 85%, 62%)" opacity="0.11" font-weight="700">( )</text><text x="231.9" y="356.1" font-family="monospace" font-size="35.1" fill="hsl(195, 85%, 62%)" opacity="0.08" font-weight="700">[ ]</text><text x="634.1" y="211.3" font-family="monospace" font-size="34.1" fill="hsl(195, 85%, 62%)" opacity="0.12" font-weight="700">//</text><text x="591.2" y="101.1" font-family="monospace" font-size="30.7" fill="hsl(195, 85%, 62%)" opacity="0.11" font-weight="700">{ }</text>
-  <path d="M0 340 Q 200 275 400 340 T 800 340" fill="none" stroke="url(#line-8)" stroke-width="3"/>
-  <circle cx="400" cy="200" r="70" fill="hsl(195, 85%, 62%)" opacity="0.08"/>
-  <text x="50%" y="464" text-anchor="middle" font-family="'Arial', sans-serif" font-size="26" letter-spacing="2" fill="#FFFFFF" font-weight="700" opacity="0.92">Portfolio UI Kit</text>
-  <text x="50%" y="488" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="4" fill="hsl(195, 85%, 62%)" opacity="0.8">PREVIEW</text>
+  <rect x="0.0" y="0.0" width="800.0" height="500.0" rx="14" fill="#1B202C" opacity="1"/>
+  
+  <rect x="0.0" y="0.0" width="800.0" height="500.0" rx="14" fill="#1B202C" opacity="1"/>
+  <rect x="0.0" y="0.0" width="800.0" height="34.0" rx="14" fill="#232A3A" opacity="1"/>
+  <rect x="0.0" y="20.0" width="800.0" height="14.0" rx="0" fill="#232A3A" opacity="1"/>
+  <circle cx="20.0" cy="17.0" r="4.5" fill="#F87171" opacity="1"/>
+  <circle cx="36.0" cy="17.0" r="4.5" fill="#FBBF24" opacity="1"/>
+  <circle cx="52.0" cy="17.0" r="4.5" fill="#4ADE80" opacity="1"/>
+  <rect x="310.0" y="8.0" width="180.0" height="18.0" rx="9" fill="#2A3244" opacity="1"/>
+  <text x="400.0" y="21.0" font-family="monospace" font-size="10" font-weight="500" fill="rgba(255,255,255,0.35)" text-anchor="middle">codejunx.dev/portfolio-ui-kit</text>
+  
+  <g clip-path="url(#clip-56)" transform="translate(0, 34)">
+    <text x="28.0" y="40.0" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="rgba(255,255,255,0.9)" text-anchor="start">Component Library</text><text x="28.0" y="62.0" font-family="Arial, sans-serif" font-size="11" font-weight="500" fill="rgba(255,255,255,0.55)" text-anchor="start">Buttons, inputs, cards &amp; color tokens</text><rect x="28.0" y="90.0" width="744.0" height="90.0" rx="4" fill="#232A3A" opacity="1"/><text x="44.0" y="114.0" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="rgba(255,255,255,0.55)" text-anchor="start">Buttons</text><rect x="44.0" y="128.0" width="100.0" height="32.0" rx="16" fill="#2EE6D6" opacity="1"/><text x="94.0" y="147.8" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0B1620" text-anchor="middle">Primary</text><rect x="156.0" y="128.0" width="100.0" height="32.0" rx="16" fill="none" opacity="1" stroke="#2EE6D6" stroke-width="1.5"/><text x="206.0" y="148.0" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#2EE6D6" text-anchor="middle">Outline</text><rect x="268.0" y="128.0" width="100.0" height="32.0" rx="16" fill="#2A3244" opacity="1"/><text x="318.0" y="148.0" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="rgba(255,255,255,0.55)" text-anchor="middle">Ghost</text><rect x="28.0" y="200.0" width="357.1" height="90.0" rx="4" fill="#232A3A" opacity="1"/><text x="44.0" y="224.0" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="rgba(255,255,255,0.55)" text-anchor="start">Inputs</text><rect x="44.0" y="238.0" width="325.1" height="32.0" rx="8" fill="#2A3244" opacity="1" stroke="rgba(46,230,214,0.35)" stroke-width="1"/><text x="56.0" y="258.0" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="rgba(255,255,255,0.35)" text-anchor="start">Email address</text><rect x="414.9" y="200.0" width="357.1" height="90.0" rx="4" fill="#232A3A" opacity="1"/><text x="430.9" y="224.0" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="rgba(255,255,255,0.55)" text-anchor="start">Toggles</text><rect x="430.9" y="240.0" width="30.0" height="14.0" rx="7" fill="#2EE6D6" opacity="0.8"/><circle cx="452.9" cy="247.0" r="6" fill="#fff" opacity="1"/><rect x="470.9" y="242.0" width="80.0" height="6.0" rx="3" fill="rgba(255,255,255,0.35)" opacity="0.3"/><rect x="430.9" y="256.0" width="30.0" height="14.0" rx="7" fill="#2A3244" opacity="1"/><circle cx="437.9" cy="263.0" r="6" fill="#fff" opacity="1"/><rect x="470.9" y="258.0" width="80.0" height="6.0" rx="3" fill="rgba(255,255,255,0.35)" opacity="0.3"/><rect x="430.9" y="272.0" width="30.0" height="14.0" rx="7" fill="#2EE6D6" opacity="0.8"/><circle cx="452.9" cy="279.0" r="6" fill="#fff" opacity="1"/><rect x="470.9" y="274.0" width="80.0" height="6.0" rx="3" fill="rgba(255,255,255,0.35)" opacity="0.3"/><rect x="28.0" y="310.0" width="744.0" height="166.0" rx="4" fill="#232A3A" opacity="1"/><text x="44.0" y="334.0" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="rgba(255,255,255,0.55)" text-anchor="start">Color Tokens</text><rect x="44.0" y="348.0" width="108.7" height="40.0" rx="8" fill="#2EE6D6" opacity="0.85"/><rect x="164.7" y="348.0" width="108.7" height="40.0" rx="8" fill="#A78BFA" opacity="0.85"/><rect x="285.3" y="348.0" width="108.7" height="40.0" rx="8" fill="#FBBF24" opacity="0.85"/><rect x="406.0" y="348.0" width="108.7" height="40.0" rx="8" fill="#4ADE80" opacity="0.85"/><rect x="526.7" y="348.0" width="108.7" height="40.0" rx="8" fill="#F87171" opacity="0.85"/><rect x="647.3" y="348.0" width="108.7" height="40.0" rx="8" fill="rgba(255,255,255,0.35)" opacity="0.4"/>
+  </g>
+  <rect x="0.0" y="0.0" width="800.0" height="500.0" rx="14" fill="none" opacity="1" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
 </svg>
