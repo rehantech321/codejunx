@@ -4,14 +4,6 @@ import { motion } from "framer-motion";
 import { ArrowRight, Braces, Rocket } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
 
-const codeLines = [
-  { indent: 0, text: "const ship = async () => {" },
-  { indent: 1, text: "const stack = ['MERN', 'Next.js'];" },
-  { indent: 1, text: "await codejunx.deploy(stack);" },
-  { indent: 1, text: "return 'shipped 🚀';" },
-  { indent: 0, text: "};" },
-];
-
 const heroStats = [
   { label: "Ready-to-ship projects", value: "150+" },
   { label: "Professional services", value: "5" },
@@ -27,7 +19,7 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 pb-16 text-center sm:px-6 lg:px-8">
+      <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 pb-20 text-center sm:px-6 sm:pb-28 lg:px-8">
         <motion.span
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -91,15 +83,6 @@ export function Hero() {
           ))}
         </motion.div>
       </div>
-
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.3 }}
-        className="relative mx-auto w-full max-w-3xl px-4 pb-20 sm:px-6 lg:pb-32"
-      >
-  
-      </motion.div>
     </section>
   );
 }
