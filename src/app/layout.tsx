@@ -5,6 +5,7 @@ import { Toaster } from "sonner";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollToTop from "@/components/layout/ScrollToTop";
+import { ChatWidget } from "@/components/shared/ChatWidget";
 import { StoreProvider } from "@/lib/store";
 import { AuthProvider } from "@/lib/auth-context";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
@@ -70,6 +71,7 @@ export default function RootLayout({
             <main>{children}</main>
             <Footer />
             <ScrollToTop />
+            <ChatWidget />
             <Toaster
               theme="dark"
               position="bottom-right"

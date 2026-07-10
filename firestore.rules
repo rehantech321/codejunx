@@ -44,5 +44,20 @@ service cloud.firestore {
       allow read, write: if isSignedIn() && request.auth.uid == uid;
       allow read: if isAdmin();
     }
+
+    // Support chat — one thread per user (doc id == user's uid), messages
+    // in a subcollection. Owner or admin can read/write; message sender
+    // must match the authenticated caller.
+    match /chats/{chatId} {
+      allow read, update: if isAdmin() || (isSignedIn() && request.auth.uid == chatId);
+      allow create: if isSignedIn() && request.auth.uid == chatId;
+
+      match /messages/{messageId} {
+        allow read: if isAdmin() || (isSignedIn() && request.auth.uid == chatId);
+        allow create: if (isAdmin() || (isSignedIn() && request.auth.uid == chatId)) &&
+          request.resource.data.senderId == request.auth.uid;
+        allow update, delete: if false;
+      }
+    }
   }
 }

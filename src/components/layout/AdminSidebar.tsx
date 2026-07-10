@@ -1,27 +1,40 @@
 "use client";
 
 import { useState } from "react";
-import { LayoutDashboard, PackagePlus, Wrench, ClipboardList, LogOut, Menu, X, ShieldCheck } from "lucide-react";
+import {
+  LayoutDashboard,
+  PackagePlus,
+  Wrench,
+  ClipboardList,
+  MessagesSquare,
+  LogOut,
+  Menu,
+  X,
+  ShieldCheck,
+} from "lucide-react";
 import { Logo } from "./Logo";
 import { cn } from "@/lib/utils";
 
-export type AdminTab = "overview" | "projects" | "services" | "orders";
+export type AdminTab = "overview" | "projects" | "services" | "orders" | "messages";
 
 const NAV_ITEMS: { id: AdminTab; label: string; icon: typeof LayoutDashboard }[] = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "projects", label: "Projects", icon: PackagePlus },
   { id: "services", label: "Services", icon: Wrench },
   { id: "orders", label: "Orders", icon: ClipboardList },
+  { id: "messages", label: "Messages", icon: MessagesSquare },
 ];
 
 export function AdminSidebar({
   active,
   onChange,
   onLogout,
+  unreadCount = 0,
 }: {
   active: AdminTab;
   onChange: (tab: AdminTab) => void;
   onLogout: () => void;
+  unreadCount?: number;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -42,6 +55,11 @@ export function AdminSidebar({
         >
           <item.icon className="h-4 w-4 shrink-0" />
           {item.label}
+          {item.id === "messages" && unreadCount > 0 && (
+            <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">
+              {unreadCount}
+            </span>
+          )}
         </button>
       ))}
     </nav>

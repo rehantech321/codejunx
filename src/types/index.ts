@@ -102,3 +102,25 @@ export interface Order {
   date: string;
   setup?: SetupRequest;
 }
+
+export type ChatRole = "user" | "admin";
+
+export interface ChatMessage {
+  id: string;
+  senderId: string;
+  senderRole: ChatRole;
+  text: string;
+  createdAt: number;
+}
+
+export interface Chat {
+  id: string;
+  userName: string;
+  userEmail: string;
+  lastMessage: string;
+  lastMessageAt: number;
+  lastMessageBy: ChatRole;
+  unreadByAdmin: boolean;
+  unreadByUser: boolean;
+  createdAt: number;
+}
