@@ -5,35 +5,44 @@ import { Monitor, CloudUpload, SkipForward, ArrowRight } from "lucide-react";
 import type { DeployPlatform, RemoteTool, SetupMethod, SetupRequest } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { Input, Select, Textarea } from "@/components/ui/Input";
-import { REMOTE_TOOLS, DEPLOY_PLATFORMS } from "@/lib/constants";
-import { cn } from "@/lib/utils";
+import { REMOTE_TOOLS, DEPLOY_PLATFORMS, SETUP_FEES } from "@/lib/constants";
+import { cn, formatPrice } from "@/lib/utils";
 
-const OPTIONS: { value: SetupMethod; title: string; description: string; icon: typeof Monitor }[] = [
+const OPTIONS: {
+  value: SetupMethod;
+  title: string;
+  description: string;
+  icon: typeof Monitor;
+  priceLabel: string;
+}[] = [
   {
     value: "remote_session",
     title: "Remote Setup Session",
     description: "We'll set it up live on your system via AnyDesk or Zoom.",
     icon: Monitor,
+    priceLabel: formatPrice(SETUP_FEES.remote_session),
   },
   {
     value: "deploy_account",
     title: "Deploy to My Account",
     description: "We'll deploy it straight to your Vercel, Netlify, or Hostinger account.",
     icon: CloudUpload,
+    priceLabel: formatPrice(SETUP_FEES.deploy_account),
   },
   {
     value: "self_setup",
     title: "I'll Set It Up Myself",
     description: "Skip this — I've got the setup guide, thanks.",
     icon: SkipForward,
+    priceLabel: "Free",
   },
 ];
 
 export function SetupAssistanceStep({
-  onSubmit,
+  onChoose,
   submitting,
 }: {
-  onSubmit: (setup: SetupRequest) => void;
+  onChoose: (setup: SetupRequest) => void;
   submitting: boolean;
 }) {
   const [method, setMethod] = useState<SetupMethod | null>(null);
@@ -45,27 +54,28 @@ export function SetupAssistanceStep({
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!method) return;
-    onSubmit({
+    onChoose({
       method,
       remoteTool: method === "remote_session" ? remoteTool : undefined,
       deployPlatform: method === "deploy_account" ? deployPlatform : undefined,
       preferredTime: method === "remote_session" ? preferredTime.trim() || undefined : undefined,
       notes: notes.trim() || undefined,
+      fee: method === "self_setup" ? undefined : SETUP_FEES[method],
     });
   };
 
   const submitLabel =
     method === "remote_session"
-      ? "Request Setup Session"
+      ? `Continue to Payment — ${formatPrice(SETUP_FEES.remote_session)}`
       : method === "deploy_account"
-        ? "Request Deployment"
-        : "Finish";
+        ? `Continue to Payment — ${formatPrice(SETUP_FEES.deploy_account)}`
+        : "Finish — Free";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
       <div>
         <p className="text-sm font-medium text-white">Need help getting it running?</p>
-        <p className="mt-1 text-xs text-muted-light">Optional — pick one, or skip if you&apos;ve got this.</p>
+        <p className="mt-1 text-xs text-muted-light">Optional add-on — pick one, or skip if you&apos;ve got this.</p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -81,7 +91,17 @@ export function SetupAssistanceStep({
                 : "border-white/10 bg-navy-dark/40 hover:border-teal/40"
             )}
           >
-            <opt.icon className={cn("h-5 w-5", method === opt.value ? "text-teal" : "text-muted-light")} />
+            <div className="flex w-full items-start justify-between">
+              <opt.icon className={cn("h-5 w-5", method === opt.value ? "text-teal" : "text-muted-light")} />
+              <span
+                className={cn(
+                  "rounded-full px-2 py-0.5 text-[10px] font-semibold",
+                  opt.value === "self_setup" ? "bg-emerald-500/15 text-emerald-400" : "bg-teal/15 text-teal"
+                )}
+              >
+                {opt.priceLabel}
+              </span>
+            </div>
             <span className="text-xs font-semibold text-white">{opt.title}</span>
             <span className="text-[11px] leading-snug text-muted-light">{opt.description}</span>
           </button>

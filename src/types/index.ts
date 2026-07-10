@@ -85,6 +85,8 @@ export interface SetupRequest {
   deployPlatform?: DeployPlatform;
   preferredTime?: string;
   notes?: string;
+  fee?: number;
+  paid?: boolean;
 }
 
 export interface Order {

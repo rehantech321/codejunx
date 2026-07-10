@@ -1,50 +1,43 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { toast } from "sonner";
-import { Download, Gift, ShoppingCart } from "lucide-react";
+import { Download, ShoppingCart, Gift, Clock, Loader2, PartyPopper, CreditCard, LifeBuoy } from "lucide-react";
 import type { Project, SetupRequest } from "@/types";
 import { Button, LinkButton } from "@/components/ui/Button";
-import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input";
+import { Card } from "@/components/ui/Card";
 import { SetupAssistanceStep } from "@/components/shared/SetupAssistanceStep";
+import { StepIndicator, type StepState } from "@/components/shared/StepIndicator";
 import { formatPrice } from "@/lib/utils";
 import { useStore } from "@/lib/store";
-
-type Step = "idle" | "checkout" | "setup";
-
-const SETUP_TOASTS: Record<SetupRequest["method"], { title: string; description: string }> = {
-  remote_session: {
-    title: "Setup session requested",
-    description: "Our team will reach out to schedule your AnyDesk/Zoom session.",
-  },
-  deploy_account: {
-    title: "Deployment requested",
-    description: "Our team will reach out to deploy this to your account.",
-  },
-  self_setup: {
-    title: "You're all set!",
-    description: "Check the included setup guide to get started.",
-  },
-};
+import { getStage } from "@/lib/order-stage";
 
 export function ProjectActions({ project }: { project: Project }) {
-  const { addOrder } = useStore();
-  const [step, setStep] = useState<Step>("idle");
+  const { orders, addOrder, updateOrder } = useStore();
   const [submitting, setSubmitting] = useState(false);
-  const [customer, setCustomer] = useState({ name: "Guest User", email: "guest@codejunx.dev" });
 
-  const closeFlow = () => {
-    setStep("idle");
-    setSubmitting(false);
-  };
+  const order = orders.find(
+    (o) => o.itemSlug === project.slug && (o.type === "purchase" || o.type === "download")
+  );
+  const stage = getStage(order);
+  const skip = order?.setup?.method === "self_setup";
 
-  const handleDownloadClick = () => {
-    toast.success(`${project.title} download started`, { description: "Check your downloads folder." });
-    setStep("setup");
-  };
+  const steps = [
+    project.pricing === "free" ? "Get Project" : `Buy — ${formatPrice(project.price ?? 0)}`,
+    "Setup",
+    "Payment",
+    "In Progress",
+    "Done",
+  ].map((label, i) => {
+    const n = i + 1;
+    let state: StepState = n < stage ? "done" : n === stage ? "active" : "upcoming";
+    if ((n === 3 || n === 4) && skip) state = "skipped";
+    return { label, state };
+  });
 
-  const handleCheckout = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleGetProject = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const name = String(form.get("name") ?? "");
@@ -52,86 +45,166 @@ export function ProjectActions({ project }: { project: Project }) {
 
     setSubmitting(true);
     setTimeout(() => {
-      setSubmitting(false);
-      setCustomer({ name, email });
-      toast.success("Purchase confirmed", {
-        description: `${project.title} — ${formatPrice(project.price ?? 0)}`,
-      });
-      setStep("setup");
-    }, 800);
-  };
-
-  const handleSetupSubmit = (setup: SetupRequest) => {
-    setSubmitting(true);
-    setTimeout(() => {
       addOrder({
         type: project.pricing === "free" ? "download" : "purchase",
         item: project.title,
         itemSlug: project.slug,
-        customerName: customer.name,
-        customerEmail: customer.email,
+        customerName: name,
+        customerEmail: email,
         amount: project.pricing === "free" ? 0 : project.price ?? 0,
-        status: setup.method === "self_setup" ? "completed" : "pending",
-        setup,
       });
       setSubmitting(false);
-      const { title, description } = SETUP_TOASTS[setup.method];
-      toast.success(title, { description });
-      closeFlow();
-    }, 500);
+      toast.success(project.pricing === "free" ? `${project.title} download started` : "Purchase confirmed", {
+        description:
+          project.pricing === "free"
+            ? "Check your downloads folder."
+            : `${project.title} — ${formatPrice(project.price ?? 0)}`,
+      });
+    }, 700);
   };
 
-  if (project.pricing === "free") {
-    return (
-      <>
-        <Button size="lg" className="w-full" onClick={handleDownloadClick}>
-          <Download className="h-4 w-4" />
-          Download Now — Free
-        </Button>
+  const handleChooseSetup = (setup: SetupRequest) => {
+    if (!order) return;
+    setSubmitting(true);
+    setTimeout(() => {
+      if (setup.method === "self_setup") {
+        updateOrder(order.id, { setup, status: "completed" });
+        toast.success("You're all set!", { description: "Check the included setup guide to get started." });
+      } else {
+        updateOrder(order.id, { setup });
+      }
+      setSubmitting(false);
+    }, 400);
+  };
 
-        <Modal open={step === "setup"} onClose={closeFlow} title="One More Thing">
-          <SetupAssistanceStep onSubmit={handleSetupSubmit} submitting={submitting} />
-        </Modal>
-      </>
-    );
-  }
+  const handlePaySetupFee = () => {
+    if (!order || !order.setup) return;
+    setSubmitting(true);
+    setTimeout(() => {
+      updateOrder(order.id, { setup: { ...order.setup!, paid: true } });
+      toast.success("Payment received", {
+        description: "Our team has been notified and will reach out shortly.",
+      });
+      setSubmitting(false);
+    }, 700);
+  };
 
   return (
-    <div className="flex flex-col gap-4">
-      <Button size="lg" className="w-full" onClick={() => setStep("checkout")}>
-        <ShoppingCart className="h-4 w-4" />
-        Buy Now — {formatPrice(project.price ?? 0)}
-      </Button>
+    <Card hoverGlow={false}>
+      <StepIndicator steps={steps} />
 
-      <div className="flex items-center gap-3 rounded-xl border border-teal/30 bg-teal/5 p-4">
-        <Gift className="h-8 w-8 shrink-0 text-teal" />
-        <div className="flex-1">
-          <p className="text-sm font-medium text-white">Or invite 3 friends to unlock it FREE 🎁</p>
-          <p className="mt-0.5 text-xs text-muted-light">No purchase needed — just share your referral code.</p>
-        </div>
-      </div>
-      <LinkButton href="/invite" variant="outline" size="md" className="w-full">
-        Invite Friends
-      </LinkButton>
+      <div className="mt-6">
+        {stage === 1 && (
+          <div className="flex flex-col gap-4">
+            <form onSubmit={handleGetProject} noValidate className="flex flex-col gap-4">
+              <Input id="stage1-name" name="name" label="Full Name" placeholder="Jane Doe" required />
+              <Input id="stage1-email" name="email" type="email" label="Email" placeholder="jane@example.com" required />
+              <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+                {submitting ? (
+                  "Processing..."
+                ) : project.pricing === "free" ? (
+                  <>
+                    <Download className="h-4 w-4" />
+                    Download Now — Free
+                  </>
+                ) : (
+                  <>
+                    <ShoppingCart className="h-4 w-4" />
+                    Buy Now — {formatPrice(project.price ?? 0)}
+                  </>
+                )}
+              </Button>
+            </form>
 
-      <Modal open={step === "checkout"} onClose={closeFlow} title="Checkout">
-        <form onSubmit={handleCheckout} className="flex flex-col gap-4">
-          <div className="rounded-xl border border-white/10 bg-navy-dark/60 p-4">
-            <p className="text-sm font-medium text-white">{project.title}</p>
-            <p className="mt-1 text-xs text-muted-light">Full source code, docs, and setup guide</p>
-            <p className="mt-3 font-display text-2xl font-bold text-teal">{formatPrice(project.price ?? 0)}</p>
+            {project.pricing === "paid" && (
+              <>
+                <div className="flex items-center gap-3 rounded-xl border border-teal/30 bg-teal/5 p-4">
+                  <Gift className="h-8 w-8 shrink-0 text-teal" />
+                  <div className="flex-1">
+                    <p className="text-sm font-medium text-white">Or invite 3 friends to unlock it FREE 🎁</p>
+                    <p className="mt-0.5 text-xs text-muted-light">
+                      No purchase needed — just share your referral code.
+                    </p>
+                  </div>
+                </div>
+                <LinkButton href="/invite" variant="outline" size="md" className="w-full">
+                  Invite Friends
+                </LinkButton>
+              </>
+            )}
           </div>
-          <Input id="checkout-name" name="name" label="Full Name" placeholder="Jane Doe" required />
-          <Input id="checkout-email" name="email" type="email" label="Email" placeholder="jane@example.com" required />
-          <Button type="submit" size="lg" className="w-full" disabled={submitting}>
-            {submitting ? "Processing..." : `Pay ${formatPrice(project.price ?? 0)}`}
-          </Button>
-        </form>
-      </Modal>
+        )}
 
-      <Modal open={step === "setup"} onClose={closeFlow} title="One More Thing">
-        <SetupAssistanceStep onSubmit={handleSetupSubmit} submitting={submitting} />
-      </Modal>
-    </div>
+        {stage === 2 && <SetupAssistanceStep onChoose={handleChooseSetup} submitting={submitting} />}
+
+        {stage === 3 && order?.setup && (
+          <div className="flex flex-col gap-4">
+            <div className="rounded-xl border border-white/10 bg-navy-dark/60 p-4">
+              <p className="text-sm font-medium text-white">
+                {order.setup.method === "remote_session" ? "Remote Setup Session" : "Deploy to My Account"}
+              </p>
+              <p className="mt-1 text-xs text-muted-light">
+                {order.setup.method === "remote_session"
+                  ? `via ${order.setup.remoteTool}${order.setup.preferredTime ? ` · ${order.setup.preferredTime}` : ""}`
+                  : `Platform: ${order.setup.deployPlatform}`}
+              </p>
+              <p className="mt-3 font-display text-2xl font-bold text-teal">{formatPrice(order.setup.fee ?? 0)}</p>
+            </div>
+            <Button size="lg" className="w-full" onClick={handlePaySetupFee} disabled={submitting}>
+              {submitting ? (
+                "Processing..."
+              ) : (
+                <>
+                  <CreditCard className="h-4 w-4" />
+                  Pay {formatPrice(order.setup.fee ?? 0)}
+                </>
+              )}
+            </Button>
+          </div>
+        )}
+
+        {stage === 4 && order?.setup && (
+          <div className="flex flex-col items-center gap-3 rounded-xl border border-white/5 bg-navy-dark/40 p-6 text-center">
+            {order.status === "in_progress" ? (
+              <Loader2 className="h-8 w-8 animate-spin text-teal" />
+            ) : (
+              <Clock className="h-8 w-8 text-teal" />
+            )}
+            <p className="text-sm font-semibold text-white">
+              {order.status === "in_progress" ? "Our team is on it" : "Waiting to get started"}
+            </p>
+            <p className="text-xs leading-relaxed text-muted-light">
+              {order.setup.method === "remote_session"
+                ? "We'll reach out to confirm your session time and connect via " + order.setup.remoteTool + "."
+                : `We'll reach out and deploy this to your ${order.setup.deployPlatform} account.`}
+            </p>
+            <Link
+              href="/contact"
+              className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-teal hover:underline"
+            >
+              <LifeBuoy className="h-3.5 w-3.5" />
+              Need to reach us sooner? Contact support
+            </Link>
+          </div>
+        )}
+
+        {stage === 5 && order && (
+          <div className="flex flex-col items-center gap-3 rounded-xl border border-teal/20 bg-teal/5 p-6 text-center">
+            <PartyPopper className="h-8 w-8 text-teal" />
+            <p className="text-sm font-semibold text-white">All done!</p>
+            <p className="text-xs leading-relaxed text-muted-light">
+              {order.setup?.method === "remote_session" && "Your remote setup session is complete. Enjoy!"}
+              {order.setup?.method === "deploy_account" &&
+                `Your project is live on your ${order.setup.deployPlatform} account.`}
+              {(!order.setup || order.setup.method === "self_setup") &&
+                "You're ready to go — check the included setup guide anytime."}
+            </p>
+            <LinkButton href="/dashboard" variant="outline" size="sm" className="mt-2">
+              View in Dashboard
+            </LinkButton>
+          </div>
+        )}
+      </div>
+    </Card>
   );
 }

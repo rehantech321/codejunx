@@ -125,7 +125,7 @@ export function ProjectDetailView({ slug }: { slug: string }) {
         </div>
 
         <div className="lg:col-span-1">
-          <div className="sticky top-24 rounded-2xl border border-white/5 bg-surface p-6">
+          <div className="sticky top-24">
             <ProjectActions project={project} />
           </div>
         </div>

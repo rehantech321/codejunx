@@ -15,11 +15,14 @@ function SetupCell({ setup }: { setup: Order["setup"] }) {
   const Icon = SETUP_ICONS[setup.method];
   const label =
     setup.method === "remote_session"
-      ? `Remote · ${setup.remoteTool}`
+      ? `Remote · ${setup.remoteTool}${setup.fee ? ` · ${formatPrice(setup.fee)}` : ""}`
       : setup.method === "deploy_account"
-        ? `Deploy · ${setup.deployPlatform}`
+        ? `Deploy · ${setup.deployPlatform}${setup.fee ? ` · ${formatPrice(setup.fee)}` : ""}`
         : "Self-setup";
-  const tooltip = [setup.preferredTime, setup.notes].filter(Boolean).join(" — ") || undefined;
+  const tooltip =
+    [setup.preferredTime, setup.notes, setup.paid !== undefined ? (setup.paid ? "Fee paid" : "Fee unpaid") : undefined]
+      .filter(Boolean)
+      .join(" — ") || undefined;
   return (
     <span
       title={tooltip}

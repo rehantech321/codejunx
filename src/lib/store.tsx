@@ -118,6 +118,7 @@ interface StoreContextValue {
   deleteService: (slug: string) => void;
   addOrder: (input: NewOrderInput) => Order;
   updateOrderStatus: (id: string, status: OrderStatus) => void;
+  updateOrder: (id: string, patch: Partial<Order>) => void;
   deleteOrder: (id: string) => void;
 }
 
@@ -254,6 +255,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const updateOrder = useCallback((id: string, patch: Partial<Order>) => {
+    setOrders((prev) => {
+      const next = prev.map((o) => (o.id === id ? { ...o, ...patch } : o));
+      writeLS(LS_KEYS.orders, next);
+      return next;
+    });
+  }, []);
+
   const deleteOrder = useCallback((id: string) => {
     setOrders((prev) => {
       const next = prev.filter((o) => o.id !== id);
@@ -274,6 +283,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     deleteService,
     addOrder,
     updateOrderStatus,
+    updateOrder,
     deleteOrder,
   };
 
