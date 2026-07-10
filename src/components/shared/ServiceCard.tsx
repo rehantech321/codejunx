@@ -1,17 +1,10 @@
 "use client";
 
-import { Check, Code2, PenTool, Rocket, Smartphone, Wrench, type LucideIcon } from "lucide-react";
+import { Check } from "lucide-react";
 import type { Service } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { formatPrice } from "@/lib/utils";
-
-const SERVICE_ICONS: Record<string, LucideIcon> = {
-  Code2,
-  Smartphone,
-  Rocket,
-  PenTool,
-  Wrench,
-};
+import { getServiceIcon } from "@/lib/service-icons";
 
 export function ServiceCard({
   service,
@@ -20,7 +13,7 @@ export function ServiceCard({
   service: Service;
   onRequestQuote: (service: Service) => void;
 }) {
-  const Icon = SERVICE_ICONS[service.icon] ?? Code2;
+  const Icon = getServiceIcon(service.icon);
 
   return (
     <div className="group flex flex-col rounded-2xl border border-white/5 bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/30 hover:shadow-teal-glow">

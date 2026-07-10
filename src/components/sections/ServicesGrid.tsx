@@ -3,15 +3,16 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import type { Service } from "@/types";
-import { services } from "@/lib/data";
 import { ServiceCard } from "@/components/shared/ServiceCard";
 import { Reveal } from "@/components/shared/Reveal";
 import { Modal } from "@/components/ui/Modal";
 import { Input, Select, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { BUDGET_RANGES } from "@/lib/constants";
+import { useStore } from "@/lib/store";
 
 export function ServicesGrid() {
+  const { services, addOrder } = useStore();
   const [activeService, setActiveService] = useState<Service | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -19,9 +20,27 @@ export function ServicesGrid() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!activeService) return;
+    const form = new FormData(e.currentTarget);
+    const name = String(form.get("name") ?? "");
+    const email = String(form.get("email") ?? "");
+    const whatsapp = String(form.get("whatsapp") ?? "");
+    const details = String(form.get("details") ?? "");
+    const budget = String(form.get("budget") ?? "");
+
     setSubmitting(true);
     setTimeout(() => {
       setSubmitting(false);
+      addOrder({
+        type: "service_request",
+        item: activeService.title,
+        itemSlug: activeService.slug,
+        customerName: name,
+        customerEmail: email,
+        details: [whatsapp && `WhatsApp: ${whatsapp}`, budget && `Budget: ${budget}`, details]
+          .filter(Boolean)
+          .join(" — "),
+      });
       closeModal();
       toast.success("Quote request sent!", {
         description: "Our team will reach out within 24 hours.",

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { projects } from "@/lib/data";
 import { ProjectsExplorer } from "@/components/sections/ProjectsExplorer";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
@@ -21,7 +20,7 @@ export default function ProjectsPage() {
         />
 
         <div className="mt-10">
-          <ProjectsExplorer projects={projects} />
+          <ProjectsExplorer />
         </div>
       </div>
     </div>

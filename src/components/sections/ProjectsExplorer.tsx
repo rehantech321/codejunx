@@ -2,17 +2,18 @@
 
 import { useMemo, useState, useEffect } from "react";
 import { Search } from "lucide-react";
-import type { Project } from "@/types";
 import { PROJECT_CATEGORIES } from "@/lib/constants";
 import { ProjectCard } from "@/components/shared/ProjectCard";
 import { ProjectCardSkeleton } from "@/components/ui/Skeleton";
 import { cn } from "@/lib/utils";
+import { useStore } from "@/lib/store";
 
 const PAGE_SIZE = 6;
 
 type PricingFilter = "all" | "free" | "paid";
 
-export function ProjectsExplorer({ projects }: { projects: Project[] }) {
+export function ProjectsExplorer() {
+  const { projects } = useStore();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<(typeof PROJECT_CATEGORIES)[number]>("All");
   const [pricing, setPricing] = useState<PricingFilter>("all");

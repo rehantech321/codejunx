@@ -71,3 +71,19 @@ export interface Stat {
   value: number;
   suffix?: string;
 }
+
+export type OrderType = "purchase" | "service_request" | "download";
+export type OrderStatus = "pending" | "in_progress" | "completed" | "cancelled";
+
+export interface Order {
+  id: string;
+  type: OrderType;
+  item: string;
+  itemSlug?: string;
+  customerName: string;
+  customerEmail: string;
+  amount?: number;
+  details?: string;
+  status: OrderStatus;
+  date: string;
+}

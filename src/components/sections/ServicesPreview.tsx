@@ -1,14 +1,16 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowRight, Code2, PenTool, Rocket, Smartphone, Wrench, type LucideIcon } from "lucide-react";
-import { services } from "@/lib/data";
+import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Reveal } from "@/components/shared/Reveal";
 import { LinkButton } from "@/components/ui/Button";
 import { formatPrice } from "@/lib/utils";
-
-const SERVICE_ICONS: Record<string, LucideIcon> = { Code2, Smartphone, Rocket, PenTool, Wrench };
+import { getServiceIcon } from "@/lib/service-icons";
+import { useStore } from "@/lib/store";
 
 export function ServicesPreview() {
+  const { services } = useStore();
   const preview = services.slice(0, 3);
 
   return (
@@ -21,7 +23,7 @@ export function ServicesPreview() {
 
       <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
         {preview.map((service, i) => {
-          const Icon = SERVICE_ICONS[service.icon] ?? Code2;
+          const Icon = getServiceIcon(service.icon);
           return (
             <Reveal key={service.slug} delay={i * 0.1}>
               <Link
