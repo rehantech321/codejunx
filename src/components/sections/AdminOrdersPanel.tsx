@@ -2,11 +2,34 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { Trash2 } from "lucide-react";
-import type { OrderStatus, OrderType } from "@/types";
+import { Trash2, Monitor, CloudUpload, SkipForward } from "lucide-react";
+import type { Order, OrderStatus, OrderType } from "@/types";
 import { Card } from "@/components/ui/Card";
 import { useStore } from "@/lib/store";
 import { cn, formatPrice } from "@/lib/utils";
+
+const SETUP_ICONS = { remote_session: Monitor, deploy_account: CloudUpload, self_setup: SkipForward };
+
+function SetupCell({ setup }: { setup: Order["setup"] }) {
+  if (!setup) return <span className="text-muted">—</span>;
+  const Icon = SETUP_ICONS[setup.method];
+  const label =
+    setup.method === "remote_session"
+      ? `Remote · ${setup.remoteTool}`
+      : setup.method === "deploy_account"
+        ? `Deploy · ${setup.deployPlatform}`
+        : "Self-setup";
+  const tooltip = [setup.preferredTime, setup.notes].filter(Boolean).join(" — ") || undefined;
+  return (
+    <span
+      title={tooltip}
+      className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-xs text-white/75"
+    >
+      <Icon className="h-3.5 w-3.5 text-teal" />
+      {label}
+    </span>
+  );
+}
 
 const STATUS_OPTIONS: OrderStatus[] = ["pending", "in_progress", "completed", "cancelled"];
 const TYPE_FILTERS: { value: OrderType | "all"; label: string }[] = [
@@ -52,7 +75,7 @@ export function AdminOrdersPanel() {
       </div>
 
       <div className="mt-6 overflow-x-auto">
-        <table className="w-full min-w-[720px] text-left text-sm">
+        <table className="w-full min-w-[860px] text-left text-sm">
           <thead>
             <tr className="border-b border-white/5 text-xs uppercase tracking-wide text-muted">
               <th className="pb-3 pr-4 font-medium">Item</th>
@@ -60,6 +83,7 @@ export function AdminOrdersPanel() {
               <th className="pb-3 pr-4 font-medium">Customer</th>
               <th className="pb-3 pr-4 font-medium">Amount</th>
               <th className="pb-3 pr-4 font-medium">Date</th>
+              <th className="pb-3 pr-4 font-medium">Setup</th>
               <th className="pb-3 pr-4 font-medium">Status</th>
               <th className="pb-3 font-medium" />
             </tr>
@@ -77,6 +101,9 @@ export function AdminOrdersPanel() {
                   {order.amount !== undefined ? formatPrice(order.amount) : "—"}
                 </td>
                 <td className="py-3 pr-4 text-muted-light">{order.date}</td>
+                <td className="py-3 pr-4">
+                  <SetupCell setup={order.setup} />
+                </td>
                 <td className="py-3 pr-4">
                   <select
                     value={order.status}
@@ -109,7 +136,7 @@ export function AdminOrdersPanel() {
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={7} className="py-10 text-center text-muted-light">
+                <td colSpan={8} className="py-10 text-center text-muted-light">
                   No orders in this category yet.
                 </td>
               </tr>

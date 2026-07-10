@@ -75,6 +75,18 @@ export interface Stat {
 export type OrderType = "purchase" | "service_request" | "download";
 export type OrderStatus = "pending" | "in_progress" | "completed" | "cancelled";
 
+export type SetupMethod = "remote_session" | "deploy_account" | "self_setup";
+export type RemoteTool = "AnyDesk" | "Zoom";
+export type DeployPlatform = "Vercel" | "Netlify" | "Hostinger" | "Other";
+
+export interface SetupRequest {
+  method: SetupMethod;
+  remoteTool?: RemoteTool;
+  deployPlatform?: DeployPlatform;
+  preferredTime?: string;
+  notes?: string;
+}
+
 export interface Order {
   id: string;
   type: OrderType;
@@ -86,4 +98,5 @@ export interface Order {
   details?: string;
   status: OrderStatus;
   date: string;
+  setup?: SetupRequest;
 }

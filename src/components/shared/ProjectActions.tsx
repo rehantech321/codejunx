@@ -3,29 +3,45 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { Download, Gift, ShoppingCart } from "lucide-react";
-import type { Project } from "@/types";
+import type { Project, SetupRequest } from "@/types";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input";
+import { SetupAssistanceStep } from "@/components/shared/SetupAssistanceStep";
 import { formatPrice } from "@/lib/utils";
 import { useStore } from "@/lib/store";
 
+type Step = "idle" | "checkout" | "setup";
+
+const SETUP_TOASTS: Record<SetupRequest["method"], { title: string; description: string }> = {
+  remote_session: {
+    title: "Setup session requested",
+    description: "Our team will reach out to schedule your AnyDesk/Zoom session.",
+  },
+  deploy_account: {
+    title: "Deployment requested",
+    description: "Our team will reach out to deploy this to your account.",
+  },
+  self_setup: {
+    title: "You're all set!",
+    description: "Check the included setup guide to get started.",
+  },
+};
+
 export function ProjectActions({ project }: { project: Project }) {
   const { addOrder } = useStore();
-  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [step, setStep] = useState<Step>("idle");
   const [submitting, setSubmitting] = useState(false);
+  const [customer, setCustomer] = useState({ name: "Guest User", email: "guest@codejunx.dev" });
 
-  const handleDownload = () => {
-    addOrder({
-      type: "download",
-      item: project.title,
-      itemSlug: project.slug,
-      customerName: "Guest User",
-      customerEmail: "guest@codejunx.dev",
-      amount: 0,
-      status: "completed",
-    });
+  const closeFlow = () => {
+    setStep("idle");
+    setSubmitting(false);
+  };
+
+  const handleDownloadClick = () => {
     toast.success(`${project.title} download started`, { description: "Check your downloads folder." });
+    setStep("setup");
   };
 
   const handleCheckout = (e: React.FormEvent<HTMLFormElement>) => {
@@ -37,33 +53,52 @@ export function ProjectActions({ project }: { project: Project }) {
     setSubmitting(true);
     setTimeout(() => {
       setSubmitting(false);
-      addOrder({
-        type: "purchase",
-        item: project.title,
-        itemSlug: project.slug,
-        customerName: name,
-        customerEmail: email,
-        amount: project.price ?? 0,
-      });
-      setCheckoutOpen(false);
+      setCustomer({ name, email });
       toast.success("Purchase confirmed", {
         description: `${project.title} — ${formatPrice(project.price ?? 0)}`,
       });
+      setStep("setup");
     }, 800);
+  };
+
+  const handleSetupSubmit = (setup: SetupRequest) => {
+    setSubmitting(true);
+    setTimeout(() => {
+      addOrder({
+        type: project.pricing === "free" ? "download" : "purchase",
+        item: project.title,
+        itemSlug: project.slug,
+        customerName: customer.name,
+        customerEmail: customer.email,
+        amount: project.pricing === "free" ? 0 : project.price ?? 0,
+        status: setup.method === "self_setup" ? "completed" : "pending",
+        setup,
+      });
+      setSubmitting(false);
+      const { title, description } = SETUP_TOASTS[setup.method];
+      toast.success(title, { description });
+      closeFlow();
+    }, 500);
   };
 
   if (project.pricing === "free") {
     return (
-      <Button size="lg" className="w-full" onClick={handleDownload}>
-        <Download className="h-4 w-4" />
-        Download Now — Free
-      </Button>
+      <>
+        <Button size="lg" className="w-full" onClick={handleDownloadClick}>
+          <Download className="h-4 w-4" />
+          Download Now — Free
+        </Button>
+
+        <Modal open={step === "setup"} onClose={closeFlow} title="One More Thing">
+          <SetupAssistanceStep onSubmit={handleSetupSubmit} submitting={submitting} />
+        </Modal>
+      </>
     );
   }
 
   return (
     <div className="flex flex-col gap-4">
-      <Button size="lg" className="w-full" onClick={() => setCheckoutOpen(true)}>
+      <Button size="lg" className="w-full" onClick={() => setStep("checkout")}>
         <ShoppingCart className="h-4 w-4" />
         Buy Now — {formatPrice(project.price ?? 0)}
       </Button>
@@ -79,7 +114,7 @@ export function ProjectActions({ project }: { project: Project }) {
         Invite Friends
       </LinkButton>
 
-      <Modal open={checkoutOpen} onClose={() => setCheckoutOpen(false)} title="Checkout">
+      <Modal open={step === "checkout"} onClose={closeFlow} title="Checkout">
         <form onSubmit={handleCheckout} className="flex flex-col gap-4">
           <div className="rounded-xl border border-white/10 bg-navy-dark/60 p-4">
             <p className="text-sm font-medium text-white">{project.title}</p>
@@ -92,6 +127,10 @@ export function ProjectActions({ project }: { project: Project }) {
             {submitting ? "Processing..." : `Pay ${formatPrice(project.price ?? 0)}`}
           </Button>
         </form>
+      </Modal>
+
+      <Modal open={step === "setup"} onClose={closeFlow} title="One More Thing">
+        <SetupAssistanceStep onSubmit={handleSetupSubmit} submitting={submitting} />
       </Modal>
     </div>
   );

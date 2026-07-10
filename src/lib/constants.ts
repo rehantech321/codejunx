@@ -74,3 +74,6 @@ export const BUDGET_RANGES = [
   "$1,000 – $2,500",
   "$2,500+",
 ];
+
+export const REMOTE_TOOLS = ["AnyDesk", "Zoom"] as const;
+export const DEPLOY_PLATFORMS = ["Vercel", "Netlify", "Hostinger", "Other"] as const;
