@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Braces, Check, Rocket } from "lucide-react";
+import { ArrowRight, Braces, Rocket } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
 
 const codeLines = [
@@ -10,12 +10,6 @@ const codeLines = [
   { indent: 1, text: "await codejunx.deploy(stack);" },
   { indent: 1, text: "return 'shipped 🚀';" },
   { indent: 0, text: "};" },
-];
-
-const checklistItems = [
-  { label: "Domain & SSL configured", done: true },
-  { label: "CI/CD pipeline live", done: true },
-  { label: "Performance audit", done: false },
 ];
 
 const heroStats = [
@@ -129,40 +123,6 @@ export function Hero() {
             aria-hidden="true"
           />
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.6 }}
-          className="relative z-10 ml-4 -mt-10 w-60 rounded-xl border border-white/10 bg-surface/95 p-4 shadow-teal-glow backdrop-blur sm:ml-8 sm:w-64"
-          style={{ animation: "float 6s ease-in-out infinite", animationDelay: "-3s" }}
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-light">
-              Service Request #0231
-            </span>
-            <span className="rounded-full bg-teal/15 px-2 py-0.5 text-[10px] font-semibold text-teal">
-              In Progress
-            </span>
-          </div>
-          <p className="mt-1.5 text-sm font-semibold text-white">Website Deployment</p>
-          <ul className="mt-3 space-y-1.5">
-            {checklistItems.map((item) => (
-              <li key={item.label} className="flex items-center gap-2 text-xs text-muted-light">
-                <span
-                  className={
-                    item.done
-                      ? "flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-teal/20 text-teal"
-                      : "h-4 w-4 shrink-0 rounded-full border border-white/15"
-                  }
-                >
-                  {item.done && <Check className="h-2.5 w-2.5" />}
-                </span>
-                {item.label}
-              </li>
-            ))}
-          </ul>
-        </motion.div>
       </motion.div>
     </section>
   );
