@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Pencil, Trash2, Plus, ExternalLink } from "lucide-react";
+import { Pencil, Trash2, Plus, ExternalLink, AlertTriangle } from "lucide-react";
 import type { Project } from "@/types";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -55,6 +55,15 @@ export function AdminProjectsPanel() {
                   <Badge variant="pro">{formatPrice(project.price ?? 0)}</Badge>
                 )}
                 {project.featured && <Badge variant="outline">Featured</Badge>}
+                {!project.downloadUrl && (
+                  <span
+                    className="flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-xs font-medium text-amber-400"
+                    title="No download link set — the download button won't work for buyers yet"
+                  >
+                    <AlertTriangle className="h-3 w-3" />
+                    No download link
+                  </span>
+                )}
               </div>
               <p className="mt-1 text-xs text-muted-light">
                 {project.category} · {project.downloads} downloads · {project.rating.toFixed(1)}★

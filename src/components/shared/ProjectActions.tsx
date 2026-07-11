@@ -56,10 +56,10 @@ export function ProjectActions({ project }: { project: Project }) {
         userId: user?.uid,
         amount: project.pricing === "free" ? 0 : project.price ?? 0,
       });
-      toast.success(project.pricing === "free" ? `${project.title} download started` : "Purchase confirmed", {
+      toast.success(project.pricing === "free" ? "You're in!" : "Purchase confirmed", {
         description:
           project.pricing === "free"
-            ? "Check your downloads folder."
+            ? "Your download link is ready below."
             : `${project.title} — ${formatPrice(project.price ?? 0)}`,
       });
     } catch {
@@ -104,6 +104,36 @@ export function ProjectActions({ project }: { project: Project }) {
   return (
     <Card hoverGlow={false}>
       <StepIndicator steps={steps} />
+
+      {order && stage > 1 && project.downloadUrl && (
+        <a
+          href={project.downloadUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-teal/30 bg-teal/5 p-4 transition-colors hover:border-teal/50 hover:bg-teal/10"
+        >
+          <div>
+            <p className="text-sm font-medium text-white">Your download is ready</p>
+            <p className="mt-0.5 text-xs text-muted-light">{project.title} — source code</p>
+          </div>
+          <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-teal-gradient px-4 py-2 text-xs font-semibold text-navy-dark">
+            <Download className="h-3.5 w-3.5" />
+            Download
+          </span>
+        </a>
+      )}
+
+      {order && stage > 1 && !project.downloadUrl && (
+        <div className="mt-5 rounded-xl border border-white/10 bg-navy-dark/40 p-4 text-center">
+          <p className="text-xs text-muted-light">
+            Download link coming shortly — we&apos;ll notify you, or reach out via{" "}
+            <Link href="/contact" className="text-teal hover:underline">
+              support
+            </Link>
+            .
+          </p>
+        </div>
+      )}
 
       <div className="mt-6">
         {stage === 1 && (

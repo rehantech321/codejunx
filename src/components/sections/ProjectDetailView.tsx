@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ExternalLink, FileCode2, FileText, ListChecks } from "lucide-react";
+import { ExternalLink, FileCode2, FileText, ListChecks, PlayCircle } from "lucide-react";
 import type { Project } from "@/types";
 import { Badge } from "@/components/ui/Badge";
 import { Rating } from "@/components/ui/Rating";
@@ -75,17 +75,30 @@ export function ProjectDetailView({ slug, initialProjects = [] }: { slug: string
               ))}
             </div>
 
-            {project.demoUrl && (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-teal hover:underline"
-              >
-                View Live Demo
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            )}
+            <div className="mt-5 flex flex-wrap items-center gap-5">
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-teal hover:underline"
+                >
+                  View Live Demo
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              )}
+              {project.demoVideoUrl && (
+                <a
+                  href={project.demoVideoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-teal hover:underline"
+                >
+                  <PlayCircle className="h-3.5 w-3.5" />
+                  Watch Demo Video
+                </a>
+              )}
+            </div>
           </Reveal>
 
           <Reveal delay={0.1} className="mt-10">

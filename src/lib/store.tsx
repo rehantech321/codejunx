@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import {
   collection,
+  deleteField,
   doc,
   onSnapshot,
   orderBy,
@@ -41,6 +42,48 @@ function omitSlug<T extends { slug?: unknown }>(obj: T): Omit<T, "slug"> {
   const clone: Partial<T> = { ...obj };
   delete clone.slug;
   return clone as Omit<T, "slug">;
+}
+
+// Only recurse into genuine plain object literals — Firestore sentinels like
+// serverTimestamp()/deleteField() and Date/Timestamp instances are class
+// instances, not plain objects, and must pass through untouched or Firestore
+// stops recognizing them as sentinels.
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && Object.getPrototypeOf(value) === Object.prototype;
+}
+
+// Firestore rejects explicit `undefined` values (throws at write time), but
+// our forms naturally produce them for cleared/empty optional fields (e.g.
+// `downloadUrl: someValue.trim() || undefined`). Strip them recursively so
+// writes never crash — used for setDoc (full-document writes), where an
+// omitted key is already correct since the whole document is replaced.
+function stripUndefinedDeep<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map((v) => stripUndefinedDeep(v)) as unknown as T;
+  }
+  if (isPlainObject(value)) {
+    const result: Record<string, unknown> = {};
+    for (const [key, v] of Object.entries(value)) {
+      if (v === undefined) continue;
+      result[key] = stripUndefinedDeep(v);
+    }
+    return result as T;
+  }
+  return value;
+}
+
+// For updateDoc (partial writes): a top-level `undefined` means "the admin
+// cleared this field," so it must become Firestore's deleteField() sentinel
+// to actually remove the stale value — simply omitting the key would leave
+// the old value untouched. Nested object/array values (e.g. Order.setup) are
+// being set wholesale, not partially patched, so those just get undefined
+// stripped out normally.
+function toUpdatePayload<T extends object>(obj: T): Record<string, unknown> {
+  const result: Record<string, unknown> = {};
+  for (const [key, v] of Object.entries(obj)) {
+    result[key] = v === undefined ? deleteField() : stripUndefinedDeep(v);
+  }
+  return result;
 }
 
 export type NewProjectInput = Omit<Project, "slug" | "rating" | "reviewCount" | "downloads" | "reviews"> & {
@@ -128,14 +171,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const existingSlugs = new Set(projects.map((p) => p.slug));
       const slug = input.slug ? uniqueSlug(input.slug, existingSlugs) : uniqueSlug(input.title, existingSlugs);
       const project: Project = { ...input, slug, rating: 0, reviewCount: 0, downloads: 0, reviews: [] };
-      await setDoc(doc(db, "projects", slug), omitSlug(project));
+      await setDoc(doc(db, "projects", slug), stripUndefinedDeep(omitSlug(project)));
       return project;
     },
     [projects]
   );
 
   const updateProject = useCallback(async (slug: string, input: Partial<Project>) => {
-    await updateDoc(doc(db, "projects", slug), omitSlug(input));
+    await updateDoc(doc(db, "projects", slug), toUpdatePayload(omitSlug(input)));
   }, []);
 
   const deleteProject = useCallback(async (slug: string) => {
@@ -147,14 +190,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const existingSlugs = new Set(services.map((s) => s.slug));
       const slug = input.slug ? uniqueSlug(input.slug, existingSlugs) : uniqueSlug(input.title, existingSlugs);
       const service: Service = { ...input, slug };
-      await setDoc(doc(db, "services", slug), omitSlug(service));
+      await setDoc(doc(db, "services", slug), stripUndefinedDeep(omitSlug(service)));
       return service;
     },
     [services]
   );
 
   const updateService = useCallback(async (slug: string, input: Partial<Service>) => {
-    await updateDoc(doc(db, "services", slug), omitSlug(input));
+    await updateDoc(doc(db, "services", slug), toUpdatePayload(omitSlug(input)));
   }, []);
 
   const deleteService = useCallback(async (slug: string) => {
@@ -170,7 +213,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       date: new Date().toISOString().slice(0, 10),
       createdAt: serverTimestamp(),
     };
-    await setDoc(docRef, order);
+    await setDoc(docRef, stripUndefinedDeep(order));
     return order;
   }, []);
 
@@ -179,7 +222,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const updateOrder = useCallback(async (id: string, patch: Partial<Order>) => {
-    await updateDoc(doc(db, "orders", id), patch);
+    await updateDoc(doc(db, "orders", id), toUpdatePayload(patch));
   }, []);
 
   const deleteOrder = useCallback(async (id: string) => {

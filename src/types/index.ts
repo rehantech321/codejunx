@@ -44,6 +44,8 @@ export interface Project {
   features: string[];
   included: string[];
   demoUrl?: string;
+  demoVideoUrl?: string;
+  downloadUrl?: string;
   reviews: Review[];
   featured?: boolean;
 }

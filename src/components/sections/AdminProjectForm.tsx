@@ -52,6 +52,8 @@ export function AdminProjectForm({
   const [features, setFeatures] = useState<string[]>(project?.features ?? []);
   const [included, setIncluded] = useState<string[]>(project?.included ?? []);
   const [demoUrl, setDemoUrl] = useState(project?.demoUrl ?? "");
+  const [demoVideoUrl, setDemoVideoUrl] = useState(project?.demoVideoUrl ?? "");
+  const [downloadUrl, setDownloadUrl] = useState(project?.downloadUrl ?? "");
   const [featured, setFeatured] = useState(project?.featured ?? false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -80,6 +82,8 @@ export function AdminProjectForm({
       features: features.length > 0 ? features : ["Production-ready source code"],
       included: included.length > 0 ? included : ["Full source code"],
       demoUrl: demoUrl.trim() || undefined,
+      demoVideoUrl: demoVideoUrl.trim() || undefined,
+      downloadUrl: downloadUrl.trim() || undefined,
       featured,
     };
 
@@ -208,13 +212,36 @@ export function AdminProjectForm({
         placeholder="e.g. Full source code"
       />
 
-      <Input
-        id="p-demo"
-        label="Live Demo URL (optional)"
-        value={demoUrl}
-        onChange={(e) => setDemoUrl(e.target.value)}
-        placeholder="https://demo.codejunx.dev/your-project"
-      />
+      <div className="rounded-xl border border-white/5 bg-navy-dark/30 p-4">
+        <p className="mb-4 text-sm font-medium text-white/80">Links</p>
+        <div className="flex flex-col gap-4">
+          <Input
+            id="p-download"
+            label="Download URL"
+            value={downloadUrl}
+            onChange={(e) => setDownloadUrl(e.target.value)}
+            placeholder="https://drive.google.com/... or GitHub release link"
+          />
+          <p className="-mt-2 text-xs text-muted">
+            Shown to the buyer as the &quot;Download&quot; button once they get this project. Leave blank if not
+            ready yet — the button just won&apos;t appear.
+          </p>
+          <Input
+            id="p-demo"
+            label="Live Demo URL (optional)"
+            value={demoUrl}
+            onChange={(e) => setDemoUrl(e.target.value)}
+            placeholder="https://demo.codejunx.dev/your-project"
+          />
+          <Input
+            id="p-demo-video"
+            label="Demo Video URL (optional)"
+            value={demoVideoUrl}
+            onChange={(e) => setDemoVideoUrl(e.target.value)}
+            placeholder="https://youtube.com/watch?v=..."
+          />
+        </div>
+      </div>
 
       <label className="flex items-center gap-2 text-sm text-white/80">
         <input
