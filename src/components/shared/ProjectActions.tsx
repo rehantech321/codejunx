@@ -21,6 +21,10 @@ export function ProjectActions({ project }: { project: Project }) {
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  // Free-download flow: link is revealed first, order is created on copy
+  const [showFreeDownload, setShowFreeDownload] = useState(false);
+  const [pendingCustomer, setPendingCustomer] = useState<{ name: string; email: string } | null>(null);
+
   const order = orders.find(
     (o) => o.itemSlug === project.slug && (o.type === "purchase" || o.type === "download")
   );
@@ -41,23 +45,39 @@ export function ProjectActions({ project }: { project: Project }) {
     return { label, state };
   });
 
+  const createOrder = async (name: string, email: string) => {
+    await addOrder({
+      type: project.pricing === "free" ? "download" : "purchase",
+      item: project.title,
+      itemSlug: project.slug,
+      customerName: name,
+      customerEmail: email,
+      userId: user?.uid,
+      amount: project.pricing === "free" ? 0 : project.price ?? 0,
+    });
+  };
+
   const handleGetProject = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const name = hasProfile ? user!.displayName! : String(form.get("name") ?? "");
     const email = hasProfile ? user!.email! : String(form.get("email") ?? "");
 
+    // Free project with a download link: reveal the link first.
+    // The order is created (and the step advances) when the user copies it.
+    if (project.pricing === "free" && project.downloadUrl) {
+      setPendingCustomer({ name, email });
+      setShowFreeDownload(true);
+      toast.success("Your download link is ready!", {
+        description: "Copy the link below to continue to setup.",
+      });
+      return;
+    }
+
+    // Paid projects (or free projects without a link yet): original flow
     setSubmitting(true);
     try {
-      await addOrder({
-        type: project.pricing === "free" ? "download" : "purchase",
-        item: project.title,
-        itemSlug: project.slug,
-        customerName: name,
-        customerEmail: email,
-        userId: user?.uid,
-        amount: project.pricing === "free" ? 0 : project.price ?? 0,
-      });
+      await createOrder(name, email);
       toast.success(project.pricing === "free" ? "You're in!" : "Purchase confirmed", {
         description:
           project.pricing === "free"
@@ -112,6 +132,22 @@ export function ProjectActions({ project }: { project: Project }) {
       setTimeout(() => setCopied(false), 2000);
     } catch {
       toast.error("Could not copy link");
+      return;
+    }
+
+    // In the free flow: copying the link completes step 1 —
+    // create the order so the stepper advances to "Setup"
+    if (showFreeDownload && pendingCustomer && !order) {
+      setSubmitting(true);
+      try {
+        await createOrder(pendingCustomer.name, pendingCustomer.email);
+        setShowFreeDownload(false);
+        setPendingCustomer(null);
+      } catch {
+        toast.error("Something went wrong", { description: "Please try again." });
+      } finally {
+        setSubmitting(false);
+      }
     }
   };
 
@@ -144,13 +180,13 @@ export function ProjectActions({ project }: { project: Project }) {
                   />
                 </>
               )}
-              <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+              <Button type="submit" size="lg" className="w-full" disabled={submitting || showFreeDownload}>
                 {submitting ? (
                   "Processing..."
                 ) : project.pricing === "free" ? (
                   <>
                     <Download className="h-4 w-4" />
-                    Download Now — Free
+                    {showFreeDownload ? "Link ready below" : "Download Now — Free"}
                   </>
                 ) : (
                   <>
@@ -160,6 +196,32 @@ export function ProjectActions({ project }: { project: Project }) {
                 )}
               </Button>
             </form>
+
+            {/* Download link revealed below the button — copying it advances to Setup */}
+            {showFreeDownload && project.downloadUrl && (
+              <div className="rounded-xl border border-teal/30 bg-teal/5 p-4">
+                <p className="text-sm font-medium text-white">Your download is ready</p>
+                <p className="mt-0.5 text-xs text-muted-light">{project.title} — source code</p>
+                <div className="mt-3 flex items-center gap-2">
+                  <div className="min-w-0 flex-1 overflow-hidden rounded-xl border-2 border-dashed border-teal/40 bg-navy-dark/60 px-4 py-3">
+                    <p className="truncate text-xs text-teal">{project.downloadUrl}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyDownloadUrl}
+                    disabled={submitting}
+                    aria-label="Copy download link"
+                    className="flex shrink-0 items-center gap-1.5 rounded-xl bg-teal-gradient px-4 py-3 text-xs font-semibold text-navy-dark shadow-teal-glow transition-transform hover:scale-[1.02] disabled:opacity-60"
+                  >
+                    {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                    {copied ? "Copied" : "Copy"}
+                  </button>
+                </div>
+                <p className="mt-2 text-[11px] text-muted-light">
+                  Copy the link to continue — paste it into a new tab to download.
+                </p>
+              </div>
+            )}
 
             {project.pricing === "paid" && (
               <>
@@ -251,6 +313,7 @@ export function ProjectActions({ project }: { project: Project }) {
         )}
       </div>
 
+      {/* Persistent download access after step 1 is complete (paid flow, or re-copy later) */}
       {order && stage > 1 && project.downloadUrl && (
         <div className="mt-5 rounded-xl border border-teal/30 bg-teal/5 p-4">
           <p className="text-sm font-medium text-white">Your download is ready</p>
