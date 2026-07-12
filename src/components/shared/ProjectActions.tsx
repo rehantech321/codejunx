@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Download, ShoppingCart, Gift, Clock, Loader2, PartyPopper, CreditCard, LifeBuoy } from "lucide-react";
+import { Download, ShoppingCart, Gift, Clock, Loader2, PartyPopper, CreditCard, LifeBuoy, Copy, Check } from "lucide-react";
 import type { Project, SetupRequest } from "@/types";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -19,12 +19,14 @@ export function ProjectActions({ project }: { project: Project }) {
   const { orders, addOrder, updateOrder } = useStore();
   const { user } = useAuth();
   const [submitting, setSubmitting] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const order = orders.find(
     (o) => o.itemSlug === project.slug && (o.type === "purchase" || o.type === "download")
   );
   const stage = getStage(order);
   const skip = order?.setup?.method === "self_setup";
+  const hasProfile = Boolean(user && !user.isAnonymous && user.displayName && user.email);
 
   const steps = [
     project.pricing === "free" ? "Get Project" : `Buy — ${formatPrice(project.price ?? 0)}`,
@@ -42,8 +44,8 @@ export function ProjectActions({ project }: { project: Project }) {
   const handleGetProject = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
-    const name = String(form.get("name") ?? "");
-    const email = String(form.get("email") ?? "");
+    const name = hasProfile ? user!.displayName! : String(form.get("name") ?? "");
+    const email = hasProfile ? user!.email! : String(form.get("email") ?? "");
 
     setSubmitting(true);
     try {
@@ -101,26 +103,42 @@ export function ProjectActions({ project }: { project: Project }) {
     }
   };
 
+  const handleCopyDownloadUrl = async () => {
+    if (!project.downloadUrl) return;
+    try {
+      await navigator.clipboard.writeText(project.downloadUrl);
+      setCopied(true);
+      toast.success("Download link copied!");
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error("Could not copy link");
+    }
+  };
+
   return (
     <Card hoverGlow={false}>
       <StepIndicator steps={steps} />
 
       {order && stage > 1 && project.downloadUrl && (
-        <a
-          href={project.downloadUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-teal/30 bg-teal/5 p-4 transition-colors hover:border-teal/50 hover:bg-teal/10"
-        >
-          <div>
-            <p className="text-sm font-medium text-white">Your download is ready</p>
-            <p className="mt-0.5 text-xs text-muted-light">{project.title} — source code</p>
+        <div className="mt-5 rounded-xl border border-teal/30 bg-teal/5 p-4">
+          <p className="text-sm font-medium text-white">Your download is ready</p>
+          <p className="mt-0.5 text-xs text-muted-light">{project.title} — source code</p>
+          <div className="mt-3 flex items-center gap-2">
+            <div className="min-w-0 flex-1 overflow-hidden rounded-xl border-2 border-dashed border-teal/40 bg-navy-dark/60 px-4 py-3">
+              <p className="truncate text-xs text-teal">{project.downloadUrl}</p>
+            </div>
+            <button
+              type="button"
+              onClick={handleCopyDownloadUrl}
+              aria-label="Copy download link"
+              className="flex shrink-0 items-center gap-1.5 rounded-xl bg-teal-gradient px-4 py-3 text-xs font-semibold text-navy-dark shadow-teal-glow transition-transform hover:scale-[1.02]"
+            >
+              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? "Copied" : "Copy"}
+            </button>
           </div>
-          <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-teal-gradient px-4 py-2 text-xs font-semibold text-navy-dark">
-            <Download className="h-3.5 w-3.5" />
-            Download
-          </span>
-        </a>
+          <p className="mt-2 text-[11px] text-muted-light">Paste this link into a new tab to download.</p>
+        </div>
       )}
 
       {order && stage > 1 && !project.downloadUrl && (
@@ -139,23 +157,27 @@ export function ProjectActions({ project }: { project: Project }) {
         {stage === 1 && (
           <div className="flex flex-col gap-4">
             <form key={user?.uid ?? "guest"} onSubmit={handleGetProject} noValidate className="flex flex-col gap-4">
-              <Input
-                id="stage1-name"
-                name="name"
-                label="Full Name"
-                placeholder="Jane Doe"
-                defaultValue={user && !user.isAnonymous ? user.displayName ?? "" : ""}
-                required
-              />
-              <Input
-                id="stage1-email"
-                name="email"
-                type="email"
-                label="Email"
-                placeholder="jane@example.com"
-                defaultValue={user && !user.isAnonymous ? user.email ?? "" : ""}
-                required
-              />
+              {!hasProfile && (
+                <>
+                  <Input
+                    id="stage1-name"
+                    name="name"
+                    label="Full Name"
+                    placeholder="Jane Doe"
+                    defaultValue={user && !user.isAnonymous ? user.displayName ?? "" : ""}
+                    required
+                  />
+                  <Input
+                    id="stage1-email"
+                    name="email"
+                    type="email"
+                    label="Email"
+                    placeholder="jane@example.com"
+                    defaultValue={user && !user.isAnonymous ? user.email ?? "" : ""}
+                    required
+                  />
+                </>
+              )}
               <Button type="submit" size="lg" className="w-full" disabled={submitting}>
                 {submitting ? (
                   "Processing..."
