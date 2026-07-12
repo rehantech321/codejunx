@@ -93,7 +93,7 @@ function EmptyState({ message }: { message: string }) {
 }
 
 export function DashboardContent({ tab }: { tab: DashboardTab }) {
-  const { orders, addOrder } = useStore();
+  const { orders } = useStore();
   const { user } = useAuth();
   const [submitting, setSubmitting] = useState(false);
 
@@ -101,9 +101,6 @@ export function DashboardContent({ tab }: { tab: DashboardTab }) {
   const purchases = orders.filter((o) => o.type === "purchase");
   const referralUnlocks = orders.filter((o) => o.type === "purchase" && (o.amount ?? 0) === 0);
   const requests = orders.filter((o) => o.type === "service_request");
-  const pendingDeletion = orders.find(
-    (o) => o.type === "account_deletion" && (o.status === "pending" || o.status === "in_progress")
-  );
 
   if (tab === "overview") {
     return (
@@ -214,73 +211,6 @@ export function DashboardContent({ tab }: { tab: DashboardTab }) {
             </tbody>
           </table>
         </div>
-      </Card>
-    );
-  }
-
-  if (tab === "delete-account") {
-    return (
-      <Card hoverGlow={false} className="max-w-lg border-red-500/20">
-        <h3 className="font-display text-lg font-semibold text-white">Delete My Account</h3>
-        {pendingDeletion ? (
-          <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
-            <p className="text-sm text-white/85">
-              Your deletion request was submitted on {pendingDeletion.date} and is currently{" "}
-              <span className="font-medium capitalize">{pendingDeletion.status.replace("_", " ")}</span>. Our
-              team will process it and confirm by email once it&apos;s handled.
-            </p>
-          </div>
-        ) : (
-          <form
-            className="mt-4 flex flex-col gap-4"
-            onSubmit={async (e) => {
-              e.preventDefault();
-              if (!user) return;
-              const form = new FormData(e.currentTarget as HTMLFormElement);
-              const reason = String(form.get("reason") ?? "").trim();
-              const confirmText = String(form.get("confirm") ?? "").trim();
-              if (confirmText.toUpperCase() !== "DELETE") {
-                toast.error('Type "DELETE" to confirm.');
-                return;
-              }
-              setSubmitting(true);
-              try {
-                await addOrder({
-                  type: "account_deletion",
-                  item: "Account Deletion Request",
-                  customerName: user.displayName || "—",
-                  customerEmail: user.email || "—",
-                  userId: user.uid,
-                  details: reason || undefined,
-                });
-                toast.success("Deletion request submitted — we'll process it shortly.");
-                (e.currentTarget as HTMLFormElement).reset();
-              } catch {
-                toast.error("Could not submit request. Please try again.");
-              } finally {
-                setSubmitting(false);
-              }
-            }}
-          >
-            <p className="text-sm text-muted-light">
-              This permanently deletes your account, orders, and download history. It cannot be undone. Submit
-              a request below and our team will process it within a few business days.
-            </p>
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-white/80">
-              Reason (optional)
-              <textarea
-                name="reason"
-                rows={3}
-                placeholder="Let us know why you're leaving (optional)"
-                className="rounded-xl border border-white/10 bg-navy-dark/60 px-4 py-3 text-sm text-white placeholder:text-muted focus:border-teal/40 focus:outline-none"
-              />
-            </label>
-            <Input id="delete-confirm" name="confirm" label='Type "DELETE" to confirm' placeholder="DELETE" required />
-            <Button type="submit" variant="danger" className="mt-2 w-full sm:w-fit" disabled={submitting}>
-              {submitting ? "Submitting..." : "Request Account Deletion"}
-            </Button>
-          </form>
-        )}
       </Card>
     );
   }

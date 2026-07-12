@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   LayoutDashboard,
   Download,
@@ -25,8 +26,7 @@ export type DashboardTab =
   | "purchases"
   | "referrals"
   | "requests"
-  | "profile"
-  | "delete-account";
+  | "profile";
 
 const NAV_ITEMS: { id: DashboardTab; label: string; icon: typeof LayoutDashboard }[] = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -36,12 +36,6 @@ const NAV_ITEMS: { id: DashboardTab; label: string; icon: typeof LayoutDashboard
   { id: "requests", label: "Service Requests", icon: Wrench },
   { id: "profile", label: "Profile Settings", icon: UserCog },
 ];
-
-const DANGER_NAV_ITEM: { id: DashboardTab; label: string; icon: typeof UserX } = {
-  id: "delete-account",
-  label: "Delete Account",
-  icon: UserX,
-};
 
 export function DashboardSidebar({
   active,
@@ -103,19 +97,13 @@ export function DashboardSidebar({
           <Logo />
         </div>
         {nav}
-        <button
-          onClick={() => onChange(DANGER_NAV_ITEM.id)}
-          className={cn(
-            "mt-4 flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium transition-colors",
-            active === DANGER_NAV_ITEM.id
-              ? "bg-red-500/10 text-red-400"
-              : "text-red-400/70 hover:bg-red-500/10 hover:text-red-400"
-          )}
-          aria-current={active === DANGER_NAV_ITEM.id ? "page" : undefined}
+        <Link
+          href="/delete_account"
+          className="mt-4 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-400/70 transition-colors hover:bg-red-500/10 hover:text-red-400"
         >
-          <DANGER_NAV_ITEM.icon className="h-4 w-4 shrink-0" />
-          {DANGER_NAV_ITEM.label}
-        </button>
+          <UserX className="h-4 w-4 shrink-0" />
+          Delete Account
+        </Link>
         <button
           onClick={handleLogout}
           className="mt-1 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white/70 transition-colors hover:bg-white/5 hover:text-white"
@@ -136,22 +124,14 @@ export function DashboardSidebar({
               </button>
             </div>
             {nav}
-            <button
-              onClick={() => {
-                onChange(DANGER_NAV_ITEM.id);
-                setOpen(false);
-              }}
-              className={cn(
-                "mt-4 flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium transition-colors",
-                active === DANGER_NAV_ITEM.id
-                  ? "bg-red-500/10 text-red-400"
-                  : "text-red-400/70 hover:bg-red-500/10 hover:text-red-400"
-              )}
-              aria-current={active === DANGER_NAV_ITEM.id ? "page" : undefined}
+            <Link
+              href="/delete_account"
+              onClick={() => setOpen(false)}
+              className="mt-4 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-400/70 transition-colors hover:bg-red-500/10 hover:text-red-400"
             >
-              <DANGER_NAV_ITEM.icon className="h-4 w-4 shrink-0" />
-              {DANGER_NAV_ITEM.label}
-            </button>
+              <UserX className="h-4 w-4 shrink-0" />
+              Delete Account
+            </Link>
             <button
               onClick={handleLogout}
               className="mt-1 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white/70 transition-colors hover:bg-white/5 hover:text-white"
