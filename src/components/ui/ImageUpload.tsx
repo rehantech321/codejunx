@@ -46,8 +46,12 @@ export function ImageUploadSingle({
               setUploading(true);
               try {
                 onChange(await uploadImage(file, folder));
-              } catch {
-                toast.error("Image upload failed", { description: "Please try again." });
+              } catch (err) {
+                console.error("Image upload failed:", err);
+                const code = (err as { code?: string })?.code;
+                toast.error("Image upload failed", {
+                  description: code ? `${code} — Please try again.` : "Please try again.",
+                });
               } finally {
                 setUploading(false);
               }
@@ -109,8 +113,12 @@ export function ImageUploadMulti({
                 setUploading(true);
                 try {
                   onChange([...values, await uploadImage(file, folder)]);
-                } catch {
-                  toast.error("Image upload failed", { description: "Please try again." });
+                } catch (err) {
+                  console.error("Image upload failed:", err);
+                  const code = (err as { code?: string })?.code;
+                  toast.error("Image upload failed", {
+                    description: code ? `${code} — Please try again.` : "Please try again.",
+                  });
                 } finally {
                   setUploading(false);
                 }
