@@ -45,7 +45,8 @@ export function ProjectActions({ project }: { project: Project }) {
     "Done",
   ].map((label, i) => {
     const n = i + 1;
-    const state: StepState = n === viewStage ? "active" : n < stage ? "done" : "upcoming";
+    const state: StepState =
+      n === viewStage ? "active" : n < stage || n < viewStage ? "done" : "upcoming";
     return { label, state, clickable: n <= stage };
   });
 
@@ -155,14 +156,14 @@ export function ProjectActions({ project }: { project: Project }) {
     }
 
     // Free flow: copying the link completes step 1 — create the order
-    // so the stepper advances to "Setup". This runs even if the clipboard
-    // write was blocked, so the user is never stuck on this step.
+    // and move straight to the Setup step.
     if (!showFreeDownload) return;
 
     if (order) {
-      // An order already exists (e.g. from earlier testing) — just hide the panel
+      // An order already exists (e.g. from earlier testing) — just move on
       setShowFreeDownload(false);
       setPendingCustomer(null);
+      setViewStage(2);
       return;
     }
 
@@ -174,6 +175,9 @@ export function ProjectActions({ project }: { project: Project }) {
       await createOrder(name, email);
       setShowFreeDownload(false);
       setPendingCustomer(null);
+      // Move to step 2 immediately — don't wait for the store/Firestore
+      // listener to sync the new order back into `orders`.
+      setViewStage(2);
     } catch (err) {
       toast.error("Could not move to the next step", {
         description: err instanceof Error ? err.message : "Please try again.",
@@ -281,7 +285,16 @@ export function ProjectActions({ project }: { project: Project }) {
           </div>
         )}
 
-        {viewStage === 2 && order && <SetupAssistanceStep onChoose={handleChooseSetup} submitting={submitting} />}
+        {viewStage === 2 &&
+          (order ? (
+            <SetupAssistanceStep onChoose={handleChooseSetup} submitting={submitting} />
+          ) : (
+            // Order was just created — waiting for the store to sync it back
+            <div className="flex flex-col items-center gap-3 rounded-xl border border-white/5 bg-navy-dark/40 p-6 text-center">
+              <Loader2 className="h-8 w-8 animate-spin text-teal" />
+              <p className="text-xs text-muted-light">Preparing your setup options…</p>
+            </div>
+          ))}
 
         {viewStage === 3 && order?.setup && (
           <div className="flex flex-col items-center gap-3 rounded-xl border border-white/5 bg-navy-dark/40 p-6 text-center">
