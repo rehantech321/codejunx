@@ -138,9 +138,24 @@ export function ProjectActions({ project }: { project: Project }) {
       <div className="mt-6">
         {stage === 1 && (
           <div className="flex flex-col gap-4">
-            <form onSubmit={handleGetProject} noValidate className="flex flex-col gap-4">
-              <Input id="stage1-name" name="name" label="Full Name" placeholder="Jane Doe" required />
-              <Input id="stage1-email" name="email" type="email" label="Email" placeholder="jane@example.com" required />
+            <form key={user?.uid ?? "guest"} onSubmit={handleGetProject} noValidate className="flex flex-col gap-4">
+              <Input
+                id="stage1-name"
+                name="name"
+                label="Full Name"
+                placeholder="Jane Doe"
+                defaultValue={user && !user.isAnonymous ? user.displayName ?? "" : ""}
+                required
+              />
+              <Input
+                id="stage1-email"
+                name="email"
+                type="email"
+                label="Email"
+                placeholder="jane@example.com"
+                defaultValue={user && !user.isAnonymous ? user.email ?? "" : ""}
+                required
+              />
               <Button type="submit" size="lg" className="w-full" disabled={submitting}>
                 {submitting ? (
                   "Processing..."

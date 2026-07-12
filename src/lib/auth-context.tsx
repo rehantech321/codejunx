@@ -7,9 +7,13 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signInWithPopup,
+  linkWithCredential,
+  linkWithPopup,
+  EmailAuthProvider,
   signOut,
   updateProfile,
   type User,
+  type UserCredential,
 } from "firebase/auth";
 import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db, googleProvider } from "@/lib/firebase";
@@ -84,13 +88,47 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signUp = useCallback(async (name: string, email: string, password: string, referralCode?: string) => {
-    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    // If they've been browsing as a guest (silent anonymous session), link the
+    // new credential to that same uid instead of creating a separate account —
+    // otherwise any order/download created while anonymous becomes orphaned
+    // under a uid the user can no longer sign back into.
+    const current = auth.currentUser;
+    let cred: UserCredential;
+    if (current?.isAnonymous) {
+      try {
+        cred = await linkWithCredential(current, EmailAuthProvider.credential(email, password));
+      } catch (err) {
+        const code = (err as { code?: string }).code;
+        if (code === "auth/email-already-in-use" || code === "auth/credential-already-in-use") {
+          cred = await createUserWithEmailAndPassword(auth, email, password);
+        } else {
+          throw err;
+        }
+      }
+    } else {
+      cred = await createUserWithEmailAndPassword(auth, email, password);
+    }
     await updateProfile(cred.user, { displayName: name });
     await ensureUserDoc(cred.user, { referredBy: referralCode || undefined });
   }, []);
 
   const signInWithGoogle = useCallback(async () => {
-    const cred = await signInWithPopup(auth, googleProvider);
+    const current = auth.currentUser;
+    let cred: UserCredential;
+    if (current?.isAnonymous) {
+      try {
+        cred = await linkWithPopup(current, googleProvider);
+      } catch (err) {
+        const code = (err as { code?: string }).code;
+        if (code === "auth/credential-already-in-use") {
+          cred = await signInWithPopup(auth, googleProvider);
+        } else {
+          throw err;
+        }
+      }
+    } else {
+      cred = await signInWithPopup(auth, googleProvider);
+    }
     await ensureUserDoc(cred.user);
   }, []);
 
