@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { Download, ShoppingCart, Gift, Clock, Loader2, PartyPopper, LifeBuoy, Copy, Check } from "lucide-react";
@@ -31,15 +31,29 @@ export function ProjectActions({ project }: { project: Project }) {
   const stage = getStage(order);
   const hasProfile = Boolean(user && !user.isAnonymous && user.displayName && user.email);
 
+  // The step you're actually viewing can differ from `stage` (real progress,
+  // derived from the order) — clicking an already-reached step circle lets
+  // you look back at it without losing your place.
+  const [viewStage, setViewStage] = useState(stage);
+  useEffect(() => {
+    setViewStage(stage);
+  }, [stage]);
+
   const steps = [
     project.pricing === "free" ? "Get Project" : `Buy — ${formatPrice(project.price ?? 0)}`,
     "Setup",
     "Done",
   ].map((label, i) => {
     const n = i + 1;
-    const state: StepState = n < stage ? "done" : n === stage ? "active" : "upcoming";
-    return { label, state };
+    const state: StepState = n === viewStage ? "active" : n < stage ? "done" : "upcoming";
+    return { label, state, clickable: n <= stage };
   });
+
+  const handleStepClick = (index: number) => {
+    if (index === 1 || index === 2 || index === 3) {
+      if (index <= stage) setViewStage(index);
+    }
+  };
 
   const createOrder = async (name: string, email: string) => {
     await addOrder({
@@ -171,10 +185,17 @@ export function ProjectActions({ project }: { project: Project }) {
 
   return (
     <Card hoverGlow={false}>
-      <StepIndicator steps={steps} />
+      <StepIndicator steps={steps} onStepClick={handleStepClick} />
 
       <div className="mt-6">
-        {stage === 1 && (
+        {viewStage === 1 && order && (
+          <div className="rounded-xl border border-white/10 bg-navy-dark/40 p-4 text-center">
+            <p className="text-sm font-medium text-white">You&apos;ve already claimed this project.</p>
+            <p className="mt-1 text-xs text-muted-light">Your download link is available below.</p>
+          </div>
+        )}
+
+        {viewStage === 1 && !order && (
           <div className="flex flex-col gap-4">
             <form key={user?.uid ?? "guest"} onSubmit={handleGetProject} noValidate className="flex flex-col gap-4">
               {!hasProfile && (
@@ -260,9 +281,9 @@ export function ProjectActions({ project }: { project: Project }) {
           </div>
         )}
 
-        {stage === 2 && <SetupAssistanceStep onChoose={handleChooseSetup} submitting={submitting} />}
+        {viewStage === 2 && order && <SetupAssistanceStep onChoose={handleChooseSetup} submitting={submitting} />}
 
-        {stage === 3 && order?.setup && (
+        {viewStage === 3 && order?.setup && (
           <div className="flex flex-col items-center gap-3 rounded-xl border border-white/5 bg-navy-dark/40 p-6 text-center">
             {order.status === "completed" ? (
               <PartyPopper className="h-8 w-8 text-teal" />
