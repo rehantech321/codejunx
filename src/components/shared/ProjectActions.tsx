@@ -123,31 +123,70 @@ export function ProjectActions({ project }: { project: Project }) {
     }
   };
 
-  const handleCopyDownloadUrl = async () => {
-    if (!project.downloadUrl) return;
+  const copyToClipboard = async (text: string): Promise<boolean> => {
+    // Try the modern Clipboard API first
     try {
-      await navigator.clipboard.writeText(project.downloadUrl);
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback for contexts where the Clipboard API is blocked (iframes, permissions, non-HTTPS)
+      try {
+        const el = document.createElement("textarea");
+        el.value = text;
+        el.style.position = "fixed";
+        el.style.opacity = "0";
+        document.body.appendChild(el);
+        el.focus();
+        el.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(el);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+  };
+
+  const handleCopyDownloadUrl = async () => {
+    if (!project.downloadUrl || submitting) return;
+
+    const ok = await copyToClipboard(project.downloadUrl);
+    if (ok) {
       setCopied(true);
       toast.success("Download link copied!");
       setTimeout(() => setCopied(false), 2000);
-    } catch {
-      toast.error("Could not copy link");
+    } else {
+      toast.error("Could not copy automatically", {
+        description: "Select the link and copy it manually — moving you to the next step.",
+      });
+    }
+
+    // Free flow: copying the link completes step 1 — create the order
+    // so the stepper advances to "Setup". This runs even if the clipboard
+    // write was blocked, so the user is never stuck on this step.
+    if (!showFreeDownload) return;
+
+    if (order) {
+      // An order already exists (e.g. from earlier testing) — just hide the panel
+      setShowFreeDownload(false);
+      setPendingCustomer(null);
       return;
     }
 
-    // In the free flow: copying the link completes step 1 —
-    // create the order so the stepper advances to "Setup"
-    if (showFreeDownload && pendingCustomer && !order) {
-      setSubmitting(true);
-      try {
-        await createOrder(pendingCustomer.name, pendingCustomer.email);
-        setShowFreeDownload(false);
-        setPendingCustomer(null);
-      } catch {
-        toast.error("Something went wrong", { description: "Please try again." });
-      } finally {
-        setSubmitting(false);
-      }
+    const name = pendingCustomer?.name ?? (hasProfile ? user!.displayName! : "");
+    const email = pendingCustomer?.email ?? (hasProfile ? user!.email! : "");
+
+    setSubmitting(true);
+    try {
+      await createOrder(name, email);
+      setShowFreeDownload(false);
+      setPendingCustomer(null);
+    } catch (err) {
+      toast.error("Could not move to the next step", {
+        description: err instanceof Error ? err.message : "Please try again.",
+      });
+    } finally {
+      setSubmitting(false);
     }
   };
 
