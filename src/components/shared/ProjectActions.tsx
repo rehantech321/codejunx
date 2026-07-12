@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Download, ShoppingCart, Gift, Clock, Loader2, PartyPopper, CreditCard, LifeBuoy, Copy, Check } from "lucide-react";
+import { Download, ShoppingCart, Gift, Clock, Loader2, PartyPopper, LifeBuoy, Copy, Check } from "lucide-react";
 import type { Project, SetupRequest } from "@/types";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -29,19 +29,15 @@ export function ProjectActions({ project }: { project: Project }) {
     (o) => o.itemSlug === project.slug && (o.type === "purchase" || o.type === "download")
   );
   const stage = getStage(order);
-  const skip = order?.setup?.method === "self_setup";
   const hasProfile = Boolean(user && !user.isAnonymous && user.displayName && user.email);
 
   const steps = [
     project.pricing === "free" ? "Get Project" : `Buy — ${formatPrice(project.price ?? 0)}`,
     "Setup",
-    "Payment",
-    "In Progress",
     "Done",
   ].map((label, i) => {
     const n = i + 1;
-    let state: StepState = n < stage ? "done" : n === stage ? "active" : "upcoming";
-    if ((n === 3 || n === 4) && skip) state = "skipped";
+    const state: StepState = n < stage ? "done" : n === stage ? "active" : "upcoming";
     return { label, state };
   });
 
@@ -95,26 +91,9 @@ export function ProjectActions({ project }: { project: Project }) {
     if (!order) return;
     setSubmitting(true);
     try {
-      if (setup.method === "self_setup") {
-        await updateOrder(order.id, { setup, status: "completed" });
-        toast.success("You're all set!", { description: "Check the included setup guide to get started." });
-      } else {
-        await updateOrder(order.id, { setup });
-      }
-    } catch {
-      toast.error("Something went wrong", { description: "Please try again." });
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handlePaySetupFee = async () => {
-    if (!order || !order.setup) return;
-    setSubmitting(true);
-    try {
-      await updateOrder(order.id, { setup: { ...order.setup, paid: true } });
-      toast.success("Payment received", {
-        description: "Our team has been notified and will reach out shortly.",
+      await updateOrder(order.id, { setup });
+      toast.success("Request received!", {
+        description: "Our team will reach out shortly to arrange payment and get you set up.",
       });
     } catch {
       toast.error("Something went wrong", { description: "Please try again." });
@@ -284,45 +263,29 @@ export function ProjectActions({ project }: { project: Project }) {
         {stage === 2 && <SetupAssistanceStep onChoose={handleChooseSetup} submitting={submitting} />}
 
         {stage === 3 && order?.setup && (
-          <div className="flex flex-col gap-4">
-            <div className="rounded-xl border border-white/10 bg-navy-dark/60 p-4">
-              <p className="text-sm font-medium text-white">
-                {order.setup.method === "remote_session" ? "Remote Setup Session" : "Deploy to My Account"}
-              </p>
-              <p className="mt-1 text-xs text-muted-light">
-                {order.setup.method === "remote_session"
-                  ? `via ${order.setup.remoteTool}${order.setup.preferredTime ? ` · ${order.setup.preferredTime}` : ""}`
-                  : `Platform: ${order.setup.deployPlatform}`}
-              </p>
-              <p className="mt-3 font-display text-2xl font-bold text-teal">{formatPrice(order.setup.fee ?? 0)}</p>
-            </div>
-            <Button size="lg" className="w-full" onClick={handlePaySetupFee} disabled={submitting}>
-              {submitting ? (
-                "Processing..."
-              ) : (
-                <>
-                  <CreditCard className="h-4 w-4" />
-                  Pay {formatPrice(order.setup.fee ?? 0)}
-                </>
-              )}
-            </Button>
-          </div>
-        )}
-
-        {stage === 4 && order?.setup && (
           <div className="flex flex-col items-center gap-3 rounded-xl border border-white/5 bg-navy-dark/40 p-6 text-center">
-            {order.status === "in_progress" ? (
+            {order.status === "completed" ? (
+              <PartyPopper className="h-8 w-8 text-teal" />
+            ) : order.status === "in_progress" ? (
               <Loader2 className="h-8 w-8 animate-spin text-teal" />
             ) : (
               <Clock className="h-8 w-8 text-teal" />
             )}
             <p className="text-sm font-semibold text-white">
-              {order.status === "in_progress" ? "Our team is on it" : "Waiting to get started"}
+              {order.status === "completed"
+                ? "All done!"
+                : order.status === "in_progress"
+                  ? "Our team is on it"
+                  : "Request received!"}
             </p>
             <p className="text-xs leading-relaxed text-muted-light">
-              {order.setup.method === "remote_session"
-                ? "We'll reach out to confirm your session time and connect via " + order.setup.remoteTool + "."
-                : `We'll reach out and deploy this to your ${order.setup.deployPlatform} account.`}
+              {order.status === "completed"
+                ? order.setup.method === "remote_session"
+                  ? "Your remote setup session is complete. Enjoy!"
+                  : `Your project is live on your ${order.setup.deployPlatform} account.`
+                : order.setup.method === "remote_session"
+                  ? `We'll reach out to confirm your session time and payment for ${order.setup.remoteTool}.`
+                  : `We'll reach out to arrange payment and deploy this to your ${order.setup.deployPlatform} account.`}
             </p>
             <Link
               href="/contact"
@@ -331,23 +294,11 @@ export function ProjectActions({ project }: { project: Project }) {
               <LifeBuoy className="h-3.5 w-3.5" />
               Need to reach us sooner? Contact support
             </Link>
-          </div>
-        )}
-
-        {stage === 5 && order && (
-          <div className="flex flex-col items-center gap-3 rounded-xl border border-teal/20 bg-teal/5 p-6 text-center">
-            <PartyPopper className="h-8 w-8 text-teal" />
-            <p className="text-sm font-semibold text-white">All done!</p>
-            <p className="text-xs leading-relaxed text-muted-light">
-              {order.setup?.method === "remote_session" && "Your remote setup session is complete. Enjoy!"}
-              {order.setup?.method === "deploy_account" &&
-                `Your project is live on your ${order.setup.deployPlatform} account.`}
-              {(!order.setup || order.setup.method === "self_setup") &&
-                "You're ready to go — check the included setup guide anytime."}
-            </p>
-            <LinkButton href="/dashboard" variant="outline" size="sm" className="mt-2">
-              View in Dashboard
-            </LinkButton>
+            {order.status === "completed" && (
+              <LinkButton href="/dashboard" variant="outline" size="sm" className="mt-1">
+                View in Dashboard
+              </LinkButton>
+            )}
           </div>
         )}
       </div>

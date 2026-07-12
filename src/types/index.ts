@@ -77,7 +77,7 @@ export interface Stat {
 export type OrderType = "purchase" | "service_request" | "download" | "account_deletion";
 export type OrderStatus = "pending" | "in_progress" | "completed" | "cancelled";
 
-export type SetupMethod = "remote_session" | "deploy_account" | "self_setup";
+export type SetupMethod = "remote_session" | "deploy_account";
 export type RemoteTool = "AnyDesk" | "Zoom";
 export type DeployPlatform = "Vercel" | "Netlify" | "Hostinger" | "Other";
 

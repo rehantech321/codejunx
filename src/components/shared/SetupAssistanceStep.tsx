@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Monitor, CloudUpload, SkipForward, ArrowRight } from "lucide-react";
+import { Monitor, CloudUpload, ArrowRight } from "lucide-react";
 import type { DeployPlatform, RemoteTool, SetupMethod, SetupRequest } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { Input, Select, Textarea } from "@/components/ui/Input";
@@ -29,13 +29,6 @@ const OPTIONS: {
     icon: CloudUpload,
     priceLabel: formatPrice(SETUP_FEES.deploy_account),
   },
-  {
-    value: "self_setup",
-    title: "I'll Set It Up Myself",
-    description: "Skip this — I've got the setup guide, thanks.",
-    icon: SkipForward,
-    priceLabel: "Free",
-  },
 ];
 
 export function SetupAssistanceStep({
@@ -60,25 +53,23 @@ export function SetupAssistanceStep({
       deployPlatform: method === "deploy_account" ? deployPlatform : undefined,
       preferredTime: method === "remote_session" ? preferredTime.trim() || undefined : undefined,
       notes: notes.trim() || undefined,
-      fee: method === "self_setup" ? undefined : SETUP_FEES[method],
+      fee: SETUP_FEES[method],
     });
   };
 
-  const submitLabel =
-    method === "remote_session"
-      ? `Continue to Payment — ${formatPrice(SETUP_FEES.remote_session)}`
-      : method === "deploy_account"
-        ? `Continue to Payment — ${formatPrice(SETUP_FEES.deploy_account)}`
-        : "Finish — Free";
+  const submitLabel = method ? `Request Setup — ${formatPrice(SETUP_FEES[method])}` : "Choose an option";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
       <div>
         <p className="text-sm font-medium text-white">Need help getting it running?</p>
-        <p className="mt-1 text-xs text-muted-light">Optional add-on — pick one, or skip if you&apos;ve got this.</p>
+        <p className="mt-1 text-xs text-muted-light">
+          Pick an option below. This just sends a request — we&apos;ll reach out to arrange payment and
+          scheduling directly, no online payment needed here.
+        </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         {OPTIONS.map((opt) => (
           <button
             key={opt.value}
@@ -93,12 +84,7 @@ export function SetupAssistanceStep({
           >
             <div className="flex w-full items-start justify-between">
               <opt.icon className={cn("h-5 w-5", method === opt.value ? "text-teal" : "text-muted-light")} />
-              <span
-                className={cn(
-                  "rounded-full px-2 py-0.5 text-[10px] font-semibold",
-                  opt.value === "self_setup" ? "bg-emerald-500/15 text-emerald-400" : "bg-teal/15 text-teal"
-                )}
-              >
+              <span className="rounded-full bg-teal/15 px-2 py-0.5 text-[10px] font-semibold text-teal">
                 {opt.priceLabel}
               </span>
             </div>

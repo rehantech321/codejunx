@@ -23,16 +23,21 @@ service cloud.firestore {
     }
 
     // Orders — anyone can place one (guest checkout supported), only the
-    // owning signed-in user or an admin can read it, only admins can
-    // update status / delete. Account deletion requests are the one
-    // exception — they must be self-filed by the signed-in account owner,
-    // never spoofed on behalf of someone else.
+    // owning signed-in user or an admin can read it. The owning user may
+    // update only the `setup` field (choosing remote/deploy setup), which
+    // is all the client ever needs to self-serve; everything else (status,
+    // amount, etc.) stays admin-only. Account deletion requests are the one
+    // creation exception — they must be self-filed by the signed-in account
+    // owner, never spoofed on behalf of someone else.
     match /orders/{orderId} {
       allow create: if request.resource.data.type != "account_deletion" ||
         (isSignedIn() && request.resource.data.userId == request.auth.uid);
       allow read: if isAdmin() ||
         (isSignedIn() && resource.data.userId == request.auth.uid);
-      allow update, delete: if isAdmin();
+      allow update: if isAdmin() ||
+        (isSignedIn() && resource.data.userId == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(["setup"]));
+      allow delete: if isAdmin();
     }
 
     // Admin allow-list — bootstrapped manually from the Firebase console,

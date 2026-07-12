@@ -80,6 +80,6 @@ export const REMOTE_TOOLS = ["AnyDesk", "Zoom"] as const;
 export const DEPLOY_PLATFORMS = ["Vercel", "Netlify", "Hostinger", "Other"] as const;
 
 export const SETUP_FEES = {
-  remote_session: 15,
-  deploy_account: 25,
+  remote_session: 3,
+  deploy_account: 3,
 } as const;
