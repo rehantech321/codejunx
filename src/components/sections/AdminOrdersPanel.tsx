@@ -40,6 +40,7 @@ const TYPE_FILTERS: { value: OrderType | "all"; label: string }[] = [
   { value: "purchase", label: "Purchases" },
   { value: "service_request", label: "Service Requests" },
   { value: "download", label: "Downloads" },
+  { value: "account_deletion", label: "Account Deletion" },
 ];
 
 const STATUS_STYLES: Record<OrderStatus, string> = {

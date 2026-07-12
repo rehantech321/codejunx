@@ -74,7 +74,7 @@ export interface Stat {
   suffix?: string;
 }
 
-export type OrderType = "purchase" | "service_request" | "download";
+export type OrderType = "purchase" | "service_request" | "download" | "account_deletion";
 export type OrderStatus = "pending" | "in_progress" | "completed" | "cancelled";
 
 export type SetupMethod = "remote_session" | "deploy_account" | "self_setup";

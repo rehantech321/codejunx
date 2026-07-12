@@ -14,6 +14,7 @@ const TITLES: Record<DashboardTab, string> = {
   referrals: "Unlocked via Referral",
   requests: "Service Requests",
   profile: "Profile Settings",
+  "delete-account": "Delete Account",
 };
 
 export function DashboardShell() {

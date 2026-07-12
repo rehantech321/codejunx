@@ -24,9 +24,12 @@ service cloud.firestore {
 
     // Orders — anyone can place one (guest checkout supported), only the
     // owning signed-in user or an admin can read it, only admins can
-    // update status / delete.
+    // update status / delete. Account deletion requests are the one
+    // exception — they must be self-filed by the signed-in account owner,
+    // never spoofed on behalf of someone else.
     match /orders/{orderId} {
-      allow create: if true;
+      allow create: if request.resource.data.type != "account_deletion" ||
+        (isSignedIn() && request.resource.data.userId == request.auth.uid);
       allow read: if isAdmin() ||
         (isSignedIn() && resource.data.userId == request.auth.uid);
       allow update, delete: if isAdmin();
