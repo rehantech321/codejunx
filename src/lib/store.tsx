@@ -149,17 +149,25 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
     if (isAdmin) {
       const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
-      const unsub = onSnapshot(q, (snap) => {
-        setOrders(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Order, "id">) })));
-      });
+      const unsub = onSnapshot(
+        q,
+        (snap) => {
+          setOrders(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Order, "id">) })));
+        },
+        (err) => console.error("Admin orders listener failed:", err)
+      );
       return unsub;
     }
 
     if (user) {
       const q = query(collection(db, "orders"), where("userId", "==", user.uid), orderBy("createdAt", "desc"));
-      const unsub = onSnapshot(q, (snap) => {
-        setOrders(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Order, "id">) })));
-      });
+      const unsub = onSnapshot(
+        q,
+        (snap) => {
+          setOrders(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Order, "id">) })));
+        },
+        (err) => console.error("Orders listener failed:", err)
+      );
       return unsub;
     }
 
