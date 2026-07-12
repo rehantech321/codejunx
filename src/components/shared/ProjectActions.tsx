@@ -119,40 +119,6 @@ export function ProjectActions({ project }: { project: Project }) {
     <Card hoverGlow={false}>
       <StepIndicator steps={steps} />
 
-      {order && stage > 1 && project.downloadUrl && (
-        <div className="mt-5 rounded-xl border border-teal/30 bg-teal/5 p-4">
-          <p className="text-sm font-medium text-white">Your download is ready</p>
-          <p className="mt-0.5 text-xs text-muted-light">{project.title} — source code</p>
-          <div className="mt-3 flex items-center gap-2">
-            <div className="min-w-0 flex-1 overflow-hidden rounded-xl border-2 border-dashed border-teal/40 bg-navy-dark/60 px-4 py-3">
-              <p className="truncate text-xs text-teal">{project.downloadUrl}</p>
-            </div>
-            <button
-              type="button"
-              onClick={handleCopyDownloadUrl}
-              aria-label="Copy download link"
-              className="flex shrink-0 items-center gap-1.5 rounded-xl bg-teal-gradient px-4 py-3 text-xs font-semibold text-navy-dark shadow-teal-glow transition-transform hover:scale-[1.02]"
-            >
-              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? "Copied" : "Copy"}
-            </button>
-          </div>
-          <p className="mt-2 text-[11px] text-muted-light">Paste this link into a new tab to download.</p>
-        </div>
-      )}
-
-      {order && stage > 1 && !project.downloadUrl && (
-        <div className="mt-5 rounded-xl border border-white/10 bg-navy-dark/40 p-4 text-center">
-          <p className="text-xs text-muted-light">
-            Download link coming shortly — we&apos;ll notify you, or reach out via{" "}
-            <Link href="/contact" className="text-teal hover:underline">
-              support
-            </Link>
-            .
-          </p>
-        </div>
-      )}
-
       <div className="mt-6">
         {stage === 1 && (
           <div className="flex flex-col gap-4">
@@ -284,6 +250,40 @@ export function ProjectActions({ project }: { project: Project }) {
           </div>
         )}
       </div>
+
+      {order && stage > 1 && project.downloadUrl && (
+        <div className="mt-5 rounded-xl border border-teal/30 bg-teal/5 p-4">
+          <p className="text-sm font-medium text-white">Your download is ready</p>
+          <p className="mt-0.5 text-xs text-muted-light">{project.title} — source code</p>
+          <div className="mt-3 flex items-center gap-2">
+            <div className="min-w-0 flex-1 overflow-hidden rounded-xl border-2 border-dashed border-teal/40 bg-navy-dark/60 px-4 py-3">
+              <p className="truncate text-xs text-teal">{project.downloadUrl}</p>
+            </div>
+            <button
+              type="button"
+              onClick={handleCopyDownloadUrl}
+              aria-label="Copy download link"
+              className="flex shrink-0 items-center gap-1.5 rounded-xl bg-teal-gradient px-4 py-3 text-xs font-semibold text-navy-dark shadow-teal-glow transition-transform hover:scale-[1.02]"
+            >
+              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? "Copied" : "Copy"}
+            </button>
+          </div>
+          <p className="mt-2 text-[11px] text-muted-light">Paste this link into a new tab to download.</p>
+        </div>
+      )}
+
+      {order && stage > 1 && !project.downloadUrl && (
+        <div className="mt-5 rounded-xl border border-white/10 bg-navy-dark/40 p-4 text-center">
+          <p className="text-xs text-muted-light">
+            Download link coming shortly — we&apos;ll notify you, or reach out via{" "}
+            <Link href="/contact" className="text-teal hover:underline">
+              support
+            </Link>
+            .
+          </p>
+        </div>
+      )}
     </Card>
   );
 }
