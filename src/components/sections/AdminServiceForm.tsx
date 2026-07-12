@@ -17,14 +17,13 @@ export function AdminServiceForm({ service, onDone }: { service?: Service; onDon
   const [title, setTitle] = useState(service?.title ?? "");
   const [description, setDescription] = useState(service?.description ?? "");
   const [icon, setIcon] = useState(service?.icon ?? SERVICE_ICON_OPTIONS[0].value);
-  const [startingPrice, setStartingPrice] = useState(service?.startingPrice?.toString() ?? "");
   const [deliverables, setDeliverables] = useState<string[]>(service?.deliverables ?? []);
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!title.trim() || !description.trim() || !startingPrice) {
-      toast.error("Please fill in title, description, and starting price.");
+    if (!title.trim() || !description.trim()) {
+      toast.error("Please fill in title and description.");
       return;
     }
     setSubmitting(true);
@@ -33,7 +32,6 @@ export function AdminServiceForm({ service, onDone }: { service?: Service; onDon
       title: title.trim(),
       description: description.trim(),
       icon,
-      startingPrice: Number(startingPrice) || 0,
       deliverables: deliverables.length > 0 ? deliverables : ["Delivered by the CodeJunx team"],
     };
 
@@ -93,17 +91,6 @@ export function AdminServiceForm({ service, onDone }: { service?: Service; onDon
           ))}
         </div>
       </div>
-
-      <Input
-        id="s-price"
-        type="number"
-        min={0}
-        label="Starting Price (USD)"
-        value={startingPrice}
-        onChange={(e) => setStartingPrice(e.target.value)}
-        placeholder="299"
-        required
-      />
 
       <ListEditor
         label="Deliverables"

@@ -3,7 +3,6 @@
 import { Check } from "lucide-react";
 import type { Service } from "@/types";
 import { Button } from "@/components/ui/Button";
-import { formatPrice } from "@/lib/utils";
 import { getServiceIcon } from "@/lib/service-icons";
 
 export function ServiceCard({
@@ -32,11 +31,7 @@ export function ServiceCard({
         ))}
       </ul>
 
-      <div className="mt-6 flex items-center justify-between border-t border-white/5 pt-4">
-        <div>
-          <span className="text-xs text-muted">Starting at</span>
-          <p className="font-display text-lg font-bold text-teal">{formatPrice(service.startingPrice)}</p>
-        </div>
+      <div className="mt-6 flex items-center justify-end border-t border-white/5 pt-4">
         <Button size="sm" onClick={() => onRequestQuote(service)}>
           Request Quote
         </Button>

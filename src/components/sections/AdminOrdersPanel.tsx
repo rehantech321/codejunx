@@ -79,12 +79,13 @@ export function AdminOrdersPanel() {
       </div>
 
       <div className="mt-6 overflow-x-auto">
-        <table className="w-full min-w-[860px] text-left text-sm">
+        <table className="w-full min-w-[980px] text-left text-sm">
           <thead>
             <tr className="border-b border-white/5 text-xs uppercase tracking-wide text-muted">
               <th className="pb-3 pr-4 font-medium">Item</th>
               <th className="pb-3 pr-4 font-medium">Type</th>
               <th className="pb-3 pr-4 font-medium">Customer</th>
+              <th className="pb-3 pr-4 font-medium">Details</th>
               <th className="pb-3 pr-4 font-medium">Amount</th>
               <th className="pb-3 pr-4 font-medium">Date</th>
               <th className="pb-3 pr-4 font-medium">Setup</th>
@@ -100,6 +101,15 @@ export function AdminOrdersPanel() {
                 <td className="py-3 pr-4">
                   <p className="text-white/85">{order.customerName}</p>
                   <p className="text-xs text-muted">{order.customerEmail}</p>
+                </td>
+                <td className="max-w-[220px] py-3 pr-4 text-muted-light">
+                  {order.details ? (
+                    <p className="line-clamp-2" title={order.details}>
+                      {order.details}
+                    </p>
+                  ) : (
+                    "—"
+                  )}
                 </td>
                 <td className="py-3 pr-4 text-muted-light">
                   {order.amount !== undefined ? formatPrice(order.amount) : "—"}
@@ -145,7 +155,7 @@ export function AdminOrdersPanel() {
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={8} className="py-10 text-center text-muted-light">
+                <td colSpan={9} className="py-10 text-center text-muted-light">
                   No orders in this category yet.
                 </td>
               </tr>

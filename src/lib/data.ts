@@ -335,7 +335,6 @@ export const services: Service[] = [
     description:
       "Custom, high-performance websites built with the MERN stack or Next.js — from marketing sites to full web apps.",
     icon: "Code2",
-    startingPrice: 299,
     deliverables: [
       "Responsive UI across all devices",
       "SEO-optimized structure",
@@ -349,7 +348,6 @@ export const services: Service[] = [
     description:
       "Cross-platform mobile apps for iOS & Android from a single Flutter codebase, with polished UI and native performance.",
     icon: "Smartphone",
-    startingPrice: 499,
     deliverables: [
       "Single codebase for iOS & Android",
       "App store submission support",
@@ -363,7 +361,6 @@ export const services: Service[] = [
     description:
       "Get your project live on Vercel, Netlify, or Hostinger with proper domains, SSL, environment configs, and CI/CD.",
     icon: "Rocket",
-    startingPrice: 79,
     deliverables: [
       "Domain & DNS configuration",
       "SSL & environment setup",
@@ -377,7 +374,6 @@ export const services: Service[] = [
     description:
       "Modern, conversion-focused interface design in Figma — wireframes to high-fidelity prototypes ready for development.",
     icon: "PenTool",
-    startingPrice: 199,
     deliverables: [
       "Wireframes & user flows",
       "High-fidelity Figma prototypes",
@@ -391,7 +387,6 @@ export const services: Service[] = [
     description:
       "Squash bugs and speed up your existing codebase — performance audits, refactors, and Lighthouse score improvements.",
     icon: "Wrench",
-    startingPrice: 99,
     deliverables: [
       "Full bug triage & fixes",
       "Performance profiling",

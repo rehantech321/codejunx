@@ -6,9 +6,9 @@ import type { Service } from "@/types";
 import { ServiceCard } from "@/components/shared/ServiceCard";
 import { Reveal } from "@/components/shared/Reveal";
 import { Modal } from "@/components/ui/Modal";
-import { Input, Select, Textarea } from "@/components/ui/Input";
+import { Input, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-import { BUDGET_RANGES } from "@/lib/constants";
+import { formatPrice } from "@/lib/utils";
 import { useStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth-context";
 
@@ -29,7 +29,16 @@ export function ServicesGrid({ initialServices = [] }: { initialServices?: Servi
     const email = String(form.get("email") ?? "");
     const whatsapp = String(form.get("whatsapp") ?? "");
     const details = String(form.get("details") ?? "");
-    const budget = String(form.get("budget") ?? "");
+    const budgetMin = String(form.get("budgetMin") ?? "").trim();
+    const budgetMax = String(form.get("budgetMax") ?? "").trim();
+    const budget =
+      budgetMin && budgetMax
+        ? `Budget: ${formatPrice(Number(budgetMin))} – ${formatPrice(Number(budgetMax))}`
+        : budgetMin
+          ? `Budget: ${formatPrice(Number(budgetMin))}+`
+          : budgetMax
+            ? `Budget: Up to ${formatPrice(Number(budgetMax))}`
+            : "";
 
     setSubmitting(true);
     try {
@@ -40,9 +49,7 @@ export function ServicesGrid({ initialServices = [] }: { initialServices?: Servi
         customerName: name,
         customerEmail: email,
         userId: user?.uid,
-        details: [whatsapp && `WhatsApp: ${whatsapp}`, budget && `Budget: ${budget}`, details]
-          .filter(Boolean)
-          .join(" — "),
+        details: [whatsapp && `WhatsApp: ${whatsapp}`, budget, details].filter(Boolean).join(" — "),
       });
       closeModal();
       toast.success("Quote request sent!", {
@@ -77,16 +84,13 @@ export function ServicesGrid({ initialServices = [] }: { initialServices?: Servi
             placeholder="Tell us what you're building..."
             required
           />
-          <Select id="quote-budget" name="budget" label="Budget Range" defaultValue="">
-            <option value="" disabled>
-              Select a budget range
-            </option>
-            {BUDGET_RANGES.map((range) => (
-              <option key={range} value={range}>
-                {range}
-              </option>
-            ))}
-          </Select>
+          <div>
+            <p className="mb-1.5 text-sm font-medium text-white/80">Your Budget Range (USD, optional)</p>
+            <div className="grid grid-cols-2 gap-3">
+              <Input id="quote-budget-min" name="budgetMin" type="number" min={0} placeholder="Min, e.g. 500" />
+              <Input id="quote-budget-max" name="budgetMax" type="number" min={0} placeholder="Max, e.g. 1500" />
+            </div>
+          </div>
           <Button type="submit" size="lg" className="mt-2 w-full" disabled={submitting}>
             {submitting ? "Sending..." : "Submit Request"}
           </Button>

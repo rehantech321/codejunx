@@ -68,14 +68,6 @@ export const PROJECT_CATEGORIES = [
   "UI Kits",
 ] as const;
 
-export const BUDGET_RANGES = [
-  "Under $200",
-  "$200 – $500",
-  "$500 – $1,000",
-  "$1,000 – $2,500",
-  "$2,500+",
-];
-
 export const REMOTE_TOOLS = ["AnyDesk", "Zoom"] as const;
 export const DEPLOY_PLATFORMS = ["Vercel", "Netlify", "Hostinger", "Other"] as const;
 

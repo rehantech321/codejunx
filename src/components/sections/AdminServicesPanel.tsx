@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/Button";
 import { AdminServiceForm } from "./AdminServiceForm";
 import { getServiceIcon } from "@/lib/service-icons";
 import { useStore } from "@/lib/store";
-import { formatPrice } from "@/lib/utils";
 
 export function AdminServicesPanel() {
   const { services, deleteService } = useStore();
@@ -50,9 +49,6 @@ export function AdminServicesPanel() {
                 <p className="font-medium text-white">{service.title}</p>
                 <p className="mt-1 line-clamp-1 text-xs text-muted-light">{service.description}</p>
               </div>
-              <p className="shrink-0 font-display text-sm font-bold text-teal">
-                From {formatPrice(service.startingPrice)}
-              </p>
               <div className="flex shrink-0 items-center gap-2">
                 <button
                   onClick={() => setEditing(service)}

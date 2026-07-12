@@ -6,7 +6,6 @@ import type { Service } from "@/types";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Reveal } from "@/components/shared/Reveal";
 import { LinkButton } from "@/components/ui/Button";
-import { formatPrice } from "@/lib/utils";
 import { getServiceIcon } from "@/lib/service-icons";
 import { useStore } from "@/lib/store";
 
@@ -38,9 +37,7 @@ export function ServicesPreview({ initialServices = [] }: { initialServices?: Se
                 <h3 className="mt-5 font-display text-lg font-semibold text-white">{service.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-light">{service.description}</p>
                 <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-4">
-                  <span className="text-sm text-muted">
-                    From <span className="font-semibold text-teal">{formatPrice(service.startingPrice)}</span>
-                  </span>
+                  <span className="text-sm font-medium text-teal">Get a quote</span>
                   <ArrowRight className="h-4 w-4 text-teal transition-transform group-hover:translate-x-1" />
                 </div>
               </Link>

@@ -93,11 +93,6 @@ export function ServiceJsonLd({ service }: { service: Service }) {
         name: service.title,
         description: service.description,
         provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "USD",
-          price: String(service.startingPrice),
-        },
       }}
     />
   );
