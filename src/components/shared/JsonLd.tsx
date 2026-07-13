@@ -120,11 +120,13 @@ export function BlogPostingJsonLd({
   description,
   slug,
   publishedAt,
+  image,
 }: {
   title: string;
   description: string;
   slug: string;
   publishedAt: string;
+  image?: string;
 }) {
   return (
     <JsonLdScript
@@ -134,6 +136,7 @@ export function BlogPostingJsonLd({
         headline: title,
         description,
         datePublished: publishedAt,
+        image: image ? toAbsoluteUrl(image) : undefined,
         author: { "@type": "Organization", name: SITE_NAME },
         publisher: {
           "@type": "Organization",

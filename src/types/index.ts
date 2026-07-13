@@ -125,3 +125,22 @@ export interface Chat {
   unreadByUser: boolean;
   createdAt: number;
 }
+
+export type BlogStatus = "draft" | "published";
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  thumbnail?: string;
+  metaTitle: string;
+  metaDescription: string;
+  excerpt: string;
+  category: string;
+  targetKeyword: string;
+  publishedAt: string;
+  readTime: string;
+  content: string;
+  status: BlogStatus;
+  relatedProjectCategory?: string;
+  relatedServiceSlugs?: string[];
+}

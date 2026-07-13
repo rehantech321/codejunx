@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getServerProjects } from "@/lib/server-data";
-import { blogPosts } from "@/lib/blog-data";
+import { getServerProjects, getServerBlogPosts } from "@/lib/server-data";
 import { SITE_URL } from "@/lib/constants";
 
 export const revalidate = 1800;
@@ -23,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }));
 
-  const projects = await getServerProjects();
+  const [projects, blogPosts] = await Promise.all([getServerProjects(), getServerBlogPosts()]);
   const projectRoutes = projects.map((p) => ({
     url: `${SITE_URL}/projects/${p.slug}`,
     lastModified: new Date(),

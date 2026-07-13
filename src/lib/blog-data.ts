@@ -1,3 +1,7 @@
+// Historical source data only — blog posts now live in Firestore and are
+// managed from the admin panel. This file is kept solely so
+// scripts/migrate-blog-posts.ts has the original content to migrate; the
+// live app no longer imports it.
 export type ContentBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }

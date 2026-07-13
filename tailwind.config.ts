@@ -70,8 +70,28 @@ const config: Config = {
         "2xl": "1rem",
         "3xl": "1.5rem",
       },
+      typography: {
+        invert: {
+          css: {
+            "--tw-prose-body": "#8B93A0",
+            "--tw-prose-headings": "#FFFFFF",
+            "--tw-prose-links": "#2EE6D6",
+            "--tw-prose-bold": "#FFFFFF",
+            "--tw-prose-bullets": "#2EE6D6",
+            "--tw-prose-quotes": "#FFFFFF",
+            "--tw-prose-quote-borders": "#2EE6D6",
+            "--tw-prose-code": "#2EE6D6",
+            "--tw-prose-pre-bg": "#1B202C",
+            "--tw-prose-hr": "rgba(255,255,255,0.1)",
+            "--tw-prose-th-borders": "rgba(255,255,255,0.1)",
+            "--tw-prose-td-borders": "rgba(255,255,255,0.05)",
+            a: { textDecoration: "none", fontWeight: "600" },
+            "a:hover": { textDecoration: "underline" },
+          },
+        },
+      },
     },
   },
-  plugins: [],
+  plugins: [require("@tailwindcss/typography")],
 };
 export default config;

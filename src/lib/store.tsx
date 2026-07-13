@@ -14,7 +14,7 @@ import {
   deleteDoc,
   where,
 } from "firebase/firestore";
-import type { Order, OrderStatus, Project, Service } from "@/types";
+import type { BlogPost, Order, OrderStatus, Project, Service } from "@/types";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/lib/auth-context";
 
@@ -91,13 +91,16 @@ export type NewProjectInput = Omit<Project, "slug" | "rating" | "reviewCount" | 
 };
 export type NewServiceInput = Omit<Service, "slug"> & { slug?: string };
 export type NewOrderInput = Omit<Order, "id" | "date" | "status"> & { status?: OrderStatus; userId?: string };
+export type NewBlogPostInput = Omit<BlogPost, "slug"> & { slug?: string };
 
 interface StoreContextValue {
   projects: Project[];
   services: Service[];
   orders: Order[];
+  blogPosts: BlogPost[];
   loadingProjects: boolean;
   loadingServices: boolean;
+  loadingBlogPosts: boolean;
   addProject: (input: NewProjectInput) => Promise<Project>;
   updateProject: (slug: string, input: Partial<Project>) => Promise<void>;
   deleteProject: (slug: string) => Promise<void>;
@@ -108,6 +111,9 @@ interface StoreContextValue {
   updateOrderStatus: (id: string, status: OrderStatus) => Promise<void>;
   updateOrder: (id: string, patch: Partial<Order>) => Promise<void>;
   deleteOrder: (id: string) => Promise<void>;
+  addBlogPost: (input: NewBlogPostInput) => Promise<BlogPost>;
+  updateBlogPost: (slug: string, input: Partial<BlogPost>) => Promise<void>;
+  deleteBlogPost: (slug: string) => Promise<void>;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -117,8 +123,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [projects, setProjects] = useState<Project[]>([]);
   const [services, setServices] = useState<Service[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
+  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [loadingProjects, setLoadingProjects] = useState(true);
   const [loadingServices, setLoadingServices] = useState(true);
+  const [loadingBlogPosts, setLoadingBlogPosts] = useState(true);
 
   useEffect(() => {
     const unsub = onSnapshot(
@@ -173,6 +181,29 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
     setOrders([]);
   }, [isAdmin, user, authLoading]);
+
+  useEffect(() => {
+    if (authLoading) return;
+
+    // Non-admins only ever see published posts — drafts must never reach a
+    // visitor's browser, so the filter is applied at the query level (also
+    // required by firestore.rules for a non-admin `list`).
+    const q = isAdmin
+      ? collection(db, "blogPosts")
+      : query(collection(db, "blogPosts"), where("status", "==", "published"));
+    const unsub = onSnapshot(
+      q,
+      (snap) => {
+        setBlogPosts(snap.docs.map((d) => ({ ...(d.data() as Omit<BlogPost, "slug">), slug: d.id })));
+        setLoadingBlogPosts(false);
+      },
+      (err) => {
+        console.error("Blog posts listener failed:", err);
+        setLoadingBlogPosts(false);
+      }
+    );
+    return unsub;
+  }, [isAdmin, authLoading]);
 
   const addProject = useCallback(
     async (input: NewProjectInput): Promise<Project> => {
@@ -237,12 +268,33 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     await deleteDoc(doc(db, "orders", id));
   }, []);
 
+  const addBlogPost = useCallback(
+    async (input: NewBlogPostInput): Promise<BlogPost> => {
+      const existingSlugs = new Set(blogPosts.map((p) => p.slug));
+      const slug = input.slug ? uniqueSlug(input.slug, existingSlugs) : uniqueSlug(input.title, existingSlugs);
+      const post: BlogPost = { ...input, slug };
+      await setDoc(doc(db, "blogPosts", slug), stripUndefinedDeep(omitSlug(post)));
+      return post;
+    },
+    [blogPosts]
+  );
+
+  const updateBlogPost = useCallback(async (slug: string, input: Partial<BlogPost>) => {
+    await updateDoc(doc(db, "blogPosts", slug), toUpdatePayload(omitSlug(input)));
+  }, []);
+
+  const deleteBlogPost = useCallback(async (slug: string) => {
+    await deleteDoc(doc(db, "blogPosts", slug));
+  }, []);
+
   const value: StoreContextValue = {
     projects,
     services,
     orders,
+    blogPosts,
     loadingProjects,
     loadingServices,
+    loadingBlogPosts,
     addProject,
     updateProject,
     deleteProject,
@@ -253,6 +305,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     updateOrderStatus,
     updateOrder,
     deleteOrder,
+    addBlogPost,
+    updateBlogPost,
+    deleteBlogPost,
   };
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

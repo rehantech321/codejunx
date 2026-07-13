@@ -1,21 +1,30 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { ProjectCard } from "@/components/shared/ProjectCard";
 import { LinkButton } from "@/components/ui/Button";
 import { BlogPostingJsonLd, BreadcrumbJsonLd } from "@/components/shared/JsonLd";
-import { blogPosts, getBlogPost } from "@/lib/blog-data";
-import { getServerProjects, getServerServices } from "@/lib/server-data";
+import { getServerBlogPosts, getServerProjects, getServerServices } from "@/lib/server-data";
 import { SITE_URL } from "@/lib/constants";
 
-export function generateStaticParams() {
-  return blogPosts.map((p) => ({ slug: p.slug }));
+export const revalidate = 1800;
+
+export async function generateStaticParams() {
+  const posts = await getServerBlogPosts();
+  return posts.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const post = getBlogPost(params.slug);
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const posts = await getServerBlogPosts();
+  const post = posts.find((p) => p.slug === params.slug);
   if (!post) return {};
+
+  const image = post.thumbnail
+    ? [post.thumbnail.startsWith("http") ? post.thumbnail : `${SITE_URL}${post.thumbnail}`]
+    : undefined;
+
   return {
     title: post.metaTitle,
     description: post.metaDescription,
@@ -26,17 +35,20 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       url: `${SITE_URL}/blog/${post.slug}`,
       type: "article",
       publishedTime: post.publishedAt,
+      images: image,
     },
     twitter: {
       card: "summary_large_image",
       title: post.metaTitle,
       description: post.metaDescription,
+      images: image,
     },
   };
 }
 
 export default async function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = getBlogPost(params.slug);
+  const posts = await getServerBlogPosts();
+  const post = posts.find((p) => p.slug === params.slug);
   if (!post) notFound();
 
   const [allProjects, allServices] = await Promise.all([getServerProjects(), getServerServices()]);
@@ -66,31 +78,16 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
           {post.readTime}
         </p>
 
-        <div className="prose-invert mt-10 space-y-5">
-          {post.content.map((block, i) => {
-            if (block.type === "h2") {
-              return (
-                <h2 key={i} className="pt-4 font-display text-xl font-semibold text-white">
-                  {block.text}
-                </h2>
-              );
-            }
-            if (block.type === "list") {
-              return (
-                <ul key={i} className="list-inside list-disc space-y-2 text-sm leading-relaxed text-muted-light">
-                  {block.items.map((item, j) => (
-                    <li key={j}>{item}</li>
-                  ))}
-                </ul>
-              );
-            }
-            return (
-              <p key={i} className="text-sm leading-relaxed text-muted-light">
-                {block.text}
-              </p>
-            );
-          })}
-        </div>
+        {post.thumbnail && (
+          <div className="relative mt-8 aspect-[2/1] w-full overflow-hidden rounded-2xl border border-white/5">
+            <Image src={post.thumbnail} alt={post.title} fill sizes="(max-width: 768px) 100vw, 768px" className="object-cover" priority />
+          </div>
+        )}
+
+        <div
+          className="prose prose-invert prose-sm sm:prose-base mt-10 max-w-none [&_img]:rounded-xl"
+          dangerouslySetInnerHTML={{ __html: post.content }}
+        />
 
         {relatedServices.length > 0 && (
           <div className="mt-12 rounded-2xl border border-teal/20 bg-teal/5 p-6">
@@ -124,6 +121,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         description={post.metaDescription}
         slug={post.slug}
         publishedAt={post.publishedAt}
+        image={post.thumbnail}
       />
       <BreadcrumbJsonLd
         items={[

@@ -22,6 +22,15 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Blog posts — published posts are public, drafts are admin-only. A
+    // non-admin `list` query must filter status == "published" itself (this
+    // rule can't partially filter results), which is how the client store
+    // and server-side reads are built.
+    match /blogPosts/{slug} {
+      allow read: if isAdmin() || resource.data.status == "published";
+      allow write: if isAdmin();
+    }
+
     // Orders — anyone can place one (guest checkout supported), only the
     // owning signed-in user or an admin can read it. The owning user may
     // update only the `setup` field (choosing remote/deploy setup), which

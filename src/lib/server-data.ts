@@ -1,7 +1,7 @@
 import "server-only";
-import { collection, doc, getDoc, getDocs } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, orderBy, query, where } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import type { Project, Service } from "@/types";
+import type { BlogPost, Project, Service } from "@/types";
 
 /**
  * Server-side (SSR/SSG/ISR) one-time reads of the public catalog, so search
@@ -37,6 +37,31 @@ export async function getServerProject(slug: string): Promise<Project | null> {
     return { ...(snap.data() as Omit<Project, "slug">), slug: snap.id };
   } catch (err) {
     console.error("getServerProject failed:", err);
+    return null;
+  }
+}
+
+export async function getServerBlogPosts(): Promise<BlogPost[]> {
+  try {
+    const q = query(collection(db, "blogPosts"), where("status", "==", "published"), orderBy("publishedAt", "desc"));
+    const snap = await getDocs(q);
+    return snap.docs.map((d) => ({ ...(d.data() as Omit<BlogPost, "slug">), slug: d.id }));
+  } catch (err) {
+    console.error("getServerBlogPosts failed:", err);
+    return [];
+  }
+}
+
+export async function getServerBlogPost(slug: string): Promise<BlogPost | null> {
+  try {
+    const snap = await getDoc(doc(db, "blogPosts", slug));
+    // Firestore rules already reject a non-admin read of a draft, but the
+    // status check here makes the "not found" behavior explicit rather than
+    // relying solely on the permission-denied error being swallowed below.
+    if (!snap.exists() || (snap.data() as BlogPost).status !== "published") return null;
+    return { ...(snap.data() as Omit<BlogPost, "slug">), slug: snap.id };
+  } catch (err) {
+    console.error("getServerBlogPost failed:", err);
     return null;
   }
 }
