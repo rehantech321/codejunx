@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
@@ -10,9 +10,18 @@ import { GoogleIcon } from "@/components/shared/GoogleIcon";
 import { useAuth } from "@/lib/auth-context";
 import { getAuthErrorMessage } from "@/lib/utils";
 
+// Only ever follow an internal path — a `redirect` param pointing anywhere
+// else (a different origin, or `//evil.com`) is not something we redirect to.
+function safeRedirect(value: string | null): string {
+  if (value && value.startsWith("/") && !value.startsWith("//")) return value;
+  return "/dashboard";
+}
+
 export function SignupForm() {
   const { signUp, signInWithGoogle } = useAuth();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirectTo = safeRedirect(searchParams.get("redirect"));
   const [errors, setErrors] = useState<{ name?: string; email?: string; password?: string }>({});
   const [submitting, setSubmitting] = useState(false);
   const [googleSubmitting, setGoogleSubmitting] = useState(false);
@@ -35,7 +44,7 @@ export function SignupForm() {
     try {
       await signUp(name, email, password, referral);
       toast.success("Account created!", { description: "Welcome to CodeJunx — let's ship something." });
-      router.push("/dashboard");
+      router.push(redirectTo);
     } catch (error) {
       toast.error(getAuthErrorMessage(error));
     } finally {
@@ -48,7 +57,7 @@ export function SignupForm() {
     try {
       await signInWithGoogle();
       toast.success("Account created!");
-      router.push("/dashboard");
+      router.push(redirectTo);
     } catch (error) {
       toast.error(getAuthErrorMessage(error));
     } finally {
@@ -93,7 +102,10 @@ export function SignupForm() {
 
       <p className="mt-4 text-center text-sm text-muted-light">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium text-teal hover:underline">
+        <Link
+          href={redirectTo === "/dashboard" ? "/login" : `/login?redirect=${encodeURIComponent(redirectTo)}`}
+          className="font-medium text-teal hover:underline"
+        >
           Sign in
         </Link>
       </p>

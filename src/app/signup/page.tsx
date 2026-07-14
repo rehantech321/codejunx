@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AuthLayout } from "@/components/layout/AuthLayout";
 import { SignupForm } from "@/components/sections/SignupForm";
 import { SITE_URL } from "@/lib/constants";
@@ -12,7 +13,9 @@ export const metadata: Metadata = {
 export default function SignupPage() {
   return (
     <AuthLayout title="Create your account" subtitle="Join CodeJunx and start shipping faster.">
-      <SignupForm />
+      <Suspense fallback={null}>
+        <SignupForm />
+      </Suspense>
     </AuthLayout>
   );
 }

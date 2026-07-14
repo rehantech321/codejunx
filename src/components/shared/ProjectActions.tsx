@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter, usePathname } from "next/navigation";
 import { toast } from "sonner";
-import { Download, ShoppingCart, Gift, Clock, Loader2, PartyPopper, LifeBuoy, Copy, Check } from "lucide-react";
+import { Download, ShoppingCart, Gift, Clock, Loader2, PartyPopper, LifeBuoy, Copy, Check, LogIn } from "lucide-react";
 import type { Project, SetupRequest } from "@/types";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -18,8 +19,21 @@ import { getStage } from "@/lib/order-stage";
 export function ProjectActions({ project }: { project: Project }) {
   const { orders, addOrder, updateOrder } = useStore();
   const { user } = useAuth();
+  const router = useRouter();
+  const pathname = usePathname();
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  // Anonymous (guest) sessions don't count as "logged in" — the download
+  // link is only ever shown to a real, signed-in account.
+  const isLoggedIn = Boolean(user && !user.isAnonymous);
+
+  const requireLogin = () => {
+    toast.error("Please sign in to continue", {
+      description: "Create a free account or sign in to get this project.",
+    });
+    router.push(`/login?redirect=${encodeURIComponent(pathname)}`);
+  };
 
   // Free-download flow: link is revealed first, order is created on copy
   const [showFreeDownload, setShowFreeDownload] = useState(false);
@@ -28,7 +42,9 @@ export function ProjectActions({ project }: { project: Project }) {
   const order = orders.find(
     (o) => o.itemSlug === project.slug && (o.type === "purchase" || o.type === "download")
   );
-  const stage = getStage(order);
+  // A stale order tied to an earlier anonymous session must never let a
+  // signed-out visitor skip straight past the sign-in prompt.
+  const stage = isLoggedIn ? getStage(order) : 1;
   const hasProfile = Boolean(user && !user.isAnonymous && user.displayName && user.email);
 
   // The step you're actually viewing can differ from `stage` (real progress,
@@ -70,6 +86,10 @@ export function ProjectActions({ project }: { project: Project }) {
 
   const handleGetProject = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!isLoggedIn) {
+      requireLogin();
+      return;
+    }
     const form = new FormData(e.currentTarget);
     const name = hasProfile ? user!.displayName! : String(form.get("name") ?? "");
     const email = hasProfile ? user!.email! : String(form.get("email") ?? "");
@@ -192,14 +212,29 @@ export function ProjectActions({ project }: { project: Project }) {
       <StepIndicator steps={steps} onStepClick={handleStepClick} />
 
       <div className="mt-6">
-        {viewStage === 1 && order && (
+        {viewStage === 1 && !isLoggedIn && (
+          <div className="flex flex-col gap-4">
+            <div className="rounded-xl border border-white/10 bg-navy-dark/40 p-4 text-center">
+              <p className="text-sm font-medium text-white">Sign in to {project.pricing === "free" ? "download" : "buy"} this project.</p>
+              <p className="mt-1 text-xs text-muted-light">
+                Downloads and purchases are tied to your account so you can always find them again.
+              </p>
+            </div>
+            <Button size="lg" className="w-full" onClick={requireLogin}>
+              <LogIn className="h-4 w-4" />
+              Sign In to {project.pricing === "free" ? "Download" : "Buy"}
+            </Button>
+          </div>
+        )}
+
+        {viewStage === 1 && isLoggedIn && order && (
           <div className="rounded-xl border border-white/10 bg-navy-dark/40 p-4 text-center">
             <p className="text-sm font-medium text-white">You&apos;ve already claimed this project.</p>
             <p className="mt-1 text-xs text-muted-light">Your download link is available below.</p>
           </div>
         )}
 
-        {viewStage === 1 && !order && (
+        {viewStage === 1 && isLoggedIn && !order && (
           <div className="flex flex-col gap-4">
             <form key={user?.uid ?? "guest"} onSubmit={handleGetProject} noValidate className="flex flex-col gap-4">
               {!hasProfile && (
@@ -338,7 +373,7 @@ export function ProjectActions({ project }: { project: Project }) {
       </div>
 
       {/* Persistent download access after step 1 is complete (paid flow, or re-copy later) */}
-      {order && stage > 1 && project.downloadUrl && (
+      {isLoggedIn && order && stage > 1 && project.downloadUrl && (
         <div className="mt-5 rounded-xl border border-teal/30 bg-teal/5 p-4">
           <p className="text-sm font-medium text-white">Your download is ready</p>
           <p className="mt-0.5 text-xs text-muted-light">{project.title} — source code</p>
@@ -360,7 +395,7 @@ export function ProjectActions({ project }: { project: Project }) {
         </div>
       )}
 
-      {order && stage > 1 && !project.downloadUrl && (
+      {isLoggedIn && order && stage > 1 && !project.downloadUrl && (
         <div className="mt-5 rounded-xl border border-white/10 bg-navy-dark/40 p-4 text-center">
           <p className="text-xs text-muted-light">
             Download link coming shortly — we&apos;ll notify you, or reach out via{" "}
