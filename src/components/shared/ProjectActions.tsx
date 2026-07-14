@@ -17,7 +17,7 @@ import { useAuth } from "@/lib/auth-context";
 import { getStage } from "@/lib/order-stage";
 
 export function ProjectActions({ project }: { project: Project }) {
-  const { orders, addOrder, updateOrder } = useStore();
+  const { orders, addOrder, updateOrder, incrementProjectDownloads } = useStore();
   const { user } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
@@ -82,6 +82,12 @@ export function ProjectActions({ project }: { project: Project }) {
       userId: user?.uid,
       amount: project.pricing === "free" ? 0 : project.price ?? 0,
     });
+    // This is the moment a real download/purchase actually happens — count
+    // it. Best-effort: a failure here shouldn't undo the order that was
+    // just created successfully.
+    incrementProjectDownloads(project.slug).catch((err) =>
+      console.error("Could not increment download count:", err)
+    );
   };
 
   const handleGetProject = async (e: React.FormEvent<HTMLFormElement>) => {

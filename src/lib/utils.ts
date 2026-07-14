@@ -14,6 +14,15 @@ export function formatPrice(n: number): string {
   return `$${n}`;
 }
 
+// Self-contained fallback avatar (no external image service) for reviewers
+// who haven't uploaded/synced a profile photo — a teal circle with their
+// first initial, matching the brand palette used everywhere else.
+export function initialAvatar(name: string): string {
+  const letter = (name.trim()[0] ?? "?").toUpperCase();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88"><rect width="88" height="88" rx="44" fill="#20B5A8"/><text x="50%" y="50%" dy=".08em" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="36" fill="#1B202C">${letter}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
 const AUTH_ERROR_MESSAGES: Record<string, string> = {
   "auth/invalid-credential": "Incorrect email or password.",
   "auth/user-not-found": "No account found with that email.",

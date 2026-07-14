@@ -10,6 +10,12 @@ const nextConfig = {
         hostname: "firebasestorage.googleapis.com",
         pathname: "/v0/b/**",
       },
+      {
+        // Google-account profile photos (user.photoURL for Google sign-in),
+        // e.g. shown as a reviewer's avatar.
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+      },
     ],
   },
 };

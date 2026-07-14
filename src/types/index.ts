@@ -20,6 +20,7 @@ export type ProjectCategory =
 
 export interface Review {
   id: string;
+  userId?: string;
   name: string;
   avatar: string;
   rating: number;
@@ -97,6 +98,7 @@ export interface Order {
   itemSlug?: string;
   customerName: string;
   customerEmail: string;
+  userId?: string;
   amount?: number;
   details?: string;
   status: OrderStatus;

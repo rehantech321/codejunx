@@ -11,10 +11,23 @@ service cloud.firestore {
         exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
-    // Public catalog — anyone can browse, only admins can publish/edit.
+    // A guest browsing the site is auto-signed-in anonymously (see
+    // auth-context.tsx) so orders can be created/read under these rules —
+    // but "signed in" for actions like counting a download or leaving a
+    // review means a real account, not that anonymous session.
+    function isRealUser() {
+      return isSignedIn() && request.auth.token.firebase.sign_in_provider != "anonymous";
+    }
+
+    // Public catalog — anyone can browse, only admins can publish/edit/
+    // delete. A real signed-in user may additionally bump the download
+    // counter and append a review — nothing else on the document.
     match /projects/{slug} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() ||
+        (isRealUser() &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(["downloads", "rating", "reviewCount", "reviews"]));
     }
 
     match /services/{slug} {

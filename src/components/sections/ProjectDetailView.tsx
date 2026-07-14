@@ -9,17 +9,20 @@ import { TechChip } from "@/components/shared/TechChip";
 import { ScreenshotCarousel } from "@/components/shared/ScreenshotCarousel";
 import { ProjectActions } from "@/components/shared/ProjectActions";
 import { ReviewsSection } from "@/components/shared/ReviewsSection";
+import { ReviewForm } from "@/components/shared/ReviewForm";
 import { ProjectCard } from "@/components/shared/ProjectCard";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Reveal } from "@/components/shared/Reveal";
 import { LinkButton } from "@/components/ui/Button";
 import { formatPrice } from "@/lib/utils";
 import { useStore } from "@/lib/store";
+import { useAuth } from "@/lib/auth-context";
 
 const includeIcons = [FileCode2, FileText, ListChecks];
 
 export function ProjectDetailView({ slug, initialProjects = [] }: { slug: string; initialProjects?: Project[] }) {
-  const { projects: liveProjects, loadingProjects } = useStore();
+  const { projects: liveProjects, loadingProjects, orders } = useStore();
+  const { user } = useAuth();
   const projects = loadingProjects ? initialProjects : liveProjects;
   const project = projects.find((p) => p.slug === slug);
 
@@ -40,6 +43,10 @@ export function ProjectDetailView({ slug, initialProjects = [] }: { slug: string
   const related = projects
     .filter((p) => p.slug !== project.slug && p.category === project.category)
     .slice(0, 3);
+
+  const isLoggedIn = Boolean(user && !user.isAnonymous);
+  const hasDownloaded = isLoggedIn && orders.some((o) => o.itemSlug === project.slug && o.userId === user!.uid);
+  const alreadyReviewed = Boolean(user && project.reviews.some((r) => r.userId === user.uid));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -133,6 +140,16 @@ export function ProjectDetailView({ slug, initialProjects = [] }: { slug: string
 
           <Reveal delay={0.2} className="mt-12 border-t border-white/5 pt-10">
             <h2 className="font-display text-xl font-semibold text-white">Reviews</h2>
+
+            {hasDownloaded && !alreadyReviewed && (
+              <div className="mt-6">
+                <ReviewForm projectSlug={project.slug} />
+              </div>
+            )}
+            {hasDownloaded && alreadyReviewed && (
+              <p className="mt-6 text-sm text-muted-light">Thanks — you&apos;ve already reviewed this project.</p>
+            )}
+
             <div className="mt-6">
               <ReviewsSection reviews={project.reviews} rating={project.rating} count={project.reviewCount} />
             </div>

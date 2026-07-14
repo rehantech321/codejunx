@@ -5,6 +5,7 @@ import {
   collection,
   deleteField,
   doc,
+  increment,
   onSnapshot,
   orderBy,
   query,
@@ -14,7 +15,7 @@ import {
   deleteDoc,
   where,
 } from "firebase/firestore";
-import type { BlogPost, Order, OrderStatus, Project, Service } from "@/types";
+import type { BlogPost, Order, OrderStatus, Project, Review, Service } from "@/types";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/lib/auth-context";
 
@@ -90,7 +91,7 @@ export type NewProjectInput = Omit<Project, "slug" | "rating" | "reviewCount" | 
   slug?: string;
 };
 export type NewServiceInput = Omit<Service, "slug"> & { slug?: string };
-export type NewOrderInput = Omit<Order, "id" | "date" | "status"> & { status?: OrderStatus; userId?: string };
+export type NewOrderInput = Omit<Order, "id" | "date" | "status"> & { status?: OrderStatus };
 export type NewBlogPostInput = Omit<BlogPost, "slug"> & { slug?: string };
 
 interface StoreContextValue {
@@ -104,6 +105,8 @@ interface StoreContextValue {
   addProject: (input: NewProjectInput) => Promise<Project>;
   updateProject: (slug: string, input: Partial<Project>) => Promise<void>;
   deleteProject: (slug: string) => Promise<void>;
+  incrementProjectDownloads: (slug: string) => Promise<void>;
+  addProjectReview: (slug: string, review: Omit<Review, "id" | "date">) => Promise<void>;
   addService: (input: NewServiceInput) => Promise<Service>;
   updateService: (slug: string, input: Partial<Service>) => Promise<void>;
   deleteService: (slug: string) => Promise<void>;
@@ -224,6 +227,27 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     await deleteDoc(doc(db, "projects", slug));
   }, []);
 
+  const incrementProjectDownloads = useCallback(async (slug: string) => {
+    await updateDoc(doc(db, "projects", slug), { downloads: increment(1) });
+  }, []);
+
+  const addProjectReview = useCallback(
+    async (slug: string, review: Omit<Review, "id" | "date">) => {
+      const project = projects.find((p) => p.slug === slug);
+      if (!project) return;
+      const newReview: Review = {
+        ...review,
+        id: crypto.randomUUID(),
+        date: new Date().toISOString().slice(0, 10),
+      };
+      const reviews = [newReview, ...project.reviews];
+      const reviewCount = reviews.length;
+      const rating = reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount;
+      await updateDoc(doc(db, "projects", slug), { reviews, rating, reviewCount });
+    },
+    [projects]
+  );
+
   const addService = useCallback(
     async (input: NewServiceInput): Promise<Service> => {
       const existingSlugs = new Set(services.map((s) => s.slug));
@@ -298,6 +322,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     addProject,
     updateProject,
     deleteProject,
+    incrementProjectDownloads,
+    addProjectReview,
     addService,
     updateService,
     deleteService,
