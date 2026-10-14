@@ -36,6 +36,22 @@ const AUTH_ERROR_MESSAGES: Record<string, string> = {
 };
 
 export function getAuthErrorMessage(error: unknown): string {
-  const code = (error as { code?: string })?.code ?? "";
+  const code =
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    typeof error.code === "string"
+      ? error.code
+      : "";
+
+  if (code === "auth/unauthorized-domain") {
+    const hostname = typeof window === "undefined" ? "this website's domain" : window.location.hostname;
+    return `Google sign-in isn't authorized for ${hostname}. Add it in Firebase Console under Authentication > Settings > Authorized domains.`;
+  }
+
+  if (code === "auth/operation-not-allowed") {
+    return "Google sign-in is disabled. Enable the Google provider in Firebase Console under Authentication > Sign-in method.";
+  }
+
   return AUTH_ERROR_MESSAGES[code] ?? "Something went wrong. Please try again.";
 }
