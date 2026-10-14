@@ -17,8 +17,7 @@ export function FinalCTA() {
               Ready to <span className="text-teal">ship faster?</span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base text-muted-light">
-              Browse the catalog, invite friends to unlock premium projects for free, or let our team build your
-              next product from scratch.
+              Browse the catalog or let our team build your next product from scratch.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <LinkButton href="/projects" size="lg" className="group">

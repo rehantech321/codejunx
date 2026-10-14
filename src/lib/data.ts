@@ -407,15 +407,6 @@ export const testimonials: Testimonial[] = [
     rating: 5,
   },
   {
-    id: "t2",
-    name: "Sophia Lee",
-    role: "Indie Hacker",
-    avatar: "/avatars/sophia-lee.svg",
-    quote:
-      "I unlocked a $49 project completely free just by inviting three friends. The referral system actually works.",
-    rating: 5,
-  },
-  {
     id: "t3",
     name: "Kabir Singh",
     role: "Freelance Developer",
@@ -452,11 +443,6 @@ export const stats: Stat[] = [
 ];
 
 export const faqs = [
-  {
-    question: "How does the Invite & Earn program work?",
-    answer:
-      "Share your unique referral code with friends. Once 3 friends sign up using your code, you unlock one paid project of your choice for free — no limit on how many times you can do this.",
-  },
   {
     question: "Are the free projects really free forever?",
     answer:

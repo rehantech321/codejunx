@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | CodeJunx",
-  description: `Learn how ${SITE_NAME} collects, uses, and protects your personal information across the site, downloads, purchases, and referral program.`,
+  description: `Learn how ${SITE_NAME} collects, uses, and protects your personal information across the site, downloads, purchases, and service requests.`,
   alternates: { canonical: `${SITE_URL}/privacy` },
 };
 
@@ -17,7 +17,7 @@ const sections = [
     title: "1. Information We Collect",
     body: [
       "We collect information you provide directly, such as your name, email address, WhatsApp number, and password when you create an account, request a service quote, or contact us.",
-      "We also collect information generated through your use of the platform — projects downloaded or purchased, service requests submitted, and referral activity (codes shared, friends joined, rewards unlocked).",
+      "We also collect information generated through your use of the platform — projects downloaded or purchased and service requests submitted.",
       "Basic technical data (browser type, device information, pages visited, and approximate location derived from IP address) is collected automatically to keep the platform secure and to understand how it's used.",
     ],
   },
@@ -25,7 +25,6 @@ const sections = [
     title: "2. How We Use Your Information",
     body: [
       "To create and manage your account, process downloads and purchases, and fulfill service requests.",
-      "To operate the Invite & Earn referral program, including tracking referral codes and unlocking rewards.",
       "To communicate with you about your orders, account activity, and — only with your consent — product updates or promotions.",
       "To monitor, secure, and improve the platform, and to detect or prevent fraud and abuse.",
     ],
@@ -33,7 +32,7 @@ const sections = [
   {
     title: "3. Cookies & Similar Technologies",
     body: [
-      "We use essential cookies to keep you signed in and remember your preferences (such as referral attribution). We may use analytics cookies to understand aggregate usage patterns.",
+      "We use essential cookies to keep you signed in and remember your preferences. We may use analytics cookies to understand aggregate usage patterns.",
       "You can control or disable cookies through your browser settings; doing so may affect some functionality, such as staying signed in.",
     ],
   },
@@ -94,8 +93,8 @@ export default function PrivacyPolicyPage() {
           <p className="text-sm leading-relaxed text-muted-light">
             This Privacy Policy explains how {SITE_NAME} (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;)
             collects, uses, and shares information when you visit our website, create an account, download or
-            purchase projects, request services, or participate in the Invite &amp; Earn referral program. By
-            using CodeJunx, you agree to the collection and use of information in accordance with this policy.
+            purchase projects, or request services. By using CodeJunx, you agree to the collection and use of
+            information in accordance with this policy.
           </p>
         </Reveal>
 

@@ -32,7 +32,6 @@ export function SignupForm() {
     const name = String(form.get("name") ?? "");
     const email = String(form.get("email") ?? "");
     const password = String(form.get("password") ?? "");
-    const referral = String(form.get("referral") ?? "");
     const nextErrors: typeof errors = {};
     if (name.trim().length < 2) nextErrors.name = "Enter your full name";
     if (!/^\S+@\S+\.\S+$/.test(email)) nextErrors.email = "Enter a valid email address";
@@ -42,7 +41,7 @@ export function SignupForm() {
 
     setSubmitting(true);
     try {
-      await signUp(name, email, password, referral);
+      await signUp(name, email, password);
       toast.success("Account created!", { description: "Welcome to CodeJunx — let's ship something." });
       router.push(redirectTo);
     } catch (error) {
@@ -78,8 +77,6 @@ export function SignupForm() {
         error={errors.password}
         required
       />
-      <Input id="signup-referral" name="referral" label="Referral Code (optional)" placeholder="e.g. REHAN-JX482" />
-
       <Button type="submit" size="lg" className="w-full" disabled={submitting}>
         {submitting ? "Creating account..." : "Create Account"}
       </Button>

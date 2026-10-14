@@ -11,7 +11,6 @@ const TITLES: Record<DashboardTab, string> = {
   overview: "Overview",
   downloads: "My Downloads",
   purchases: "My Purchases",
-  referrals: "Unlocked via Referral",
   requests: "Service Requests",
   profile: "Profile Settings",
 };

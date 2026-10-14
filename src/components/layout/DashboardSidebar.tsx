@@ -7,7 +7,6 @@ import {
   LayoutDashboard,
   Download,
   ShoppingBag,
-  Gift,
   Wrench,
   UserCog,
   UserX,
@@ -24,7 +23,6 @@ export type DashboardTab =
   | "overview"
   | "downloads"
   | "purchases"
-  | "referrals"
   | "requests"
   | "profile";
 
@@ -32,7 +30,6 @@ const NAV_ITEMS: { id: DashboardTab; label: string; icon: typeof LayoutDashboard
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "downloads", label: "My Downloads", icon: Download },
   { id: "purchases", label: "My Purchases", icon: ShoppingBag },
-  { id: "referrals", label: "Unlocked via Referral", icon: Gift },
   { id: "requests", label: "Service Requests", icon: Wrench },
   { id: "profile", label: "Profile Settings", icon: UserCog },
 ];

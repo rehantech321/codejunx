@@ -69,7 +69,7 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // User profile docs (referral code, etc.) — owner or admin only.
+    // User profile docs — owner or admin only.
     match /users/{uid} {
       allow read, write: if isSignedIn() && request.auth.uid == uid;
       allow read: if isAdmin();

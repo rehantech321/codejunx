@@ -17,7 +17,6 @@ export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "Services", href: "/services" },
-  { label: "Invite & Earn", href: "/invite" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -25,7 +24,6 @@ export const FOOTER_LINKS = {
   product: [
     { label: "Projects", href: "/projects" },
     { label: "Services", href: "/services" },
-    { label: "Invite & Earn", href: "/invite" },
     { label: "Dashboard", href: "/dashboard" },
   ],
   company: [

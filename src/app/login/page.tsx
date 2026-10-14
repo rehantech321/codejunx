@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Sign In | CodeJunx",
-  description: "Sign in to your CodeJunx account to access downloads, purchases, and referral rewards.",
+  description: "Sign in to your CodeJunx account to access downloads, purchases, and service requests.",
   alternates: { canonical: `${SITE_URL}/login` },
 };
 

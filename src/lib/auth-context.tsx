@@ -24,29 +24,20 @@ interface AuthContextValue {
   isAdmin: boolean;
   isAnonymous: boolean;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (name: string, email: string, password: string, referralCode?: string) => Promise<void>;
+  signUp: (name: string, email: string, password: string) => Promise<void>;
   signInWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-function generateReferralCode(name: string) {
-  const base = name.split(" ")[0]?.toUpperCase().replace(/[^A-Z]/g, "") || "USER";
-  const suffix = Math.random().toString(36).slice(2, 7).toUpperCase();
-  return `${base}-${suffix}`;
-}
-
-async function ensureUserDoc(user: User, extra?: { referredBy?: string }) {
+async function ensureUserDoc(user: User) {
   const ref = doc(db, "users", user.uid);
   const snap = await getDoc(ref);
   if (!snap.exists()) {
     await setDoc(ref, {
       name: user.displayName ?? "",
       email: user.email ?? "",
-      referralCode: generateReferralCode(user.displayName ?? user.email ?? "user"),
-      referredBy: extra?.referredBy ?? null,
-      referralsJoined: 0,
       createdAt: serverTimestamp(),
     });
   }
@@ -87,7 +78,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await signInWithEmailAndPassword(auth, email, password);
   }, []);
 
-  const signUp = useCallback(async (name: string, email: string, password: string, referralCode?: string) => {
+  const signUp = useCallback(async (name: string, email: string, password: string) => {
     // If they've been browsing as a guest (silent anonymous session), link the
     // new credential to that same uid instead of creating a separate account —
     // otherwise any order/download created while anonymous becomes orphaned
@@ -109,7 +100,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       cred = await createUserWithEmailAndPassword(auth, email, password);
     }
     await updateProfile(cred.user, { displayName: name });
-    await ensureUserDoc(cred.user, { referredBy: referralCode || undefined });
+    await ensureUserDoc(cred.user);
   }, []);
 
   const signInWithGoogle = useCallback(async () => {

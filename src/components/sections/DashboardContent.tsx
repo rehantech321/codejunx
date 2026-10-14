@@ -99,7 +99,6 @@ export function DashboardContent({ tab }: { tab: DashboardTab }) {
 
   const downloads = orders.filter((o) => o.type === "download");
   const purchases = orders.filter((o) => o.type === "purchase");
-  const referralUnlocks = orders.filter((o) => o.type === "purchase" && (o.amount ?? 0) === 0);
   const requests = orders.filter((o) => o.type === "service_request");
 
   if (tab === "overview") {
@@ -146,29 +145,6 @@ export function DashboardContent({ tab }: { tab: DashboardTab }) {
             purchases.map((o) => <OrderRow key={o.id} order={o} />)
           )}
         </div>
-      </Card>
-    );
-  }
-
-  if (tab === "referrals") {
-    return (
-      <Card hoverGlow={false}>
-        <h3 className="font-display text-lg font-semibold text-white">Unlocked via Referral</h3>
-        {referralUnlocks.length === 0 ? (
-          <p className="mt-4 text-sm text-muted-light">
-            Nothing unlocked yet.{" "}
-            <Link href="/invite" className="text-teal hover:underline">
-              Invite friends
-            </Link>{" "}
-            to unlock a project for free.
-          </p>
-        ) : (
-          <div className="mt-2">
-            {referralUnlocks.map((o) => (
-              <OrderRow key={o.id} order={o} />
-            ))}
-          </div>
-        )}
       </Card>
     );
   }
