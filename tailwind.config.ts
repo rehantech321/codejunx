@@ -30,8 +30,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-space-grotesk)", "sans-serif"],
-        body: ["var(--font-inter)", "sans-serif"],
+        display: ["system-ui", "sans-serif"],
+        body: ["system-ui", "sans-serif"],
       },
       backgroundImage: {
         "grid-glow":
