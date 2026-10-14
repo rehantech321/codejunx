@@ -35,7 +35,7 @@ export function ProjectActions({ project }: { project: Project }) {
     router.push(`/login?redirect=${encodeURIComponent(pathname)}`);
   };
 
-  // Free-download flow: link is revealed first, order is created on copy
+  // Free-download flow: reveal the link before creating the order
   const [showFreeDownload, setShowFreeDownload] = useState(false);
   const [pendingCustomer, setPendingCustomer] = useState<{ name: string; email: string } | null>(null);
 
@@ -106,7 +106,7 @@ export function ProjectActions({ project }: { project: Project }) {
       setPendingCustomer({ name, email });
       setShowFreeDownload(true);
       toast.success("Your download link is ready!", {
-        description: "Copy the link below to continue to setup.",
+        description: "Copy the link to download now, or continue to setup.",
       });
       return;
     }
@@ -167,26 +167,10 @@ export function ProjectActions({ project }: { project: Project }) {
     }
   };
 
-  const handleCopyDownloadUrl = async () => {
-    if (!project.downloadUrl || submitting) return;
-
-    const ok = await copyToClipboard(project.downloadUrl);
-    if (ok) {
-      setCopied(true);
-      toast.success("Download link copied!");
-      setTimeout(() => setCopied(false), 2000);
-    } else {
-      toast.error("Could not copy automatically", {
-        description: "Select the link and copy it manually — moving you to the next step.",
-      });
-    }
-
-    // Free flow: copying the link completes step 1 — create the order
-    // and move straight to the Setup step.
-    if (!showFreeDownload) return;
+  const handleContinueToSetup = async () => {
+    if (!showFreeDownload || submitting) return;
 
     if (order) {
-      // An order already exists (e.g. from earlier testing) — just move on
       setShowFreeDownload(false);
       setPendingCustomer(null);
       setViewStage(2);
@@ -201,8 +185,6 @@ export function ProjectActions({ project }: { project: Project }) {
       await createOrder(name, email);
       setShowFreeDownload(false);
       setPendingCustomer(null);
-      // Move to step 2 immediately — don't wait for the store/Firestore
-      // listener to sync the new order back into `orders`.
       setViewStage(2);
     } catch (err) {
       toast.error("Could not move to the next step", {
@@ -211,6 +193,25 @@ export function ProjectActions({ project }: { project: Project }) {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleCopyDownloadUrl = async () => {
+    if (!project.downloadUrl || submitting) return;
+
+    const ok = await copyToClipboard(project.downloadUrl);
+    if (ok) {
+      setCopied(true);
+      toast.success("Download link copied!");
+      setTimeout(() => setCopied(false), 2000);
+    } else {
+      toast.error("Could not copy automatically", {
+        description: "Select the link and copy it manually — moving you to the next step.",
+      });
+    }
+
+    // Copying is optional; if the link is revealed, preserve the existing
+    // behavior of creating the order and advancing to the Setup step.
+    await handleContinueToSetup();
   };
 
   return (
@@ -264,13 +265,21 @@ export function ProjectActions({ project }: { project: Project }) {
                   />
                 </>
               )}
-              <Button type="submit" size="lg" className="w-full" disabled={submitting || showFreeDownload}>
+              <Button
+                type={showFreeDownload ? "button" : "submit"}
+                onClick={showFreeDownload ? handleContinueToSetup : undefined}
+                size="lg"
+                className="w-full"
+                disabled={submitting}
+              >
                 {submitting ? (
                   "Processing..."
+                ) : showFreeDownload ? (
+                  "Continue to Setup"
                 ) : project.pricing === "free" ? (
                   <>
                     <Download className="h-4 w-4" />
-                    {showFreeDownload ? "Link ready below" : "Download Now — Free"}
+                    Download Now — Free
                   </>
                 ) : (
                   <>
@@ -281,7 +290,7 @@ export function ProjectActions({ project }: { project: Project }) {
               </Button>
             </form>
 
-            {/* Download link revealed below the button — copying it advances to Setup */}
+            {/* Download link is available to copy; continuing to Setup is optional. */}
             {showFreeDownload && project.downloadUrl && (
               <div className="rounded-xl border border-teal/30 bg-teal/5 p-4">
                 <p className="text-sm font-medium text-white">Your download is ready</p>
@@ -302,7 +311,7 @@ export function ProjectActions({ project }: { project: Project }) {
                   </button>
                 </div>
                 <p className="mt-2 text-[11px] text-muted-light">
-                  Copy the link to continue — paste it into a new tab to download.
+                  Copy the link to download now, or continue to setup.
                 </p>
               </div>
             )}
