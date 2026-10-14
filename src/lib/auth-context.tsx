@@ -51,6 +51,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
       if (!firebaseUser) {
+        setUser(null);
+        setIsAdmin(false);
+
         // Guest checkout still needs a stable uid so orders can be created
         // and read back (e.g. to resume the setup stepper) under Firestore
         // security rules — sign in anonymously behind the scenes.
