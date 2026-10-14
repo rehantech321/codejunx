@@ -10,7 +10,7 @@ import { RichTextEditor } from "@/components/ui/RichTextEditor";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
-const RELATED_CATEGORIES: ProjectCategory[] = ["MERN", "Next.js", "React", "Flutter", "Node.js", "UI Kits"];
+const RELATED_CATEGORIES: ProjectCategory[] = ["MERN", "Next.js", "React", "Flutter", "Node.js", "PHP", "MySQL", "UI Kits"];
 
 function estimateReadTime(html: string): string {
   const words = html

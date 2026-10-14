@@ -10,7 +10,7 @@ import { ListEditor } from "@/components/ui/ListEditor";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
-const CATEGORIES: ProjectCategory[] = ["MERN", "Next.js", "React", "Flutter", "Node.js", "UI Kits"];
+const CATEGORIES: ProjectCategory[] = ["MERN", "Next.js", "React", "Flutter", "Node.js", "PHP", "MySQL", "UI Kits"];
 const TECH_OPTIONS: TechStack[] = [
   "React",
   "Next.js",
@@ -22,6 +22,8 @@ const TECH_OPTIONS: TechStack[] = [
   "TypeScript",
   "Express",
   "PostgreSQL",
+  "PHP",
+  "MySQL",
 ];
 
 const PLACEHOLDER_THUMB =

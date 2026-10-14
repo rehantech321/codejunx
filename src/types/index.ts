@@ -8,7 +8,9 @@ export type TechStack =
   | "Tailwind"
   | "TypeScript"
   | "Express"
-  | "PostgreSQL";
+  | "PostgreSQL"
+  | "PHP"
+  | "MySQL";
 
 export type ProjectCategory =
   | "MERN"
@@ -16,6 +18,8 @@ export type ProjectCategory =
   | "React"
   | "Flutter"
   | "Node.js"
+  | "PHP"
+  | "MySQL"
   | "UI Kits";
 
 export interface Review {

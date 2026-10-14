@@ -63,6 +63,8 @@ export const PROJECT_CATEGORIES = [
   "React",
   "Flutter",
   "Node.js",
+  "PHP",
+  "MySQL",
   "UI Kits",
 ] as const;
 

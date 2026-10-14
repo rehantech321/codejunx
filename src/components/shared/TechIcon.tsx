@@ -12,6 +12,8 @@ const colors: Record<TechStack, string> = {
   TypeScript: "#3178C6",
   Express: "#B0B7C3",
   PostgreSQL: "#63A0CC",
+  PHP: "#8892BF",
+  MySQL: "#F29111",
 };
 
 function IconGlyph({ name, color }: { name: TechStack; color: string }) {
@@ -113,6 +115,23 @@ function IconGlyph({ name, color }: { name: TechStack; color: string }) {
           <text x="16" y="20" textAnchor="middle" fontSize="9" fontWeight="700" fill={color} fontFamily="monospace">
             Pg
           </text>
+        </svg>
+      );
+    case "PHP":
+      return (
+        <svg viewBox="0 0 32 32" className="h-4 w-4" fill="none">
+          <ellipse cx="16" cy="16" rx="13" ry="8.5" stroke={color} strokeWidth="1.6" />
+          <text x="16" y="19.5" textAnchor="middle" fontSize="8" fontWeight="700" fill={color} fontFamily="monospace">
+            php
+          </text>
+        </svg>
+      );
+    case "MySQL":
+      return (
+        <svg viewBox="0 0 32 32" className="h-4 w-4" fill="none">
+          <ellipse cx="16" cy="8" rx="9" ry="3.5" stroke={color} strokeWidth="1.6" />
+          <path d="M7 8v16c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V8" stroke={color} strokeWidth="1.6" />
+          <path d="M7 16c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5" stroke={color} strokeWidth="1.6" />
         </svg>
       );
     default:
