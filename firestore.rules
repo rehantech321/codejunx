@@ -35,6 +35,11 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    match /teamMembers/{memberId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // Blog posts — published posts are public, drafts are admin-only. A
     // non-admin `list` query must filter status == "published" itself (this
     // rule can't partially filter results), which is how the client store

@@ -15,7 +15,7 @@ import {
   deleteDoc,
   where,
 } from "firebase/firestore";
-import type { BlogPost, Order, OrderStatus, Project, Review, Service } from "@/types";
+import type { BlogPost, Order, OrderStatus, Project, Review, Service, TeamMember } from "@/types";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/lib/auth-context";
 
@@ -93,15 +93,22 @@ export type NewProjectInput = Omit<Project, "slug" | "rating" | "reviewCount" | 
 export type NewServiceInput = Omit<Service, "slug"> & { slug?: string };
 export type NewOrderInput = Omit<Order, "id" | "date" | "status"> & { status?: OrderStatus };
 export type NewBlogPostInput = Omit<BlogPost, "slug"> & { slug?: string };
+export type NewTeamMemberInput = Omit<TeamMember, "id" | "createdAt">;
+
+function sortTeamMembers(members: TeamMember[]): TeamMember[] {
+  return [...members].sort((a, b) => a.createdAt - b.createdAt);
+}
 
 interface StoreContextValue {
   projects: Project[];
   services: Service[];
   orders: Order[];
   blogPosts: BlogPost[];
+  teamMembers: TeamMember[];
   loadingProjects: boolean;
   loadingServices: boolean;
   loadingBlogPosts: boolean;
+  loadingTeam: boolean;
   addProject: (input: NewProjectInput) => Promise<Project>;
   updateProject: (slug: string, input: Partial<Project>) => Promise<void>;
   deleteProject: (slug: string) => Promise<void>;
@@ -117,6 +124,9 @@ interface StoreContextValue {
   addBlogPost: (input: NewBlogPostInput) => Promise<BlogPost>;
   updateBlogPost: (slug: string, input: Partial<BlogPost>) => Promise<void>;
   deleteBlogPost: (slug: string) => Promise<void>;
+  addTeamMember: (input: NewTeamMemberInput) => Promise<TeamMember>;
+  updateTeamMember: (id: string, input: Partial<NewTeamMemberInput>) => Promise<void>;
+  deleteTeamMember: (id: string) => Promise<void>;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -130,6 +140,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [loadingProjects, setLoadingProjects] = useState(true);
   const [loadingServices, setLoadingServices] = useState(true);
   const [loadingBlogPosts, setLoadingBlogPosts] = useState(true);
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
+  const [loadingTeam, setLoadingTeam] = useState(true);
 
   useEffect(() => {
     const unsub = onSnapshot(
@@ -151,6 +163,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setLoadingServices(false);
       },
       () => setLoadingServices(false)
+    );
+    return unsub;
+  }, []);
+
+  useEffect(() => {
+    const unsub = onSnapshot(
+      collection(db, "teamMembers"),
+      (snap) => {
+        setTeamMembers(
+          sortTeamMembers(snap.docs.map((d) => ({ ...(d.data() as Omit<TeamMember, "id">), id: d.id })))
+        );
+        setLoadingTeam(false);
+      },
+      () => setLoadingTeam(false)
     );
     return unsub;
   }, []);
@@ -311,14 +337,31 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     await deleteDoc(doc(db, "blogPosts", slug));
   }, []);
 
+  const addTeamMember = useCallback(async (input: NewTeamMemberInput): Promise<TeamMember> => {
+    const docRef = doc(collection(db, "teamMembers"));
+    const data: Omit<TeamMember, "id"> = { ...input, createdAt: Date.now() };
+    await setDoc(docRef, stripUndefinedDeep(data));
+    return { ...data, id: docRef.id };
+  }, []);
+
+  const updateTeamMember = useCallback(async (id: string, input: Partial<NewTeamMemberInput>) => {
+    await updateDoc(doc(db, "teamMembers", id), toUpdatePayload(input));
+  }, []);
+
+  const deleteTeamMember = useCallback(async (id: string) => {
+    await deleteDoc(doc(db, "teamMembers", id));
+  }, []);
+
   const value: StoreContextValue = {
     projects,
     services,
     orders,
     blogPosts,
+    teamMembers,
     loadingProjects,
     loadingServices,
     loadingBlogPosts,
+    loadingTeam,
     addProject,
     updateProject,
     deleteProject,
@@ -334,6 +377,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     addBlogPost,
     updateBlogPost,
     deleteBlogPost,
+    addTeamMember,
+    updateTeamMember,
+    deleteTeamMember,
   };
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

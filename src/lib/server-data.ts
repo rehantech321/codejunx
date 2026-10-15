@@ -1,7 +1,7 @@
 import "server-only";
 import { collection, doc, getDoc, getDocs, orderBy, query, where } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import type { BlogPost, Project, Service } from "@/types";
+import type { BlogPost, Project, Service, TeamMember } from "@/types";
 
 /**
  * Server-side (SSR/SSG/ISR) one-time reads of the public catalog, so search
@@ -26,6 +26,16 @@ export async function getServerServices(): Promise<Service[]> {
     return snap.docs.map((d) => ({ ...(d.data() as Omit<Service, "slug">), slug: d.id }));
   } catch (err) {
     console.error("getServerServices failed:", err);
+    return [];
+  }
+}
+
+export async function getServerTeamMembers(): Promise<TeamMember[]> {
+  try {
+    const snap = await getDocs(query(collection(db, "teamMembers"), orderBy("createdAt", "asc")));
+    return snap.docs.map((d) => ({ ...(d.data() as Omit<TeamMember, "id">), id: d.id }));
+  } catch (err) {
+    console.error("getServerTeamMembers failed:", err);
     return [];
   }
 }

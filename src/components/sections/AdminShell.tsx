@@ -5,6 +5,7 @@ import { AdminSidebar, type AdminTab } from "@/components/layout/AdminSidebar";
 import { AdminOverview } from "./AdminOverview";
 import { AdminProjectsPanel } from "./AdminProjectsPanel";
 import { AdminServicesPanel } from "./AdminServicesPanel";
+import { AdminTeamPanel } from "./AdminTeamPanel";
 import { AdminBlogPanel } from "./AdminBlogPanel";
 import { AdminOrdersPanel } from "./AdminOrdersPanel";
 import { AdminMessagesPanel } from "./AdminMessagesPanel";
@@ -16,6 +17,7 @@ const TITLES: Record<AdminTab, string> = {
   overview: "Overview",
   projects: "Projects",
   services: "Services",
+  team: "Team",
   blog: "Blog",
   orders: "Orders",
   messages: "Messages",
@@ -42,6 +44,7 @@ export function AdminShell() {
           {tab === "overview" && <AdminOverview />}
           {tab === "projects" && <AdminProjectsPanel />}
           {tab === "services" && <AdminServicesPanel />}
+          {tab === "team" && <AdminTeamPanel />}
           {tab === "blog" && <AdminBlogPanel />}
           {tab === "orders" && <AdminOrdersPanel />}
           {tab === "messages" && <AdminMessagesPanel chats={chats} />}

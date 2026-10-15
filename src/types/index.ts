@@ -63,6 +63,15 @@ export interface Service {
   deliverables: string[];
 }
 
+export interface TeamMember {
+  id: string;
+  name: string;
+  photo: string;
+  role: string;
+  experience: string;
+  createdAt: number;
+}
+
 export interface Testimonial {
   id: string;
   name: string;
