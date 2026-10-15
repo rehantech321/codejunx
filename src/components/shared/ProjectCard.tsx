@@ -33,7 +33,10 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
 
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-display text-base font-semibold text-white transition-colors group-hover:text-teal">
+          <h3
+            title={project.title}
+            className="line-clamp-2 h-12 font-display text-base font-semibold leading-6 text-white transition-colors group-hover:text-teal"
+          >
             {project.title}
           </h3>
         </div>
