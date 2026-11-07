@@ -36,15 +36,15 @@ export const FOOTER_LINKS = {
 };
 
 export const SOCIAL_LINKS = {
-  whatsapp: "https://wa.me/910000000000",
+  whatsapp: "https://wa.me/923498286616",
   twitter: "https://twitter.com/codejunx",
   github: "https://github.com/codejunx",
   linkedin: "https://linkedin.com/company/codejunx",
   instagram: "https://instagram.com/codejunx",
 };
 
-export const CONTACT_EMAIL = "hello@codejunx.dev";
-export const CONTACT_WHATSAPP = "+91 00000 00000";
+export const CONTACT_EMAIL = "rehan.tech321@gmail.com";
+export const CONTACT_WHATSAPP = "+92 349 8286616";
 
 export const TECH_STACK_LOGOS = [
   "React",
