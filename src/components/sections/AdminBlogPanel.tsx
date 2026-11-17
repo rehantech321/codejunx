@@ -192,7 +192,7 @@ export function AdminBlogPanel() {
         </div>
       </div>
       <p className="text-xs text-muted-light">
-        Import one post or an array of posts. Each post needs a title, excerpt, and HTML content; imports default to drafts.
+        Import one post or an array of posts. Each post needs a title, excerpt, and HTML content; imports default to drafts
       </p>
 
       <div className="space-y-3">
