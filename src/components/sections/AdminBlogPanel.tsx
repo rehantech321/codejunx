@@ -1,20 +1,154 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Pencil, Trash2, Plus, ExternalLink, Newspaper } from "lucide-react";
-import type { BlogPost } from "@/types";
+import { Pencil, Trash2, Plus, ExternalLink, Newspaper, FileUp } from "lucide-react";
+import type { BlogPost, ProjectCategory } from "@/types";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { AdminBlogForm } from "./AdminBlogForm";
-import { useStore } from "@/lib/store";
+import { useStore, type NewBlogPostInput } from "@/lib/store";
+
+const RELATED_CATEGORIES: ProjectCategory[] = ["MERN", "Next.js", "React", "Flutter", "Node.js", "PHP", "MySQL", "UI Kits"];
+const MAX_IMPORT_SIZE = 5 * 1024 * 1024;
+const MAX_IMPORT_POSTS = 500;
+
+function isProjectCategory(value: string): value is ProjectCategory {
+  return RELATED_CATEGORIES.some((category) => category === value);
+}
+
+function estimateReadTime(html: string): string {
+  const words = html
+    .replace(/<[^>]*>/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return `${Math.max(1, Math.ceil(words / 200))} min read`;
+}
+
+function optionalString(post: Record<string, unknown>, key: string, index: number): string | undefined {
+  const value = post[key];
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== "string") throw new Error(`Post ${index}: "${key}" must be a string.`);
+  return value.trim() || undefined;
+}
+
+function parseBlogPostsJson(json: string): NewBlogPostInput[] {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(json);
+  } catch {
+    throw new Error("The selected file is not valid JSON.");
+  }
+
+  const entries = Array.isArray(parsed)
+    ? parsed
+    : typeof parsed === "object" && parsed !== null && "posts" in parsed
+      ? (parsed as { posts: unknown }).posts
+      : [parsed];
+  if (!Array.isArray(entries) || entries.length === 0) {
+    throw new Error('The JSON must contain a post object, an array of posts, or an object with a "posts" array.');
+  }
+  if (entries.length > MAX_IMPORT_POSTS) {
+    throw new Error(`A JSON import can contain at most ${MAX_IMPORT_POSTS} posts.`);
+  }
+
+  return entries.map((entry, offset) => {
+    const index = offset + 1;
+    if (typeof entry !== "object" || entry === null || Array.isArray(entry)) {
+      throw new Error(`Post ${index} must be a JSON object.`);
+    }
+    const raw = entry as Record<string, unknown>;
+    const title = optionalString(raw, "title", index);
+    const excerpt = optionalString(raw, "excerpt", index);
+    const content = optionalString(raw, "content", index);
+    if (!title || !excerpt || !content) {
+      throw new Error(`Post ${index} must include non-empty "title", "excerpt", and "content" fields.`);
+    }
+
+    const statusValue = raw.status;
+    if (statusValue !== undefined && statusValue !== "draft" && statusValue !== "published") {
+      throw new Error(`Post ${index}: "status" must be "draft" or "published".`);
+    }
+    const categoryValue = optionalString(raw, "relatedProjectCategory", index);
+    if (categoryValue && !isProjectCategory(categoryValue)) {
+      throw new Error(`Post ${index}: "relatedProjectCategory" is not a supported project category.`);
+    }
+    const servicesValue = raw.relatedServiceSlugs;
+    if (
+      servicesValue !== undefined &&
+      (!Array.isArray(servicesValue) || servicesValue.some((value) => typeof value !== "string" || !value.trim()))
+    ) {
+      throw new Error(`Post ${index}: "relatedServiceSlugs" must be an array of non-empty strings.`);
+    }
+
+    const publishedAtValue = optionalString(raw, "publishedAt", index);
+    const publishedAt = publishedAtValue ?? new Date().toISOString().slice(0, 10);
+    const parsedDate = new Date(`${publishedAt}T00:00:00Z`);
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(publishedAt) ||
+      Number.isNaN(parsedDate.getTime()) ||
+      parsedDate.toISOString().slice(0, 10) !== publishedAt
+    ) {
+      throw new Error(`Post ${index}: "publishedAt" must be a valid YYYY-MM-DD date.`);
+    }
+
+    return {
+      title,
+      excerpt,
+      content,
+      slug: optionalString(raw, "slug", index),
+      thumbnail: optionalString(raw, "thumbnail", index),
+      category: optionalString(raw, "category", index) ?? "General",
+      metaTitle: optionalString(raw, "metaTitle", index) ?? title,
+      metaDescription: optionalString(raw, "metaDescription", index) ?? excerpt,
+      targetKeyword: optionalString(raw, "targetKeyword", index) ?? "",
+      publishedAt,
+      readTime: estimateReadTime(content),
+      status: statusValue ?? "draft",
+      relatedProjectCategory: categoryValue,
+      relatedServiceSlugs: (servicesValue as string[] | undefined)?.map((slug) => slug.trim()),
+    };
+  });
+}
 
 export function AdminBlogPanel() {
-  const { blogPosts, deleteBlogPost } = useStore();
+  const { blogPosts, deleteBlogPost, addBlogPosts } = useStore();
   const [editing, setEditing] = useState<BlogPost | "new" | null>(null);
+  const [importing, setImporting] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+
+  const handleJsonUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = "";
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith(".json")) {
+      toast.error("Choose a .json file.");
+      return;
+    }
+    if (file.size > MAX_IMPORT_SIZE) {
+      toast.error("JSON file is too large", { description: "The maximum file size is 5 MB." });
+      return;
+    }
+
+    setImporting(true);
+    try {
+      const posts = parseBlogPostsJson(await file.text());
+      await addBlogPosts(posts);
+      toast.success(`${posts.length} post${posts.length === 1 ? "" : "s"} imported`, {
+        description: "Imported posts are drafts unless their JSON status is set to published.",
+      });
+    } catch (error) {
+      toast.error("Could not import posts", {
+        description: error instanceof Error ? error.message : "Please check the file and try again.",
+      });
+    } finally {
+      setImporting(false);
+    }
+  };
 
   if (editing) {
     return (
@@ -33,11 +167,33 @@ export function AdminBlogPanel() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <p className="text-sm text-muted-light">{blogPosts.length} post(s)</p>
-        <Button size="sm" onClick={() => setEditing("new")}>
-          <Plus className="h-4 w-4" />
-          Add Post
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <input
+            ref={fileInput}
+            type="file"
+            accept=".json,application/json"
+            className="hidden"
+            onChange={handleJsonUpload}
+          />
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={importing}
+            onClick={() => fileInput.current?.click()}
+          >
+            <FileUp className="h-4 w-4" />
+            {importing ? "Importing..." : "Import JSON"}
+          </Button>
+          <Button size="sm" onClick={() => setEditing("new")}>
+            <Plus className="h-4 w-4" />
+            Add Post
+          </Button>
+        </div>
       </div>
+      <p className="text-xs text-muted-light">
+        Import one post or an array of posts. Each post needs a title, excerpt, and HTML content; imports default to drafts.
+      </p>
 
       <div className="space-y-3">
         {blogPosts.map((post) => (

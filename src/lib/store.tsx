@@ -14,6 +14,7 @@ import {
   updateDoc,
   deleteDoc,
   where,
+  writeBatch,
 } from "firebase/firestore";
 import type { BlogPost, Order, OrderStatus, Project, Review, Service, TeamMember } from "@/types";
 import { db } from "@/lib/firebase";
@@ -124,6 +125,7 @@ interface StoreContextValue {
   addBlogPost: (input: NewBlogPostInput) => Promise<BlogPost>;
   updateBlogPost: (slug: string, input: Partial<BlogPost>) => Promise<void>;
   deleteBlogPost: (slug: string) => Promise<void>;
+  addBlogPosts: (inputs: NewBlogPostInput[]) => Promise<BlogPost[]>;
   addTeamMember: (input: NewTeamMemberInput) => Promise<TeamMember>;
   updateTeamMember: (id: string, input: Partial<NewTeamMemberInput>) => Promise<void>;
   deleteTeamMember: (id: string) => Promise<void>;
@@ -329,6 +331,28 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [blogPosts]
   );
 
+  const addBlogPosts = useCallback(
+    async (inputs: NewBlogPostInput[]): Promise<BlogPost[]> => {
+      if (inputs.length > 500) {
+        throw new Error("A JSON import can contain at most 500 posts.");
+      }
+
+      const existingSlugs = new Set(blogPosts.map((p) => p.slug));
+      const batch = writeBatch(db);
+      const posts = inputs.map((input) => {
+        const slug = uniqueSlug(input.slug || input.title, existingSlugs);
+        existingSlugs.add(slug);
+        const post: BlogPost = { ...input, slug };
+        batch.set(doc(db, "blogPosts", slug), stripUndefinedDeep(omitSlug(post)));
+        return post;
+      });
+
+      await batch.commit();
+      return posts;
+    },
+    [blogPosts]
+  );
+
   const updateBlogPost = useCallback(async (slug: string, input: Partial<BlogPost>) => {
     await updateDoc(doc(db, "blogPosts", slug), toUpdatePayload(omitSlug(input)));
   }, []);
@@ -375,6 +399,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     updateOrder,
     deleteOrder,
     addBlogPost,
+    addBlogPosts,
     updateBlogPost,
     deleteBlogPost,
     addTeamMember,
