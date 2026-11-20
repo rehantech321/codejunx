@@ -4,14 +4,20 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Pencil, Trash2, Plus, ExternalLink, Newspaper, FileUp } from "lucide-react";
-import type { BlogPost, ProjectCategory } from "@/types";
+import { Pencil, Trash2, Plus, ExternalLink, Newspaper, FileUp, ChevronLeft, ChevronRight } from "lucide-react";
+import type { BlogPost, BlogStatus, ProjectCategory } from "@/types";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { AdminBlogForm } from "./AdminBlogForm";
 import { useStore, type NewBlogPostInput } from "@/lib/store";
+import { cn } from "@/lib/utils";
 
+const PAGE_SIZE = 10;
+const STATUS_FILTERS: { value: BlogStatus; label: string }[] = [
+  { value: "published", label: "Published" },
+  { value: "draft", label: "Unpublished" },
+];
 const RELATED_CATEGORIES: ProjectCategory[] = ["MERN", "Next.js", "React", "Flutter", "Node.js", "PHP", "MySQL", "UI Kits"];
 const MAX_IMPORT_SIZE = 5 * 1024 * 1024;
 const MAX_IMPORT_POSTS = 500;
@@ -119,7 +125,23 @@ export function AdminBlogPanel() {
   const { blogPosts, deleteBlogPost, addBlogPosts } = useStore();
   const [editing, setEditing] = useState<BlogPost | "new" | null>(null);
   const [importing, setImporting] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<BlogStatus>("published");
+  const [page, setPage] = useState(1);
   const fileInput = useRef<HTMLInputElement>(null);
+
+  const filteredPosts = blogPosts
+    .filter((post) => post.status === statusFilter)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE));
+  // Clamp so deleting the last post on the final page doesn't strand the
+  // admin on an empty page.
+  const currentPage = Math.min(page, totalPages);
+  const pagePosts = filteredPosts.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+  const goToPage = (n: number) => {
+    setPage(n);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const handleJsonUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.currentTarget.files?.[0];
@@ -195,8 +217,28 @@ export function AdminBlogPanel() {
         Import one post or an array of posts. Each post needs a title, excerpt, and HTML content; imports default to drafts.
       </p>
 
+      <div className="flex flex-wrap gap-2">
+        {STATUS_FILTERS.map((f) => (
+          <button
+            key={f.value}
+            onClick={() => {
+              setStatusFilter(f.value);
+              setPage(1);
+            }}
+            className={cn(
+              "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+              statusFilter === f.value
+                ? "border-teal bg-teal/15 text-teal"
+                : "border-white/10 text-muted-light hover:border-teal/40 hover:text-white"
+            )}
+          >
+            {f.label} ({blogPosts.filter((post) => post.status === f.value).length})
+          </button>
+        ))}
+      </div>
+
       <div className="space-y-3">
-        {blogPosts.map((post) => (
+        {pagePosts.map((post) => (
           <Card key={post.slug} hoverGlow={false} className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-lg border border-white/5 bg-navy-dark/60">
               {post.thumbnail ? (
@@ -255,10 +297,58 @@ export function AdminBlogPanel() {
             </div>
           </Card>
         ))}
-        {blogPosts.length === 0 && (
+        {blogPosts.length === 0 ? (
           <p className="py-10 text-center text-sm text-muted-light">No posts yet. Write your first one.</p>
+        ) : (
+          filteredPosts.length === 0 && (
+            <p className="py-10 text-center text-sm text-muted-light">
+              No {statusFilter === "published" ? "published" : "unpublished"} posts.
+            </p>
+          )
         )}
       </div>
+
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs text-muted-light">
+            Showing {(currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filteredPosts.length)} of{" "}
+            {filteredPosts.length}
+          </p>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => goToPage(currentPage - 1)}
+              disabled={currentPage === 1}
+              aria-label="Previous page"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-muted-light transition-colors hover:border-teal/40 hover:text-teal disabled:pointer-events-none disabled:opacity-40"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+              <button
+                key={n}
+                onClick={() => goToPage(n)}
+                aria-current={n === currentPage ? "page" : undefined}
+                className={cn(
+                  "flex h-9 min-w-9 items-center justify-center rounded-full border px-3 text-xs font-medium transition-colors",
+                  n === currentPage
+                    ? "border-teal bg-teal/15 text-teal"
+                    : "border-white/10 text-muted-light hover:border-teal/40 hover:text-white"
+                )}
+              >
+                {n}
+              </button>
+            ))}
+            <button
+              onClick={() => goToPage(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              aria-label="Next page"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-muted-light transition-colors hover:border-teal/40 hover:text-teal disabled:pointer-events-none disabled:opacity-40"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
