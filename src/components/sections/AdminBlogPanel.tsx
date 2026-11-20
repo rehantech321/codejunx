@@ -20,7 +20,7 @@ const STATUS_FILTERS: { value: BlogStatus; label: string }[] = [
 ];
 const RELATED_CATEGORIES: ProjectCategory[] = ["MERN", "Next.js", "React", "Flutter", "Node.js", "PHP", "MySQL", "UI Kits"];
 const MAX_IMPORT_SIZE = 5 * 1024 * 1024;
-const MAX_IMPORT_POSTS = 500;
+const MAX_IMPORT_POSTS = 501;
 
 function isProjectCategory(value: string): value is ProjectCategory {
   return RELATED_CATEGORIES.some((category) => category === value);
