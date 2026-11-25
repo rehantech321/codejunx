@@ -7,6 +7,7 @@ import { AdminProjectsPanel } from "./AdminProjectsPanel";
 import { AdminServicesPanel } from "./AdminServicesPanel";
 import { AdminTeamPanel } from "./AdminTeamPanel";
 import { AdminBlogPanel } from "./AdminBlogPanel";
+import { AdminPagesPanel } from "./AdminPagesPanel";
 import { AdminOrdersPanel } from "./AdminOrdersPanel";
 import { AdminMessagesPanel } from "./AdminMessagesPanel";
 import { useAuth } from "@/lib/auth-context";
@@ -19,6 +20,7 @@ const TITLES: Record<AdminTab, string> = {
   services: "Services",
   team: "Team",
   blog: "Blog",
+  pages: "Pages",
   orders: "Orders",
   messages: "Messages",
 };
@@ -46,6 +48,7 @@ export function AdminShell() {
           {tab === "services" && <AdminServicesPanel />}
           {tab === "team" && <AdminTeamPanel />}
           {tab === "blog" && <AdminBlogPanel />}
+          {tab === "pages" && <AdminPagesPanel />}
           {tab === "orders" && <AdminOrdersPanel />}
           {tab === "messages" && <AdminMessagesPanel chats={chats} />}
         </div>

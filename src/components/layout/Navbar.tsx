@@ -11,6 +11,7 @@ import { NAV_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { LinkButton } from "@/components/ui/Button";
 import { useAuth } from "@/lib/auth-context";
+import { useStore } from "@/lib/store";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -21,6 +22,12 @@ export default function Navbar() {
   const router = useRouter();
   const { user, isAnonymous, loading, logout } = useAuth();
   const signedIn = !loading && user && !isAnonymous;
+  const { pages } = useStore();
+  // Admin-created pages slot in before "Contact" so it stays the last link.
+  const pageLinks = pages
+    .filter((p) => p.status === "published" && p.showInNavbar)
+    .map((p) => ({ label: p.title, href: `/${p.slug}` }));
+  const navLinks = [...NAV_LINKS.slice(0, -1), ...pageLinks, ...NAV_LINKS.slice(-1)];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -67,7 +74,7 @@ export default function Navbar() {
         <Logo priority />
 
         <div className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((link) => {
+          {navLinks.map((link) => {
             const active = pathname === link.href;
             return (
               <Link
@@ -159,7 +166,7 @@ export default function Navbar() {
               transition={{ type: "tween", duration: 0.28, ease: "easeOut" }}
               className="fixed right-0 top-16 z-40 flex h-[calc(100vh-4rem)] w-72 max-w-[85vw] flex-col gap-1 border-l border-white/10 bg-navy p-6 shadow-2xl md:hidden"
             >
-              {NAV_LINKS.map((link) => (
+              {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}

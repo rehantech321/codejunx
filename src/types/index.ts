@@ -72,6 +72,19 @@ export interface TeamMember {
   createdAt: number;
 }
 
+export type PageStatus = "draft" | "published";
+
+export interface CustomPage {
+  slug: string;
+  title: string;
+  content: string;
+  metaDescription: string;
+  status: PageStatus;
+  showInNavbar: boolean;
+  showInFooter: boolean;
+  createdAt: number;
+}
+
 export interface Testimonial {
   id: string;
   name: string;

@@ -13,11 +13,12 @@ import {
   X,
   ShieldCheck,
   Users,
+  FileText,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import { cn } from "@/lib/utils";
 
-export type AdminTab = "overview" | "projects" | "services" | "team" | "blog" | "orders" | "messages";
+export type AdminTab = "overview" | "projects" | "services" | "team" | "blog" | "pages" | "orders" | "messages";
 
 const NAV_ITEMS: { id: AdminTab; label: string; icon: typeof LayoutDashboard }[] = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -25,6 +26,7 @@ const NAV_ITEMS: { id: AdminTab; label: string; icon: typeof LayoutDashboard }[]
   { id: "services", label: "Services", icon: Wrench },
   { id: "team", label: "Team", icon: Users },
   { id: "blog", label: "Blog", icon: Newspaper },
+  { id: "pages", label: "Pages", icon: FileText },
   { id: "orders", label: "Orders", icon: ClipboardList },
   { id: "messages", label: "Messages", icon: MessagesSquare },
 ];

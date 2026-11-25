@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { FooterPageLinks } from "./FooterPageLinks";
 import { SocialIcon, type SocialName } from "@/components/shared/SocialIcon";
 import { CONTACT_EMAIL, FOOTER_LINKS, SITE_DESCRIPTION, SOCIAL_LINKS } from "@/lib/constants";
 
@@ -61,6 +62,7 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <FooterPageLinks />
               <li>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}

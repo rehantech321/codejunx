@@ -16,7 +16,7 @@ import {
   where,
   writeBatch,
 } from "firebase/firestore";
-import type { BlogPost, Order, OrderStatus, Project, Review, Service, TeamMember } from "@/types";
+import type { BlogPost, CustomPage, Order, OrderStatus, Project, Review, Service, TeamMember } from "@/types";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/lib/auth-context";
 
@@ -95,6 +95,30 @@ export type NewServiceInput = Omit<Service, "slug"> & { slug?: string };
 export type NewOrderInput = Omit<Order, "id" | "date" | "status"> & { status?: OrderStatus };
 export type NewBlogPostInput = Omit<BlogPost, "slug"> & { slug?: string };
 export type NewTeamMemberInput = Omit<TeamMember, "id" | "createdAt">;
+export type NewPageInput = Omit<CustomPage, "slug" | "createdAt"> & { slug?: string };
+
+// Custom pages are served at the site root (/{slug}), so they must never take
+// a slug that an existing route or framework path already owns.
+const RESERVED_PAGE_SLUGS = [
+  "admin",
+  "api",
+  "blog",
+  "contact",
+  "dashboard",
+  "delete_account",
+  "invite",
+  "login",
+  "privacy",
+  "projects",
+  "services",
+  "signup",
+  "team",
+  "sitemap",
+  "robots",
+  "icon",
+  "opengraph-image",
+  "twitter-image",
+];
 
 function sortTeamMembers(members: TeamMember[]): TeamMember[] {
   return [...members].sort((a, b) => a.createdAt - b.createdAt);
@@ -106,6 +130,7 @@ interface StoreContextValue {
   orders: Order[];
   blogPosts: BlogPost[];
   teamMembers: TeamMember[];
+  pages: CustomPage[];
   loadingProjects: boolean;
   loadingServices: boolean;
   loadingBlogPosts: boolean;
@@ -129,6 +154,9 @@ interface StoreContextValue {
   addTeamMember: (input: NewTeamMemberInput) => Promise<TeamMember>;
   updateTeamMember: (id: string, input: Partial<NewTeamMemberInput>) => Promise<void>;
   deleteTeamMember: (id: string) => Promise<void>;
+  addPage: (input: NewPageInput) => Promise<CustomPage>;
+  updatePage: (slug: string, input: Partial<NewPageInput>) => Promise<void>;
+  deletePage: (slug: string) => Promise<void>;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -144,6 +172,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [loadingBlogPosts, setLoadingBlogPosts] = useState(true);
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   const [loadingTeam, setLoadingTeam] = useState(true);
+  const [pages, setPages] = useState<CustomPage[]>([]);
 
   useEffect(() => {
     const unsub = onSnapshot(
@@ -182,6 +211,28 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     );
     return unsub;
   }, []);
+
+  useEffect(() => {
+    if (authLoading) return;
+
+    // Same visibility model as blog posts: drafts stay admin-only, and a
+    // non-admin `list` must filter on status to satisfy firestore.rules.
+    const q = isAdmin
+      ? collection(db, "pages")
+      : query(collection(db, "pages"), where("status", "==", "published"));
+    const unsub = onSnapshot(
+      q,
+      (snap) => {
+        setPages(
+          snap.docs
+            .map((d) => ({ ...(d.data() as Omit<CustomPage, "slug">), slug: d.id }))
+            .sort((a, b) => a.createdAt - b.createdAt)
+        );
+      },
+      (err) => console.error("Pages listener failed:", err)
+    );
+    return unsub;
+  }, [isAdmin, authLoading]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -376,12 +427,32 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     await deleteDoc(doc(db, "teamMembers", id));
   }, []);
 
+  const addPage = useCallback(
+    async (input: NewPageInput): Promise<CustomPage> => {
+      const existingSlugs = new Set([...RESERVED_PAGE_SLUGS, ...pages.map((p) => p.slug)]);
+      const slug = uniqueSlug(input.slug || input.title, existingSlugs);
+      const page: CustomPage = { ...input, slug, createdAt: Date.now() };
+      await setDoc(doc(db, "pages", slug), stripUndefinedDeep(omitSlug(page)));
+      return page;
+    },
+    [pages]
+  );
+
+  const updatePage = useCallback(async (slug: string, input: Partial<NewPageInput>) => {
+    await updateDoc(doc(db, "pages", slug), toUpdatePayload(omitSlug(input)));
+  }, []);
+
+  const deletePage = useCallback(async (slug: string) => {
+    await deleteDoc(doc(db, "pages", slug));
+  }, []);
+
   const value: StoreContextValue = {
     projects,
     services,
     orders,
     blogPosts,
     teamMembers,
+    pages,
     loadingProjects,
     loadingServices,
     loadingBlogPosts,
@@ -405,6 +476,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     addTeamMember,
     updateTeamMember,
     deleteTeamMember,
+    addPage,
+    updatePage,
+    deletePage,
   };
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

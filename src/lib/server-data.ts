@@ -1,7 +1,7 @@
 import "server-only";
 import { collection, doc, getDoc, getDocs, orderBy, query, where } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import type { BlogPost, Project, Service, TeamMember } from "@/types";
+import type { BlogPost, CustomPage, Project, Service, TeamMember } from "@/types";
 
 /**
  * Server-side (SSR/SSG/ISR) one-time reads of the public catalog, so search
@@ -37,6 +37,28 @@ export async function getServerTeamMembers(): Promise<TeamMember[]> {
   } catch (err) {
     console.error("getServerTeamMembers failed:", err);
     return [];
+  }
+}
+
+export async function getServerPages(): Promise<CustomPage[]> {
+  try {
+    const q = query(collection(db, "pages"), where("status", "==", "published"));
+    const snap = await getDocs(q);
+    return snap.docs.map((d) => ({ ...(d.data() as Omit<CustomPage, "slug">), slug: d.id }));
+  } catch (err) {
+    console.error("getServerPages failed:", err);
+    return [];
+  }
+}
+
+export async function getServerPage(slug: string): Promise<CustomPage | null> {
+  try {
+    const snap = await getDoc(doc(db, "pages", slug));
+    if (!snap.exists() || (snap.data() as CustomPage).status !== "published") return null;
+    return { ...(snap.data() as Omit<CustomPage, "slug">), slug: snap.id };
+  } catch (err) {
+    console.error("getServerPage failed:", err);
+    return null;
   }
 }
 

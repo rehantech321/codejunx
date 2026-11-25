@@ -40,6 +40,13 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Custom pages — same model as blog posts: published pages are public,
+    // drafts are admin-only, and a non-admin `list` must filter on status.
+    match /pages/{slug} {
+      allow read: if isAdmin() || resource.data.status == "published";
+      allow write: if isAdmin();
+    }
+
     // Blog posts — published posts are public, drafts are admin-only. A
     // non-admin `list` query must filter status == "published" itself (this
     // rule can't partially filter results), which is how the client store
