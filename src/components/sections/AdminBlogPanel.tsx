@@ -14,6 +14,45 @@ import { useStore, type NewBlogPostInput } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 10;
+
+/** How many page numbers to show either side of the current one. */
+const PAGE_SIBLINGS = 1;
+
+function range(start: number, end: number): number[] {
+  return Array.from({ length: end - start + 1 }, (_, i) => start + i);
+}
+
+/**
+ * Builds a windowed pager: first page, last page, the current page with
+ * `siblings` either side, and "…" wherever pages are skipped.
+ *
+ * Rendering every page number put ~30 buttons (over 1300px) in one row, which
+ * overflowed the admin panel horizontally and dragged the whole page sideways.
+ * This caps the row at `siblings * 2 + 5` items — seven at the default — so it
+ * fits a phone screen no matter how many posts exist.
+ */
+export function getPageItems(
+  current: number,
+  total: number,
+  siblings: number = PAGE_SIBLINGS
+): (number | "ellipsis")[] {
+  const maxSlots = siblings * 2 + 5;
+  if (total <= maxSlots) return range(1, total);
+
+  const leftSibling = Math.max(current - siblings, 1);
+  const rightSibling = Math.min(current + siblings, total);
+  const showLeftEllipsis = leftSibling > 2;
+  const showRightEllipsis = rightSibling < total - 1;
+  const edgeCount = siblings * 2 + 3;
+
+  if (!showLeftEllipsis && showRightEllipsis) {
+    return [...range(1, edgeCount), "ellipsis", total];
+  }
+  if (showLeftEllipsis && !showRightEllipsis) {
+    return [1, "ellipsis", ...range(total - edgeCount + 1, total)];
+  }
+  return [1, "ellipsis", ...range(leftSibling, rightSibling), "ellipsis", total];
+}
 const STATUS_FILTERS: { value: BlogStatus; label: string }[] = [
   { value: "published", label: "Published" },
   { value: "draft", label: "Unpublished" },
@@ -309,40 +348,51 @@ export function AdminBlogPanel() {
       </div>
 
       {totalPages > 1 && (
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-xs text-muted-light">
+        <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+          <p className="num shrink-0 text-xs text-muted-light">
             Showing {(currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filteredPosts.length)} of{" "}
             {filteredPosts.length}
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
             <button
               onClick={() => goToPage(currentPage - 1)}
               disabled={currentPage === 1}
               aria-label="Previous page"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-muted-light transition-colors hover:border-teal/40 hover:text-teal disabled:pointer-events-none disabled:opacity-40"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 text-muted-light transition-colors hover:border-teal/40 hover:text-teal disabled:pointer-events-none disabled:opacity-40"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-              <button
-                key={n}
-                onClick={() => goToPage(n)}
-                aria-current={n === currentPage ? "page" : undefined}
-                className={cn(
-                  "flex h-9 min-w-9 items-center justify-center rounded-full border px-3 text-xs font-medium transition-colors",
-                  n === currentPage
-                    ? "border-teal bg-teal/15 text-teal"
-                    : "border-white/10 text-muted-light hover:border-teal/40 hover:text-white"
-                )}
-              >
-                {n}
-              </button>
-            ))}
+            {getPageItems(currentPage, totalPages).map((item, i) =>
+              item === "ellipsis" ? (
+                <span
+                  key={`gap-${i}`}
+                  aria-hidden="true"
+                  className="flex h-9 w-6 items-center justify-center text-xs text-muted"
+                >
+                  &hellip;
+                </span>
+              ) : (
+                <button
+                  key={item}
+                  onClick={() => goToPage(item)}
+                  aria-label={`Go to page ${item}`}
+                  aria-current={item === currentPage ? "page" : undefined}
+                  className={cn(
+                    "num flex h-9 min-w-9 shrink-0 items-center justify-center rounded-full border px-2.5 text-xs font-medium transition-colors",
+                    item === currentPage
+                      ? "border-teal bg-teal/15 text-teal"
+                      : "border-white/10 text-muted-light hover:border-teal/40 hover:text-white"
+                  )}
+                >
+                  {item}
+                </button>
+              )
+            )}
             <button
               onClick={() => goToPage(currentPage + 1)}
               disabled={currentPage === totalPages}
               aria-label="Next page"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-muted-light transition-colors hover:border-teal/40 hover:text-teal disabled:pointer-events-none disabled:opacity-40"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 text-muted-light transition-colors hover:border-teal/40 hover:text-teal disabled:pointer-events-none disabled:opacity-40"
             >
               <ChevronRight className="h-4 w-4" />
             </button>

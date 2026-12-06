@@ -40,7 +40,11 @@ export function AdminShell() {
   return (
     <div className="flex min-h-[calc(100vh-4rem)]">
       <AdminSidebar active={tab} onChange={setTab} onLogout={logout} unreadCount={unreadMessages} />
-      <div className="flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+      {/* min-w-0: a flex child defaults to `min-width: auto`, so any wide
+          panel content (long tables, a pager) would stretch this column past
+          the viewport and push the whole page sideways instead of being
+          contained. */}
+      <div className="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
         <h1 className="font-display text-2xl font-bold text-heading">{TITLES[tab]}</h1>
         <div className="mt-6">
           {tab === "overview" && <AdminOverview />}
