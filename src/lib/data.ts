@@ -1,4 +1,4 @@
-import type { Project, Service, Testimonial, Stat } from "@/types";
+import type { Project, Service, Testimonial } from "@/types";
 
 const sampleReviews = (seedNames: [string, string][]): Project["reviews"] =>
   seedNames.map(([name, id], i) => ({
@@ -435,12 +435,9 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-export const stats: Stat[] = [
-  { label: "Projects Delivered", value: 1240, suffix: "+" },
-  { label: "Happy Developers", value: 8600, suffix: "+" },
-  { label: "Downloads", value: 42000, suffix: "+" },
-  { label: "Countries Reached", value: 63, suffix: "+" },
-];
+// Site statistics live in `@/lib/site-stats` — the single source of truth for
+// every headline number, so the hero strip and the stats band can never
+// disagree. Do not re-add a `stats` array here.
 
 export const faqs = [
   {

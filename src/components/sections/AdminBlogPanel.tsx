@@ -175,7 +175,7 @@ export function AdminBlogPanel() {
   if (editing) {
     return (
       <Card hoverGlow={false}>
-        <h3 className="font-display text-lg font-semibold text-white">
+        <h3 className="font-display text-lg font-semibold text-heading">
           {editing === "new" ? "Add New Post" : `Edit — ${editing.title}`}
         </h3>
         <div className="mt-6">
@@ -240,7 +240,7 @@ export function AdminBlogPanel() {
       <div className="space-y-3">
         {pagePosts.map((post) => (
           <Card key={post.slug} hoverGlow={false} className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-lg border border-white/5 bg-navy-dark/60">
+            <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-lg border border-white/8 bg-navy-dark/60">
               {post.thumbnail ? (
                 <Image src={post.thumbnail} alt="" fill unoptimized className="object-cover" />
               ) : (

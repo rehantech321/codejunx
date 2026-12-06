@@ -41,7 +41,7 @@ export function AdminShell() {
     <div className="flex min-h-[calc(100vh-4rem)]">
       <AdminSidebar active={tab} onChange={setTab} onLogout={logout} unreadCount={unreadMessages} />
       <div className="flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
-        <h1 className="font-display text-2xl font-bold text-white">{TITLES[tab]}</h1>
+        <h1 className="font-display text-2xl font-bold text-heading">{TITLES[tab]}</h1>
         <div className="mt-6">
           {tab === "overview" && <AdminOverview />}
           {tab === "projects" && <AdminProjectsPanel />}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, Expand } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, shouldBypassImageOptimizer } from "@/lib/utils";
 
 export function ScreenshotCarousel({ images, title }: { images: string[]; title: string }) {
   const [index, setIndex] = useState(0);
@@ -15,12 +15,13 @@ export function ScreenshotCarousel({ images, title }: { images: string[]; title:
 
   return (
     <div>
-      <div className="group relative aspect-video w-full overflow-hidden rounded-2xl border border-white/5 bg-navy-dark">
+      <div className="group relative aspect-video w-full overflow-hidden rounded-2xl border border-white/8 bg-navy-dark">
         <Image
           src={images[index]}
           alt={`${title} screenshot ${index + 1}`}
           fill
           priority
+          unoptimized={shouldBypassImageOptimizer(images[index])}
           sizes="(max-width: 1024px) 100vw, 60vw"
           className="object-cover"
         />
@@ -63,7 +64,7 @@ export function ScreenshotCarousel({ images, title }: { images: string[]; title:
                 i === index ? "border-teal" : "border-transparent opacity-60 hover:opacity-100"
               )}
             >
-              <Image src={img} alt="" fill sizes="96px" className="object-cover" />
+              <Image src={img} alt="" fill sizes="96px" unoptimized={shouldBypassImageOptimizer(img)} className="object-cover" />
             </button>
           ))}
         </div>
@@ -94,7 +95,13 @@ export function ScreenshotCarousel({ images, title }: { images: string[]; title:
               className="relative h-full max-h-[80vh] w-full max-w-4xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <Image src={images[index]} alt={`${title} screenshot ${index + 1}`} fill className="object-contain" />
+              <Image
+                src={images[index]}
+                alt={`${title} screenshot ${index + 1}`}
+                fill
+                unoptimized={shouldBypassImageOptimizer(images[index])}
+                className="object-contain"
+              />
             </motion.div>
           </motion.div>
         )}

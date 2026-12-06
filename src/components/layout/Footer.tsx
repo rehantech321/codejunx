@@ -1,8 +1,16 @@
 import Link from "next/link";
+import { Mail } from "lucide-react";
 import { Logo } from "./Logo";
 import { FooterPageLinks } from "./FooterPageLinks";
+import { NewsletterSignup } from "./NewsletterSignup";
 import { SocialIcon, type SocialName } from "@/components/shared/SocialIcon";
-import { CONTACT_EMAIL, FOOTER_LINKS, SITE_DESCRIPTION, SOCIAL_LINKS } from "@/lib/constants";
+import {
+  CONTACT_EMAIL,
+  FOOTER_CATEGORIES,
+  FOOTER_LINKS,
+  SITE_DESCRIPTION,
+  SOCIAL_LINKS,
+} from "@/lib/constants";
 
 const socials: { href: string; icon: SocialName; label: string }[] = [
   { href: SOCIAL_LINKS.whatsapp, icon: "whatsapp", label: "WhatsApp" },
@@ -14,15 +22,24 @@ const socials: { href: string; icon: SocialName; label: string }[] = [
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/5 bg-navy-dark">
+    <footer className="relative border-t border-white/8 bg-navy-dark">
       <div className="bracket-motif pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-2">
+      <div className="relative mx-auto max-w-7xl px-4 pb-28 pt-14 sm:px-6 sm:pb-14 lg:px-8">
+        {/* Four even columns + a newsletter block, so the right-hand side of
+            the footer carries real content instead of empty space. */}
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4">
             <Logo />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-light">
               {SITE_DESCRIPTION}
             </p>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="mt-5 inline-flex items-center gap-2 text-sm text-muted-light transition-colors hover:text-teal"
+            >
+              <Mail className="h-4 w-4 shrink-0" />
+              {CONTACT_EMAIL}
+            </a>
             <div className="mt-6 flex items-center gap-3">
               {socials.map(({ href, icon, label }) => (
                 <a
@@ -39,12 +56,17 @@ export default function Footer() {
             </div>
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">Product</h3>
+          <div className="lg:col-span-2">
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-heading">
+              Product
+            </h3>
             <ul className="mt-4 space-y-3">
               {FOOTER_LINKS.product.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-muted-light transition-colors hover:text-teal">
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted-light transition-colors hover:text-teal"
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -52,30 +74,55 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">Company</h3>
+          <div className="lg:col-span-2">
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-heading">
+              Company
+            </h3>
             <ul className="mt-4 space-y-3">
               {FOOTER_LINKS.company.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-muted-light transition-colors hover:text-teal">
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted-light transition-colors hover:text-teal"
+                  >
                     {link.label}
                   </Link>
                 </li>
               ))}
               <FooterPageLinks />
-              <li>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-sm text-muted-light transition-colors hover:text-teal"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-              </li>
             </ul>
+          </div>
+
+          <div className="lg:col-span-2">
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-heading">
+              Popular Categories
+            </h3>
+            <ul className="mt-4 space-y-3">
+              {FOOTER_CATEGORIES.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted-light transition-colors hover:text-teal"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="sm:col-span-2 lg:col-span-2">
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-heading">
+              Stay Updated
+            </h3>
+            <p className="mt-4 text-sm leading-relaxed text-muted-light">
+              New projects and free source code drops — straight to your inbox.
+            </p>
+            <NewsletterSignup />
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-6 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/8 pt-6 sm:flex-row sm:pr-24">
           <p className="text-xs text-muted">
             &copy; {new Date().getFullYear()} CodeJunx. All rights reserved.
           </p>

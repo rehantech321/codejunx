@@ -73,7 +73,7 @@ export function AdminSidebar({
 
   return (
     <>
-      <div className="flex items-center justify-between border-b border-white/5 px-4 py-4 lg:hidden">
+      <div className="flex items-center justify-between border-b border-white/8 px-4 py-4 lg:hidden">
         <div className="flex items-center gap-2">
           <Logo iconOnly />
           <span className="rounded-full bg-teal/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-teal">
@@ -85,7 +85,7 @@ export function AdminSidebar({
         </button>
       </div>
 
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-white/5 bg-navy-dark/40 p-5 lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-white/8 bg-navy-dark/40 p-5 lg:flex">
         <div className="mb-2 flex items-center gap-2">
           <Logo />
         </div>

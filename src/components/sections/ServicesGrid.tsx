@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import type { Service } from "@/types";
 import { ServiceCard } from "@/components/shared/ServiceCard";
+import { AutoGrid } from "@/components/shared/AutoGrid";
 import { Reveal } from "@/components/shared/Reveal";
 import { Modal } from "@/components/ui/Modal";
 import { Input, Textarea } from "@/components/ui/Input";
@@ -64,13 +65,15 @@ export function ServicesGrid({ initialServices = [] }: { initialServices?: Servi
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Every service from the data source gets its own icon card, in a grid
+          sized to the real count so the row is always balanced. */}
+      <AutoGrid count={services.length}>
         {services.map((service, i) => (
-          <Reveal key={service.slug} delay={i * 0.08}>
+          <Reveal key={service.slug} delay={i * 0.08} className="h-full">
             <ServiceCard service={service} onRequestQuote={setActiveService} />
           </Reveal>
         ))}
-      </div>
+      </AutoGrid>
 
       <Modal open={!!activeService} onClose={closeModal} title={`Request a Quote — ${activeService?.title ?? ""}`}>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">

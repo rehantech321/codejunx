@@ -13,7 +13,7 @@ export function FinalCTA() {
           />
           <div className="bracket-motif pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="relative">
-            <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold text-heading sm:text-4xl">
               Ready to <span className="text-teal">ship faster?</span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base text-muted-light">

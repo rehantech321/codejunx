@@ -21,12 +21,17 @@ export function Rating({
           return (
             <Star
               key={i}
-              className={cn(iconSize, filled ? "fill-teal text-teal" : "fill-transparent text-muted")}
+              className={cn(
+                iconSize,
+                // Amber is the secondary accent, reserved for ratings, prices
+                // and premium badges — teal stays the primary/action color.
+                filled ? "fill-gold text-gold" : "fill-transparent text-muted"
+              )}
             />
           );
         })}
       </div>
-      <span className="text-xs text-muted-light">
+      <span className="num text-xs text-muted-light">
         {value.toFixed(1)}
         {count !== undefined && <span> ({count})</span>}
       </span>

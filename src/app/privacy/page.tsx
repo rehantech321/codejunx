@@ -101,8 +101,8 @@ export default function PrivacyPolicyPage() {
         <div className="mt-10 space-y-10">
           {sections.map((section, i) => (
             <Reveal key={section.title} delay={Math.min(0.05 * i, 0.3)}>
-              <div className="border-t border-white/5 pt-8 first:border-0 first:pt-0">
-                <h2 className="font-display text-lg font-semibold text-white">{section.title}</h2>
+              <div className="border-t border-white/8 pt-8 first:border-0 first:pt-0">
+                <h2 className="font-display text-lg font-semibold text-heading">{section.title}</h2>
                 <div className="mt-3 space-y-3">
                   {section.body.map((para, j) => (
                     <p key={j} className="text-sm leading-relaxed text-muted-light">
@@ -115,8 +115,8 @@ export default function PrivacyPolicyPage() {
           ))}
 
           <Reveal delay={0.3}>
-            <div className="border-t border-white/5 pt-8">
-              <h2 className="font-display text-lg font-semibold text-white">10. Contact Us</h2>
+            <div className="border-t border-white/8 pt-8">
+              <h2 className="font-display text-lg font-semibold text-heading">10. Contact Us</h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-light">
                 Questions about this Privacy Policy or how we handle your data can be sent to{" "}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="text-teal hover:underline">

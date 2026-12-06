@@ -95,7 +95,7 @@ export function SetupAssistanceStep({
       </div>
 
       {method === "remote_session" && (
-        <div className="flex flex-col gap-4 rounded-xl border border-white/5 bg-navy-dark/40 p-4">
+        <div className="flex flex-col gap-4 rounded-xl border border-white/8 bg-navy-dark/40 p-4">
           <Select
             id="setup-remote-tool"
             label="Preferred Tool"
@@ -126,7 +126,7 @@ export function SetupAssistanceStep({
       )}
 
       {method === "deploy_account" && (
-        <div className="flex flex-col gap-4 rounded-xl border border-white/5 bg-navy-dark/40 p-4">
+        <div className="flex flex-col gap-4 rounded-xl border border-white/8 bg-navy-dark/40 p-4">
           <Select
             id="setup-deploy-platform"
             label="Deploy To"

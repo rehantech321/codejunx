@@ -31,7 +31,7 @@ export function AdminOverview() {
               <stat.icon className="h-4 w-4" />
             </div>
             <div>
-              <p className="font-display text-2xl font-bold text-white">{stat.value}</p>
+              <p className="num text-2xl font-semibold text-heading">{stat.value}</p>
               <p className="text-xs text-muted-light">{stat.label}</p>
             </div>
           </Card>
@@ -39,11 +39,11 @@ export function AdminOverview() {
       </div>
 
       <Card hoverGlow={false}>
-        <h3 className="font-display text-lg font-semibold text-white">Recent Activity</h3>
+        <h3 className="font-display text-lg font-semibold text-heading">Recent Activity</h3>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[520px] text-left text-sm">
             <thead>
-              <tr className="border-b border-white/5 text-xs uppercase tracking-wide text-muted">
+              <tr className="border-b border-white/8 text-xs uppercase tracking-wide text-muted">
                 <th className="pb-3 pr-4 font-medium">Type</th>
                 <th className="pb-3 pr-4 font-medium">Item</th>
                 <th className="pb-3 pr-4 font-medium">Customer</th>
@@ -52,7 +52,7 @@ export function AdminOverview() {
             </thead>
             <tbody>
               {recentOrders.map((order) => (
-                <tr key={order.id} className="border-b border-white/5 last:border-0">
+                <tr key={order.id} className="border-b border-white/8 last:border-0">
                   <td className="py-3 pr-4 capitalize text-white/85">{order.type.replace("_", " ")}</td>
                   <td className="py-3 pr-4 text-white/85">{order.item}</td>
                   <td className="py-3 pr-4 text-muted-light">{order.customerName}</td>

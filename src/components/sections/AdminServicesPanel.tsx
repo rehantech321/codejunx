@@ -17,7 +17,7 @@ export function AdminServicesPanel() {
   if (editing) {
     return (
       <Card hoverGlow={false}>
-        <h3 className="font-display text-lg font-semibold text-white">
+        <h3 className="font-display text-lg font-semibold text-heading">
           {editing === "new" ? "Add New Service" : `Edit — ${editing.title}`}
         </h3>
         <div className="mt-6">
@@ -39,7 +39,7 @@ export function AdminServicesPanel() {
 
       <div className="space-y-3">
         {services.map((service) => {
-          const Icon = getServiceIcon(service.icon);
+          const Icon = getServiceIcon(service.icon, service.slug);
           return (
             <Card key={service.slug} hoverGlow={false} className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal/10 text-teal">

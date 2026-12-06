@@ -13,7 +13,7 @@ export function Skeleton({ className }: { className?: string }) {
 
 export function ProjectCardSkeleton() {
   return (
-    <div className="rounded-2xl border border-white/5 bg-surface p-4">
+    <div className="rounded-2xl border border-white/8 bg-surface p-4">
       <Skeleton className="aspect-video w-full" />
       <div className="mt-4 space-y-3">
         <Skeleton className="h-4 w-2/3" />

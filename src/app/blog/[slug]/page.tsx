@@ -8,6 +8,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { BlogPostingJsonLd, BreadcrumbJsonLd } from "@/components/shared/JsonLd";
 import { getServerBlogPosts, getServerProjects, getServerServices } from "@/lib/server-data";
 import { SITE_URL } from "@/lib/constants";
+import { shouldBypassImageOptimizer } from "@/lib/utils";
 
 export const revalidate = 1800;
 
@@ -71,7 +72,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         <span className="w-fit rounded-full border border-teal/30 bg-teal/5 px-3 py-1 text-xs font-medium text-teal">
           {post.category}
         </span>
-        <h1 className="mt-4 font-display text-3xl font-bold text-white sm:text-4xl">{post.title}</h1>
+        <h1 className="mt-4 font-display text-3xl font-bold text-heading sm:text-4xl">{post.title}</h1>
         <p className="mt-3 text-sm text-muted-light">
           {new Date(post.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
           {" · "}
@@ -79,8 +80,16 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         </p>
 
         {post.thumbnail && (
-          <div className="relative mt-8 aspect-[2/1] w-full overflow-hidden rounded-2xl border border-white/5">
-            <Image src={post.thumbnail} alt={post.title} fill sizes="(max-width: 768px) 100vw, 768px" className="object-cover" priority />
+          <div className="relative mt-8 aspect-[2/1] w-full overflow-hidden rounded-2xl border border-white/8">
+            <Image
+              src={post.thumbnail}
+              alt={post.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
+              priority
+              unoptimized={shouldBypassImageOptimizer(post.thumbnail)}
+            />
           </div>
         )}
 
@@ -103,8 +112,8 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         )}
 
         {relatedProjects.length > 0 && (
-          <div className="mt-16 border-t border-white/5 pt-10">
-            <h2 className="font-display text-xl font-semibold text-white">
+          <div className="mt-16 border-t border-white/8 pt-10">
+            <h2 className="font-display text-xl font-semibold text-heading">
               Related {post.relatedProjectCategory} Source Code
             </h2>
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">

@@ -214,7 +214,7 @@ export function AdminProjectForm({
         placeholder="e.g. Full source code"
       />
 
-      <div className="rounded-xl border border-white/5 bg-navy-dark/30 p-4">
+      <div className="rounded-xl border border-white/8 bg-navy-dark/30 p-4">
         <p className="mb-4 text-sm font-medium text-white/80">Links</p>
         <div className="flex flex-col gap-4">
           <Input
@@ -255,7 +255,7 @@ export function AdminProjectForm({
         Feature this project on the homepage
       </label>
 
-      <div className="flex gap-3 border-t border-white/5 pt-6">
+      <div className="flex gap-3 border-t border-white/8 pt-6">
         <Button type="submit" size="lg" disabled={submitting}>
           {submitting ? "Saving..." : isEdit ? "Save Changes" : "Publish Project"}
         </Button>

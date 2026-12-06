@@ -8,7 +8,7 @@ export function Accordion({ items }: { items: { question: string; answer: string
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-white/5 rounded-2xl border border-white/5 bg-surface">
+    <div className="divide-y divide-white/5 rounded-2xl border border-white/8 bg-surface">
       {items.map((item, i) => {
         const isOpen = open === i;
         return (

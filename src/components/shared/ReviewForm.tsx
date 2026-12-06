@@ -51,7 +51,7 @@ export function ReviewForm({ projectSlug, onDone }: { projectSlug: string; onDon
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-white/5 bg-surface p-5"
+      className="rounded-2xl border border-white/8 bg-surface p-5"
     >
       <p className="text-sm font-medium text-white">Write a Review</p>
       <p className="mt-1 text-xs text-muted-light">Let others know what you thought of this project.</p>

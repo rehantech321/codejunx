@@ -99,7 +99,7 @@ export function AdminServiceForm({ service, onDone }: { service?: Service; onDon
         placeholder="e.g. Responsive UI across all devices"
       />
 
-      <div className="flex gap-3 border-t border-white/5 pt-6">
+      <div className="flex gap-3 border-t border-white/8 pt-6">
         <Button type="submit" size="lg" disabled={submitting}>
           {submitting ? "Saving..." : isEdit ? "Save Changes" : "Publish Service"}
         </Button>

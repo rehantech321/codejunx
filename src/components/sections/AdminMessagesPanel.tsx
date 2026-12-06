@@ -53,8 +53,8 @@ export function AdminMessagesPanel({ chats }: { chats: Chat[] }) {
   };
 
   return (
-    <div className="flex h-[calc(100vh-11rem)] min-h-[420px] overflow-hidden rounded-2xl border border-white/5 bg-surface">
-      <div className="w-full max-w-xs shrink-0 overflow-y-auto border-r border-white/5">
+    <div className="flex h-[calc(100vh-11rem)] min-h-[420px] overflow-hidden rounded-2xl border border-white/8 bg-surface">
+      <div className="w-full max-w-xs shrink-0 overflow-y-auto border-r border-white/8">
         {chats.length === 0 && (
           <p className="p-6 text-center text-sm text-muted-light">No conversations yet.</p>
         )}
@@ -63,7 +63,7 @@ export function AdminMessagesPanel({ chats }: { chats: Chat[] }) {
             key={chat.id}
             onClick={() => setActiveId(chat.id)}
             className={cn(
-              "flex w-full flex-col items-start gap-1 border-b border-white/5 px-4 py-3 text-left transition-colors",
+              "flex w-full flex-col items-start gap-1 border-b border-white/8 px-4 py-3 text-left transition-colors",
               activeId === chat.id ? "bg-teal/10" : "hover:bg-white/5"
             )}
           >
@@ -85,7 +85,7 @@ export function AdminMessagesPanel({ chats }: { chats: Chat[] }) {
           </div>
         ) : (
           <>
-            <div className="border-b border-white/5 px-5 py-3">
+            <div className="border-b border-white/8 px-5 py-3">
               <p className="text-sm font-semibold text-white">{activeChat.userName || "User"}</p>
               <p className="text-xs text-muted-light">{activeChat.userEmail}</p>
             </div>
@@ -103,7 +103,7 @@ export function AdminMessagesPanel({ chats }: { chats: Chat[] }) {
                 </div>
               ))}
             </div>
-            <form onSubmit={handleSend} className="flex items-center gap-2 border-t border-white/5 p-4">
+            <form onSubmit={handleSend} className="flex items-center gap-2 border-t border-white/8 p-4">
               <input
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}

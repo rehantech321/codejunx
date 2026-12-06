@@ -43,8 +43,20 @@ export const SOCIAL_LINKS = {
   instagram: "https://instagram.com/codejunx",
 };
 
-export const CONTACT_EMAIL = "rehan.tech321@gmail.com";
+export const CONTACT_EMAIL = "support@codejunx.com";
 export const CONTACT_WHATSAPP = "+92 349 8286616";
+
+/**
+ * Popular catalog categories surfaced in the footer. Drawn from
+ * PROJECT_CATEGORIES (minus "All") so the links always point at real filters.
+ */
+export const FOOTER_CATEGORIES = [
+  { label: "MERN Stack", href: "/projects?category=MERN" },
+  { label: "Next.js", href: "/projects?category=Next.js" },
+  { label: "React", href: "/projects?category=React" },
+  { label: "Flutter", href: "/projects?category=Flutter" },
+  { label: "UI Kits", href: "/projects?category=UI+Kits" },
+];
 
 export const TECH_STACK_LOGOS = [
   "React",

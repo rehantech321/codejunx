@@ -123,7 +123,7 @@ export function AdminBlogForm({ post, onDone }: { post?: BlogPost; onDone: () =>
         <RichTextEditor value={content} onChange={setContent} placeholder="Write your post..." />
       </div>
 
-      <div className="rounded-xl border border-white/5 bg-navy-dark/30 p-4">
+      <div className="rounded-xl border border-white/8 bg-navy-dark/30 p-4">
         <p className="mb-4 text-sm font-medium text-white/80">SEO</p>
         <div className="flex flex-col gap-4">
           <Input
@@ -178,7 +178,7 @@ export function AdminBlogForm({ post, onDone }: { post?: BlogPost; onDone: () =>
         </div>
       </div>
 
-      <div className="rounded-xl border border-white/5 bg-navy-dark/30 p-4">
+      <div className="rounded-xl border border-white/8 bg-navy-dark/30 p-4">
         <p className="mb-4 text-sm font-medium text-white/80">Related content (optional)</p>
         <div className="flex flex-col gap-4">
           <Select
@@ -219,7 +219,7 @@ export function AdminBlogForm({ post, onDone }: { post?: BlogPost; onDone: () =>
         </div>
       </div>
 
-      <div className="flex gap-3 border-t border-white/5 pt-6">
+      <div className="flex gap-3 border-t border-white/8 pt-6">
         <Button type="submit" size="lg" disabled={submitting}>
           {submitting ? "Saving..." : isEdit ? "Save Changes" : status === "published" ? "Publish Post" : "Save Draft"}
         </Button>

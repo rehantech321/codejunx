@@ -22,7 +22,7 @@ export function DeleteAccountView() {
         <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal/10 text-teal">
           <LogIn className="h-6 w-6" />
         </div>
-        <h1 className="font-display text-xl font-bold text-white">Sign in to request account deletion</h1>
+        <h1 className="font-display text-xl font-bold text-heading">Sign in to request account deletion</h1>
         <p className="max-w-sm text-sm text-muted-light">
           We need to verify you own this account before processing a deletion request.
         </p>
@@ -44,7 +44,7 @@ export function DeleteAccountView() {
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-500/10 text-red-400">
             <ShieldAlert className="h-5 w-5" />
           </div>
-          <h1 className="font-display text-lg font-semibold text-white">Delete My Account</h1>
+          <h1 className="font-display text-lg font-semibold text-heading">Delete My Account</h1>
         </div>
 
         {pendingDeletion ? (

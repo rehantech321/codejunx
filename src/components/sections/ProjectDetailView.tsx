@@ -73,7 +73,7 @@ export function ProjectDetailView({ slug, initialProjects = [] }: { slug: string
               )}
               <Rating value={project.rating} count={project.reviewCount} size="md" />
             </div>
-            <h1 className="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">{project.title}</h1>
+            <h1 className="mt-3 font-display text-3xl font-bold text-heading sm:text-4xl">{project.title}</h1>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-light">{project.longDescription}</p>
 
             <div className="mt-5 flex flex-wrap gap-2">
@@ -109,12 +109,12 @@ export function ProjectDetailView({ slug, initialProjects = [] }: { slug: string
           </Reveal>
 
           <Reveal delay={0.1} className="mt-10">
-            <h2 className="font-display text-xl font-semibold text-white">Features</h2>
+            <h2 className="font-display text-xl font-semibold text-heading">Features</h2>
             <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {project.features.map((feature) => (
                 <li
                   key={feature}
-                  className="flex items-start gap-2 rounded-xl border border-white/5 bg-surface px-4 py-3 text-sm text-white/80"
+                  className="flex items-start gap-2 rounded-xl border border-white/8 bg-surface px-4 py-3 text-sm text-white/80"
                 >
                   <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-teal" />
                   {feature}
@@ -124,12 +124,12 @@ export function ProjectDetailView({ slug, initialProjects = [] }: { slug: string
           </Reveal>
 
           <Reveal delay={0.15} className="mt-10">
-            <h2 className="font-display text-xl font-semibold text-white">What&apos;s Included</h2>
+            <h2 className="font-display text-xl font-semibold text-heading">What&apos;s Included</h2>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {project.included.map((item, i) => {
                 const Icon = includeIcons[i % includeIcons.length];
                 return (
-                  <div key={item} className="rounded-xl border border-white/5 bg-surface p-4 text-center">
+                  <div key={item} className="rounded-xl border border-white/8 bg-surface p-4 text-center">
                     <Icon className="mx-auto h-6 w-6 text-teal" />
                     <p className="mt-2 text-sm text-white/80">{item}</p>
                   </div>
@@ -138,8 +138,8 @@ export function ProjectDetailView({ slug, initialProjects = [] }: { slug: string
             </div>
           </Reveal>
 
-          <Reveal delay={0.2} className="mt-12 border-t border-white/5 pt-10">
-            <h2 className="font-display text-xl font-semibold text-white">Reviews</h2>
+          <Reveal delay={0.2} className="mt-12 border-t border-white/8 pt-10">
+            <h2 className="font-display text-xl font-semibold text-heading">Reviews</h2>
 
             {hasDownloaded && !alreadyReviewed && (
               <div className="mt-6">
@@ -159,7 +159,7 @@ export function ProjectDetailView({ slug, initialProjects = [] }: { slug: string
         <div className="lg:col-span-1">
           <div className="sticky top-24 space-y-4">
             <ProjectActions project={project} />
-            <div className="rounded-2xl border border-white/5 bg-surface p-5 text-center">
+            <div className="rounded-2xl border border-white/8 bg-surface p-5 text-center">
               <p className="text-sm font-medium text-white">Need it customized or deployed?</p>
               <p className="mt-1 text-xs text-muted-light">
                 Our team offers {project.category} development, custom features, and deployment services.
@@ -173,7 +173,7 @@ export function ProjectDetailView({ slug, initialProjects = [] }: { slug: string
       </div>
 
       {related.length > 0 && (
-        <div className="mt-16 border-t border-white/5 pt-12">
+        <div className="mt-16 border-t border-white/8 pt-12">
           <SectionHeading eyebrow="More like this" title="Related Projects" align="left" />
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (

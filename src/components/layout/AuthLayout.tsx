@@ -19,7 +19,7 @@ export function AuthLayout({
         />
         <Logo priority />
         <div className="relative z-10">
-          <h2 className="font-display text-4xl font-bold leading-tight text-white">
+          <h2 className="font-display text-4xl font-bold leading-tight text-heading">
             Ship your next
             <br />
             <span className="text-teal">idea faster.</span>
@@ -59,7 +59,7 @@ export function AuthLayout({
           <div className="mb-8 lg:hidden">
             <Logo />
           </div>
-          <h1 className="font-display text-2xl font-bold text-white">{title}</h1>
+          <h1 className="font-display text-2xl font-bold text-heading">{title}</h1>
           <p className="mt-2 text-sm text-muted-light">{subtitle}</p>
           <div className="mt-8">{children}</div>
         </div>

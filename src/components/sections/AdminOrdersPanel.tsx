@@ -59,7 +59,7 @@ export function AdminOrdersPanel() {
   return (
     <Card hoverGlow={false}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="font-display text-lg font-semibold text-white">All Orders</h3>
+        <h3 className="font-display text-lg font-semibold text-heading">All Orders</h3>
         <div className="flex flex-wrap gap-2">
           {TYPE_FILTERS.map((t) => (
             <button
@@ -81,7 +81,7 @@ export function AdminOrdersPanel() {
       <div className="mt-6 overflow-x-auto">
         <table className="w-full min-w-[980px] text-left text-sm">
           <thead>
-            <tr className="border-b border-white/5 text-xs uppercase tracking-wide text-muted">
+            <tr className="border-b border-white/8 text-xs uppercase tracking-wide text-muted">
               <th className="pb-3 pr-4 font-medium">Item</th>
               <th className="pb-3 pr-4 font-medium">Type</th>
               <th className="pb-3 pr-4 font-medium">Customer</th>
@@ -95,7 +95,7 @@ export function AdminOrdersPanel() {
           </thead>
           <tbody>
             {filtered.map((order) => (
-              <tr key={order.id} className="border-b border-white/5 last:border-0">
+              <tr key={order.id} className="border-b border-white/8 last:border-0">
                 <td className="py-3 pr-4 text-white/85">{order.item}</td>
                 <td className="py-3 pr-4 capitalize text-muted-light">{order.type.replace("_", " ")}</td>
                 <td className="py-3 pr-4">
@@ -112,7 +112,7 @@ export function AdminOrdersPanel() {
                   )}
                 </td>
                 <td className="py-3 pr-4 text-muted-light">
-                  {order.amount !== undefined ? formatPrice(order.amount) : "—"}
+                  <span className="num">{order.amount !== undefined ? formatPrice(order.amount) : "—"}</span>
                 </td>
                 <td className="py-3 pr-4 text-muted-light">{order.date}</td>
                 <td className="py-3 pr-4">

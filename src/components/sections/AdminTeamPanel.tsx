@@ -17,7 +17,7 @@ export function AdminTeamPanel() {
   if (editing) {
     return (
       <Card hoverGlow={false}>
-        <h3 className="font-display text-lg font-semibold text-white">
+        <h3 className="font-display text-lg font-semibold text-heading">
           {editing === "new" ? "Add Team Member" : `Edit — ${editing.name}`}
         </h3>
         <div className="mt-6">

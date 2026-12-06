@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, Send, X } from "lucide-react";
 import type { ChatMessage } from "@/types";
 import { useAuth } from "@/lib/auth-context";
 import { ensureChat, markChatRead, sendMessage, subscribeToChat, subscribeToMessages } from "@/lib/chat";
-import { LinkButton } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 export function ChatWidget() {
@@ -47,11 +47,17 @@ export function ChatWidget() {
 
   if (!signedIn || !user) {
     return (
-      <div className="fixed bottom-24 right-6 z-40">
-        <LinkButton href="/login" size="sm" className="shadow-teal-glow">
-          <MessageCircle className="h-4 w-4" />
-          Chat with us
-        </LinkButton>
+      <div className="fixed bottom-[4.75rem] right-4 z-40 sm:right-6">
+        {/* Icon-only below `sm`: the full "Chat with us" pill is wide enough
+            to sit on top of real content on a phone-width viewport. */}
+        <Link
+          href="/login"
+          aria-label="Chat with us"
+          className="flex h-11 w-11 items-center justify-center gap-2 rounded-full bg-teal-gradient font-semibold text-navy-dark shadow-teal-glow transition-all duration-200 hover:shadow-teal-glow-lg hover:brightness-110 sm:h-auto sm:w-auto sm:px-4 sm:py-2 sm:text-sm"
+        >
+          <MessageCircle className="h-5 w-5 shrink-0 sm:h-4 sm:w-4" />
+          <span className="hidden whitespace-nowrap sm:inline">Chat with us</span>
+        </Link>
       </div>
     );
   }
@@ -70,7 +76,7 @@ export function ChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-24 right-6 z-40">
+    <div className="fixed bottom-[4.75rem] right-4 z-40 sm:right-6">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -80,7 +86,7 @@ export function ChatWidget() {
             transition={{ duration: 0.2 }}
             className="absolute bottom-16 right-0 flex h-[28rem] w-80 flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-teal-glow-lg sm:w-96"
           >
-            <div className="flex items-center justify-between border-b border-white/5 bg-navy-dark/60 px-4 py-3">
+            <div className="flex items-center justify-between border-b border-white/8 bg-navy-dark/60 px-4 py-3">
               <div>
                 <p className="text-sm font-semibold text-white">CodeJunx Support</p>
                 <p className="text-xs text-muted-light">We usually reply within 24h</p>
@@ -116,7 +122,7 @@ export function ChatWidget() {
               ))}
             </div>
 
-            <form onSubmit={handleSend} className="flex items-center gap-2 border-t border-white/5 p-3">
+            <form onSubmit={handleSend} className="flex items-center gap-2 border-t border-white/8 p-3">
               <input
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}

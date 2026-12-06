@@ -27,7 +27,7 @@ export function DashboardShell() {
         <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal/10 text-teal">
           <LogIn className="h-6 w-6" />
         </div>
-        <h1 className="font-display text-xl font-bold text-white">Sign in to view your dashboard</h1>
+        <h1 className="font-display text-xl font-bold text-heading">Sign in to view your dashboard</h1>
         <p className="max-w-sm text-sm text-muted-light">
           Your downloads, purchases, and service requests are tied to your account.
         </p>
@@ -42,7 +42,7 @@ export function DashboardShell() {
     <div className="flex min-h-[calc(100vh-4rem)]">
       <DashboardSidebar active={tab} onChange={setTab} />
       <div className="flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
-        <h1 className="font-display text-2xl font-bold text-white">{TITLES[tab]}</h1>
+        <h1 className="font-display text-2xl font-bold text-heading">{TITLES[tab]}</h1>
         <div className="mt-6">
           <DashboardContent tab={tab} />
         </div>

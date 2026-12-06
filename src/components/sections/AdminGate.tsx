@@ -50,7 +50,7 @@ export function AdminSignIn() {
 
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-2xl border border-white/5 bg-surface p-8 text-center">
+      <div className="w-full max-w-sm rounded-2xl border border-white/8 bg-surface p-8 text-center">
         <div className="flex justify-center">
           <Logo iconOnly />
         </div>
@@ -59,7 +59,7 @@ export function AdminSignIn() {
             <KeyRound className="h-6 w-6" />
           </div>
         </div>
-        <h1 className="mt-4 font-display text-xl font-bold text-white">Admin Access</h1>
+        <h1 className="mt-4 font-display text-xl font-bold text-heading">Admin Access</h1>
         <p className="mt-2 text-sm text-muted-light">Sign in with an admin account to continue.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4 text-left">
@@ -110,13 +110,13 @@ export function AdminSignIn() {
 export function AdminDenied({ email, onLogout }: { email: string; onLogout: () => void }) {
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-2xl border border-white/5 bg-surface p-8 text-center">
+      <div className="w-full max-w-sm rounded-2xl border border-white/8 bg-surface p-8 text-center">
         <div className="flex justify-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/10 text-red-400">
             <ShieldAlert className="h-6 w-6" />
           </div>
         </div>
-        <h1 className="mt-4 font-display text-xl font-bold text-white">Access Denied</h1>
+        <h1 className="mt-4 font-display text-xl font-bold text-heading">Access Denied</h1>
         <p className="mt-2 text-sm text-muted-light">
           <span className="text-white/80">{email}</span> doesn&apos;t have admin access on this account.
         </p>

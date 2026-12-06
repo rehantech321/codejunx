@@ -14,6 +14,27 @@ export function formatPrice(n: number): string {
   return `$${n}`;
 }
 
+/**
+ * True for sources the Next.js image optimizer must NOT touch.
+ *
+ * `next.config.mjs` hardens SVG handling with
+ * `contentSecurityPolicy: "... sandbox;"` and
+ * `contentDispositionType: "attachment"`. Browsers refuse to paint an SVG
+ * served with a `sandbox` CSP inside an `<img>`, so every `/avatars/*.svg` and
+ * `/projects/*.svg` routed through `/_next/image` came back 200 but rendered
+ * as nothing. Passing `unoptimized` for these serves the file straight from
+ * `/public` with its real `image/svg+xml` headers — and keeps the hardened
+ * optimizer config in place for remote/raster images.
+ *
+ * Also covers `data:` URIs (e.g. the generated initials avatar), which the
+ * optimizer cannot process at all.
+ */
+export function shouldBypassImageOptimizer(src: string | null | undefined): boolean {
+  if (!src) return false;
+  const value = src.trim().toLowerCase();
+  return value.startsWith("data:") || value.split("?")[0].endsWith(".svg");
+}
+
 // Self-contained fallback avatar (no external image service) for reviewers
 // who haven't uploaded/synced a profile photo — a teal circle with their
 // first initial, matching the brand palette used everywhere else.

@@ -44,7 +44,7 @@ function StatsGrid({ orders }: { orders: Order[] }) {
             <stat.icon className="h-4 w-4" />
           </div>
           <div>
-            <p className="font-display text-2xl font-bold text-white">{stat.value}</p>
+            <p className="num text-2xl font-semibold text-heading">{stat.value}</p>
             <p className="text-xs text-muted-light">{stat.label}</p>
           </div>
         </Card>
@@ -55,7 +55,7 @@ function StatsGrid({ orders }: { orders: Order[] }) {
 
 function OrderRow({ order }: { order: Order }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 py-4 last:border-0">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 py-4 last:border-0">
       <div>
         {order.itemSlug ? (
           <Link href={`/projects/${order.itemSlug}`} className="font-medium text-white hover:text-teal">
@@ -106,7 +106,7 @@ export function DashboardContent({ tab }: { tab: DashboardTab }) {
       <div className="space-y-8">
         <StatsGrid orders={orders} />
         <Card hoverGlow={false}>
-          <h3 className="font-display text-lg font-semibold text-white">Recent Activity</h3>
+          <h3 className="font-display text-lg font-semibold text-heading">Recent Activity</h3>
           <div className="mt-2">
             {orders.length === 0 ? (
               <EmptyState message="No activity yet — browse the catalog to get started." />
@@ -122,7 +122,7 @@ export function DashboardContent({ tab }: { tab: DashboardTab }) {
   if (tab === "downloads") {
     return (
       <Card hoverGlow={false}>
-        <h3 className="font-display text-lg font-semibold text-white">My Downloads</h3>
+        <h3 className="font-display text-lg font-semibold text-heading">My Downloads</h3>
         <div className="mt-2">
           {downloads.length === 0 ? (
             <EmptyState message="No downloads yet." />
@@ -137,7 +137,7 @@ export function DashboardContent({ tab }: { tab: DashboardTab }) {
   if (tab === "purchases") {
     return (
       <Card hoverGlow={false}>
-        <h3 className="font-display text-lg font-semibold text-white">My Purchases</h3>
+        <h3 className="font-display text-lg font-semibold text-heading">My Purchases</h3>
         <div className="mt-2">
           {purchases.length === 0 ? (
             <EmptyState message="No purchases yet." />
@@ -152,11 +152,11 @@ export function DashboardContent({ tab }: { tab: DashboardTab }) {
   if (tab === "requests") {
     return (
       <Card hoverGlow={false}>
-        <h3 className="font-display text-lg font-semibold text-white">Service Requests</h3>
+        <h3 className="font-display text-lg font-semibold text-heading">Service Requests</h3>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[420px] text-left text-sm">
             <thead>
-              <tr className="border-b border-white/5 text-xs uppercase tracking-wide text-muted">
+              <tr className="border-b border-white/8 text-xs uppercase tracking-wide text-muted">
                 <th className="pb-3 pr-4 font-medium">Service</th>
                 <th className="pb-3 pr-4 font-medium">Date</th>
                 <th className="pb-3 font-medium">Status</th>
@@ -171,7 +171,7 @@ export function DashboardContent({ tab }: { tab: DashboardTab }) {
                 </tr>
               ) : (
                 requests.map((r) => (
-                  <tr key={r.id} className="border-b border-white/5 last:border-0">
+                  <tr key={r.id} className="border-b border-white/8 last:border-0">
                     <td className="py-3 pr-4 text-white/85">{r.item}</td>
                     <td className="py-3 pr-4 text-muted-light">{r.date}</td>
                     <td className="py-3">
@@ -193,7 +193,7 @@ export function DashboardContent({ tab }: { tab: DashboardTab }) {
 
   return (
     <Card hoverGlow={false} className="max-w-lg">
-      <h3 className="font-display text-lg font-semibold text-white">Profile Settings</h3>
+      <h3 className="font-display text-lg font-semibold text-heading">Profile Settings</h3>
       <form
         className="mt-4 flex flex-col gap-4"
         onSubmit={async (e) => {

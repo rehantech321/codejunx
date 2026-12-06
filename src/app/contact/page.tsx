@@ -35,7 +35,7 @@ export default function ContactPage() {
 
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-5">
           <Reveal className="lg:col-span-3">
-            <div className="rounded-2xl border border-white/5 bg-surface p-6 sm:p-8">
+            <div className="rounded-2xl border border-white/8 bg-surface p-6 sm:p-8">
               <ContactForm />
             </div>
           </Reveal>
@@ -43,7 +43,7 @@ export default function ContactPage() {
           <Reveal delay={0.1} className="lg:col-span-2 space-y-4">
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="flex items-center gap-4 rounded-2xl border border-white/5 bg-surface p-5 transition-colors hover:border-teal/30"
+              className="flex items-center gap-4 rounded-2xl border border-white/8 bg-surface p-5 transition-colors hover:border-teal/30"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal/10 text-teal">
                 <Mail className="h-5 w-5" />
@@ -58,7 +58,7 @@ export default function ContactPage() {
               href={SOCIAL_LINKS.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 rounded-2xl border border-white/5 bg-surface p-5 transition-colors hover:border-teal/30"
+              className="flex items-center gap-4 rounded-2xl border border-white/8 bg-surface p-5 transition-colors hover:border-teal/30"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal/10 text-teal">
                 <SocialIcon name="whatsapp" className="h-5 w-5" />
@@ -69,7 +69,7 @@ export default function ContactPage() {
               </div>
             </a>
 
-            <div className="rounded-2xl border border-white/5 bg-surface p-5">
+            <div className="rounded-2xl border border-white/8 bg-surface p-5">
               <p className="text-sm font-medium text-white">Response time</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-light">
                 We typically respond within 24 hours on business days.

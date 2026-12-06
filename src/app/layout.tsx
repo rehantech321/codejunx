@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import Navbar from "@/components/layout/Navbar";
@@ -8,6 +9,34 @@ import { ChatWidget } from "@/components/shared/ChatWidget";
 import { StoreProvider } from "@/lib/store";
 import { AuthProvider } from "@/lib/auth-context";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
+
+/**
+ * Brand typography, self-hosted by `next/font` (files are emitted at build
+ * time and served from our own origin, so there is no render-blocking request
+ * to Google and no layout shift — each face ships with a size-adjusted
+ * fallback). Exposed as CSS variables that `tailwind.config.ts` maps to the
+ * `font-display` / `font-body` / `font-mono` utilities.
+ */
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  display: "swap",
+  variable: "--font-display",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-body",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  display: "swap",
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -51,8 +80,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-navy font-body text-white antialiased">
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetBrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-navy font-body text-[17px] leading-relaxed text-white antialiased">
         <AuthProvider>
           <StoreProvider>
             <Navbar />

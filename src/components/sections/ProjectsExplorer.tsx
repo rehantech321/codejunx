@@ -16,16 +16,18 @@ type PricingFilter = "all" | "free" | "paid";
 export function ProjectsExplorer({
   initialProjects = [],
   initialQuery = "",
+  initialCategory = "All",
 }: {
   initialProjects?: Project[];
   initialQuery?: string;
+  initialCategory?: (typeof PROJECT_CATEGORIES)[number];
 }) {
   const { projects: liveProjects, loadingProjects } = useStore();
   // Server-rendered data first (so crawlers/first paint see real content),
   // then hand off to the live Firestore listener once it has loaded.
   const projects = loadingProjects ? initialProjects : liveProjects;
   const [query, setQuery] = useState(initialQuery);
-  const [category, setCategory] = useState<(typeof PROJECT_CATEGORIES)[number]>("All");
+  const [category, setCategory] = useState<(typeof PROJECT_CATEGORIES)[number]>(initialCategory);
   const [pricing, setPricing] = useState<PricingFilter>("all");
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [loading, setLoading] = useState(false);

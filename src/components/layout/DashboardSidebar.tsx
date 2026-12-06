@@ -78,7 +78,7 @@ export function DashboardSidebar({
 
   return (
     <>
-      <div className="flex items-center justify-between border-b border-white/5 px-4 py-4 lg:hidden">
+      <div className="flex items-center justify-between border-b border-white/8 px-4 py-4 lg:hidden">
         <Logo iconOnly />
         <button
           onClick={() => setOpen(true)}
@@ -89,7 +89,7 @@ export function DashboardSidebar({
         </button>
       </div>
 
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-white/5 bg-navy-dark/40 p-5 lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-white/8 bg-navy-dark/40 p-5 lg:flex">
         <div className="mb-8">
           <Logo />
         </div>

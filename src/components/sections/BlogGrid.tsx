@@ -6,6 +6,7 @@ import { ArrowRight, Newspaper } from "lucide-react";
 import type { BlogPost } from "@/types";
 import { Reveal } from "@/components/shared/Reveal";
 import { useStore } from "@/lib/store";
+import { shouldBypassImageOptimizer } from "@/lib/utils";
 
 export function BlogGrid({ initialPosts = [] }: { initialPosts?: BlogPost[] }) {
   const { blogPosts: livePosts, loadingBlogPosts } = useStore();
@@ -24,7 +25,7 @@ export function BlogGrid({ initialPosts = [] }: { initialPosts?: BlogPost[] }) {
         <Reveal key={post.slug} delay={i * 0.08}>
           <Link
             href={`/blog/${post.slug}`}
-            className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/5 bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-teal/30 hover:shadow-teal-glow"
+            className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/8 bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-teal/40 hover:shadow-card-hover"
           >
             <div className="relative aspect-[2/1] w-full overflow-hidden bg-navy-dark">
               {post.thumbnail ? (
@@ -33,6 +34,7 @@ export function BlogGrid({ initialPosts = [] }: { initialPosts?: BlogPost[] }) {
                   alt={post.title}
                   fill
                   sizes="(max-width: 640px) 100vw, 50vw"
+                  unoptimized={shouldBypassImageOptimizer(post.thumbnail)}
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               ) : (
@@ -45,11 +47,11 @@ export function BlogGrid({ initialPosts = [] }: { initialPosts?: BlogPost[] }) {
               <span className="w-fit rounded-full border border-teal/30 bg-teal/5 px-3 py-1 text-xs font-medium text-teal">
                 {post.category}
               </span>
-              <h2 className="mt-4 font-display text-lg font-semibold text-white group-hover:text-teal">
+              <h2 className="mt-4 font-display text-lg font-semibold text-heading group-hover:text-teal">
                 {post.title}
               </h2>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-light">{post.excerpt}</p>
-              <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-4 text-xs text-muted">
+              <div className="mt-5 flex items-center justify-between border-t border-white/8 pt-4 text-xs text-muted">
                 <span>{post.readTime}</span>
                 <span className="flex items-center gap-1 text-teal">
                   Read more

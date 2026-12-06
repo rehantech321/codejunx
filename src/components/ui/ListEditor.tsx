@@ -53,7 +53,7 @@ export function ListEditor({
           {items.map((item, i) => (
             <li
               key={i}
-              className="flex items-center justify-between gap-2 rounded-lg border border-white/5 bg-surface px-3 py-2 text-sm text-white/80"
+              className="flex items-center justify-between gap-2 rounded-lg border border-white/8 bg-surface px-3 py-2 text-sm text-white/80"
             >
               <span className="flex-1">{item}</span>
               <button

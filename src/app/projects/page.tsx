@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ProjectsExplorer } from "@/components/sections/ProjectsExplorer";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { getServerProjects } from "@/lib/server-data";
-import { SITE_URL } from "@/lib/constants";
+import { PROJECT_CATEGORIES, SITE_URL } from "@/lib/constants";
 
 export const revalidate = 1800; // ISR: re-fetch the catalog at most every 30 min
 
@@ -22,9 +22,17 @@ export const metadata: Metadata = {
 export default async function ProjectsPage({
   searchParams,
 }: {
-  searchParams: { q?: string };
+  searchParams: { q?: string; category?: string };
 }) {
   const initialProjects = await getServerProjects();
+
+  // `?category=` powers the footer's "Popular categories" links. Validated
+  // against PROJECT_CATEGORIES so an arbitrary value can't break the filter.
+  const requested = searchParams.category;
+  const initialCategory =
+    requested && (PROJECT_CATEGORIES as readonly string[]).includes(requested)
+      ? (requested as (typeof PROJECT_CATEGORIES)[number])
+      : "All";
 
   return (
     <div className="grid-pattern relative">
@@ -38,7 +46,11 @@ export default async function ProjectsPage({
         />
 
         <div className="mt-10">
-          <ProjectsExplorer initialProjects={initialProjects} initialQuery={searchParams.q ?? ""} />
+          <ProjectsExplorer
+            initialProjects={initialProjects}
+            initialQuery={searchParams.q ?? ""}
+            initialCategory={initialCategory}
+          />
         </div>
       </div>
     </div>

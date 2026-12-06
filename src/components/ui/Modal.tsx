@@ -62,7 +62,7 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
           >
             <div className="mb-6 flex items-center justify-between">
               {title && (
-                <h3 id="modal-title" className="font-display text-xl text-white">
+                <h3 id="modal-title" className="font-display text-xl text-heading">
                   {title}
                 </h3>
               )}

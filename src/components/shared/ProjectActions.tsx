@@ -324,14 +324,14 @@ export function ProjectActions({ project }: { project: Project }) {
             <SetupAssistanceStep onChoose={handleChooseSetup} submitting={submitting} />
           ) : (
             // Order was just created — waiting for the store to sync it back
-            <div className="flex flex-col items-center gap-3 rounded-xl border border-white/5 bg-navy-dark/40 p-6 text-center">
+            <div className="flex flex-col items-center gap-3 rounded-xl border border-white/8 bg-navy-dark/40 p-6 text-center">
               <Loader2 className="h-8 w-8 animate-spin text-teal" />
               <p className="text-xs text-muted-light">Preparing your setup options…</p>
             </div>
           ))}
 
         {viewStage === 3 && order?.setup && (
-          <div className="flex flex-col items-center gap-3 rounded-xl border border-white/5 bg-navy-dark/40 p-6 text-center">
+          <div className="flex flex-col items-center gap-3 rounded-xl border border-white/8 bg-navy-dark/40 p-6 text-center">
             {order.status === "completed" ? (
               <PartyPopper className="h-8 w-8 text-teal" />
             ) : order.status === "in_progress" ? (

@@ -3,27 +3,32 @@
 @tailwind utilities;
 
 :root {
-  --background: #252b3b;
-  --foreground: #ffffff;
+  --background: #0b1120;
+  --surface-section: #111a2e;
+  --surface-card: #16213a;
+  --foreground: #f8fafc;
+  /* Clearance for the sticky 4rem header when jumping to an anchor. */
+  --header-offset: 5.5rem;
 }
 
 * {
-  scrollbar-color: #2ee6d6 #252b3b;
+  scrollbar-color: #2ee6d6 #0b1120;
 }
 
 html {
   scroll-behavior: smooth;
+  /* Applies to every anchor target, not just <section>. */
+  scroll-padding-top: var(--header-offset);
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: system-ui, sans-serif;
 }
 
 ::selection {
   background: rgba(46, 230, 214, 0.3);
-  color: #ffffff;
+  color: #f8fafc;
 }
 
 @layer base {
@@ -31,7 +36,14 @@ body {
   h2,
   h3,
   h4 {
-    @apply font-display uppercase tracking-wide;
+    @apply font-display uppercase tracking-wide text-heading;
+  }
+
+  /* The sticky header is 4rem tall, so an un-offset anchor jump clips the
+     top of the target section. */
+  section[id],
+  [id][data-anchor] {
+    scroll-margin-top: var(--header-offset);
   }
 
   a:focus-visible,
@@ -61,13 +73,28 @@ body {
   }
 
   .glass {
-    background: rgba(37, 43, 59, 0.65);
+    background: rgba(11, 17, 32, 0.75);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
 
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-teal via-teal-light to-white;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-teal via-teal-light to-teal;
+  }
+
+  /* Card shell shared by project/service/testimonial cards: #16213A on a
+     white/8 border, lifting with a teal edge-glow on hover. */
+  .card-surface {
+    @apply rounded-2xl border border-white/8 bg-surface transition-all duration-300;
+  }
+
+  .card-surface-hover {
+    @apply hover:-translate-y-1 hover:border-teal/40 hover:shadow-card-hover;
+  }
+
+  /* Mono accents: prices, tech tags, badges, stats. */
+  .num {
+    @apply font-mono font-medium tabular-nums;
   }
 }
 

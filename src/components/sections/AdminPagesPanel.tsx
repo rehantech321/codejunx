@@ -18,7 +18,7 @@ export function AdminPagesPanel() {
   if (editing) {
     return (
       <Card hoverGlow={false}>
-        <h3 className="font-display text-lg font-semibold text-white">
+        <h3 className="font-display text-lg font-semibold text-heading">
           {editing === "new" ? "Add New Page" : `Edit — ${editing.title}`}
         </h3>
         <div className="mt-6">

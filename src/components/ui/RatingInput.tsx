@@ -34,7 +34,7 @@ export function RatingInput({
             onMouseLeave={() => setHovered(0)}
             className="p-0.5 transition-transform hover:scale-110"
           >
-            <Star className={cn(iconSize, filled ? "fill-teal text-teal" : "fill-transparent text-muted")} />
+            <Star className={cn(iconSize, filled ? "fill-gold text-gold" : "fill-transparent text-muted")} />
           </button>
         );
       })}

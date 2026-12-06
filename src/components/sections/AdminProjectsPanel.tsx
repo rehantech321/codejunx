@@ -20,7 +20,7 @@ export function AdminProjectsPanel() {
   if (editing) {
     return (
       <Card hoverGlow={false}>
-        <h3 className="font-display text-lg font-semibold text-white">
+        <h3 className="font-display text-lg font-semibold text-heading">
           {editing === "new" ? "Add New Project" : `Edit — ${editing.title}`}
         </h3>
         <div className="mt-6">
@@ -43,7 +43,7 @@ export function AdminProjectsPanel() {
       <div className="space-y-3">
         {projects.map((project) => (
           <Card key={project.slug} hoverGlow={false} className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-lg border border-white/5">
+            <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-lg border border-white/8">
               <Image src={project.thumbnail} alt="" fill unoptimized className="object-cover" />
             </div>
             <div className="flex-1">

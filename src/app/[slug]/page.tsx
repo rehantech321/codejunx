@@ -33,7 +33,7 @@ export default async function CustomPageRoute({ params }: { params: { slug: stri
   return (
     <div className="grid-pattern relative">
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-        <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">{page.title}</h1>
+        <h1 className="font-display text-3xl font-bold text-heading sm:text-4xl">{page.title}</h1>
         <div
           className="prose prose-invert prose-sm sm:prose-base mt-10 max-w-none [&_img]:rounded-xl"
           dangerouslySetInnerHTML={{ __html: page.content }}

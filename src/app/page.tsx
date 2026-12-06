@@ -26,11 +26,31 @@ export const metadata: Metadata = {
 export default async function Home() {
   const [projects, services] = await Promise.all([getServerProjects(), getServerServices()]);
 
+  // The hero mockup reuses a real catalog thumbnail (preferring a
+  // dashboard-style project) rather than a stock screenshot. Falls back to the
+  // CSS mockup in <Hero> when the catalog has no usable thumbnail.
+  const showcaseProject =
+    projects.find((p) => p.featured && /dashboard|admin|panel/i.test(p.title) && p.thumbnail) ??
+    projects.find((p) => p.featured && p.thumbnail) ??
+    projects.find((p) => p.thumbnail);
+
   return (
     <>
       <OrganizationJsonLd />
       <WebSiteJsonLd />
-      <Hero />
+      <Hero
+        projectCount={projects.length}
+        serviceCount={services.length}
+        showcase={
+          showcaseProject
+            ? {
+                title: showcaseProject.title,
+                thumbnail: showcaseProject.thumbnail,
+                slug: showcaseProject.slug,
+              }
+            : null
+        }
+      />
       <TechMarquee />
       <FeaturedProjects initialProjects={projects} />
       <ServicesPreview initialServices={services} />

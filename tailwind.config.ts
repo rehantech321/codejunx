@@ -10,37 +10,51 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Page + section surfaces, darkest to lightest.
         navy: {
-          DEFAULT: "#252B3B",
-          light: "#2E3547",
-          dark: "#1B202C",
+          DEFAULT: "#0B1120", // page background
+          light: "#111A2E", // section surface
+          dark: "#070D18", // footer / inset wells
         },
+        // Card background (paired with a white/8 border).
         surface: {
-          DEFAULT: "#2E3547",
-          light: "#3A4258",
+          DEFAULT: "#16213A",
+          light: "#1E2C4A",
         },
+        // Primary accent — headline highlight + primary buttons.
         teal: {
           DEFAULT: "#2EE6D6",
-          dark: "#20B5A8",
-          light: "#6FF0E4",
+          dark: "#20B5A8", // hover
+          light: "#6FF0E4", // gradient end
         },
+        // Secondary accent — prices, premium badges and star ratings ONLY.
+        gold: {
+          DEFAULT: "#FFB224",
+          light: "#FFC85C",
+          dark: "#D98F11",
+        },
+        // Body copy. `muted-light` is the minimum-contrast body tone on navy.
         muted: {
-          DEFAULT: "#5C6470",
-          light: "#8B93A0",
+          DEFAULT: "#8B95A5",
+          light: "#A7B0BE",
         },
+        // Headings.
+        heading: "#F8FAFC",
       },
       fontFamily: {
-        display: ["system-ui", "sans-serif"],
-        body: ["system-ui", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        body: ["var(--font-body)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       backgroundImage: {
         "grid-glow":
-          "radial-gradient(circle at 50% 0%, rgba(46,230,214,0.12) 0%, rgba(37,43,59,0) 60%)",
+          "radial-gradient(circle at 50% 0%, rgba(46,230,214,0.12) 0%, rgba(11,17,32,0) 60%)",
         "teal-gradient": "linear-gradient(135deg, #2EE6D6 0%, #20B5A8 100%)",
       },
       boxShadow: {
         "teal-glow": "0 0 25px rgba(46,230,214,0.25)",
         "teal-glow-lg": "0 0 45px rgba(46,230,214,0.35)",
+        "card-hover": "0 18px 40px -18px rgba(0,0,0,0.65), 0 0 0 1px rgba(46,230,214,0.35)",
       },
       keyframes: {
         marquee: {
@@ -73,15 +87,15 @@ const config: Config = {
       typography: {
         invert: {
           css: {
-            "--tw-prose-body": "#8B93A0",
-            "--tw-prose-headings": "#FFFFFF",
+            "--tw-prose-body": "#A7B0BE",
+            "--tw-prose-headings": "#F8FAFC",
             "--tw-prose-links": "#2EE6D6",
-            "--tw-prose-bold": "#FFFFFF",
+            "--tw-prose-bold": "#F8FAFC",
             "--tw-prose-bullets": "#2EE6D6",
-            "--tw-prose-quotes": "#FFFFFF",
+            "--tw-prose-quotes": "#F8FAFC",
             "--tw-prose-quote-borders": "#2EE6D6",
             "--tw-prose-code": "#2EE6D6",
-            "--tw-prose-pre-bg": "#1B202C",
+            "--tw-prose-pre-bg": "#070D18",
             "--tw-prose-hr": "rgba(255,255,255,0.1)",
             "--tw-prose-th-borders": "rgba(255,255,255,0.1)",
             "--tw-prose-td-borders": "rgba(255,255,255,0.05)",
