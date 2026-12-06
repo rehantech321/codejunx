@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { ProjectCard } from "@/components/shared/ProjectCard";
 import { LinkButton } from "@/components/ui/Button";
 import { BlogPostingJsonLd, BreadcrumbJsonLd } from "@/components/shared/JsonLd";
-import { getServerBlogPosts, getServerProjects, getServerServices } from "@/lib/server-data";
+import { BlogSidebar } from "@/components/sections/BlogSidebar";
+import { withHeadingAnchors } from "@/lib/blog-content";
+import {
+  getServerBlogAliases,
+  getServerBlogPosts,
+  getServerProjects,
+  getServerServices,
+} from "@/lib/server-data";
 import { SITE_URL } from "@/lib/constants";
 import { shouldBypassImageOptimizer } from "@/lib/utils";
 
@@ -50,7 +57,15 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 export default async function BlogPostPage({ params }: { params: { slug: string } }) {
   const posts = await getServerBlogPosts();
   const post = posts.find((p) => p.slug === params.slug);
-  if (!post) notFound();
+
+  if (!post) {
+    // The slug may be a duplicate that `dedupeBlogPosts` collapsed away. Send
+    // those (possibly already-indexed) URLs to the surviving post with a 308
+    // rather than serving a 404.
+    const canonical = (await getServerBlogAliases())[params.slug];
+    if (canonical) permanentRedirect(`/blog/${canonical}`);
+    notFound();
+  }
 
   const [allProjects, allServices] = await Promise.all([getServerProjects(), getServerServices()]);
   const relatedProjects = post.relatedProjectCategory
@@ -58,9 +73,22 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
     : [];
   const relatedServices = allServices.filter((s) => post.relatedServiceSlugs?.includes(s.slug));
 
+  // Anchor the post's own headings so the sidebar's table of contents can
+  // link into them.
+  const { html: contentHtml, headings } = withHeadingAnchors(post.content);
+
+  // Sidebar reading list: same category first, topped up with the most
+  // recent posts so it is never short.
+  const others = posts.filter((p) => p.slug !== post.slug);
+  const relatedPosts = [
+    ...others.filter((p) => p.category === post.category),
+    ...others.filter((p) => p.category !== post.category),
+  ].slice(0, 4);
+
   return (
     <div className="grid-pattern relative">
-      <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14 lg:px-8">
+        <article className="min-w-0">
         <nav className="mb-6 text-sm text-muted-light" aria-label="Breadcrumb">
           <Link href="/blog" className="hover:text-teal">
             Blog
@@ -94,8 +122,8 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         )}
 
         <div
-          className="prose prose-invert prose-sm sm:prose-base mt-10 max-w-none [&_img]:rounded-xl"
-          dangerouslySetInnerHTML={{ __html: post.content }}
+          className="prose prose-invert prose-sm sm:prose-base mt-10 max-w-none [&_img]:rounded-xl [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24"
+          dangerouslySetInnerHTML={{ __html: contentHtml }}
         />
 
         {relatedServices.length > 0 && (
@@ -123,6 +151,9 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
             </div>
           </div>
         )}
+        </article>
+
+        <BlogSidebar headings={headings} related={relatedPosts} />
       </div>
 
       <BlogPostingJsonLd

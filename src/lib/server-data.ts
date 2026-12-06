@@ -2,6 +2,7 @@ import "server-only";
 import { collection, doc, getDoc, getDocs, orderBy, query, where } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import type { BlogPost, CustomPage, Project, Service, TeamMember } from "@/types";
+import { dedupeBlogPosts } from "@/lib/blog-content";
 
 /**
  * Server-side (SSR/SSG/ISR) one-time reads of the public catalog, so search
@@ -73,14 +74,35 @@ export async function getServerProject(slug: string): Promise<Project | null> {
   }
 }
 
+async function readPublishedBlogPosts(): Promise<BlogPost[]> {
+  const q = query(collection(db, "blogPosts"), where("status", "==", "published"), orderBy("publishedAt", "desc"));
+  const snap = await getDocs(q);
+  return snap.docs.map((d) => ({ ...(d.data() as Omit<BlogPost, "slug">), slug: d.id }));
+}
+
+/**
+ * Published posts with same-article duplicates collapsed, so the blog index,
+ * the sitemap and `generateStaticParams` each list an article exactly once.
+ */
 export async function getServerBlogPosts(): Promise<BlogPost[]> {
   try {
-    const q = query(collection(db, "blogPosts"), where("status", "==", "published"), orderBy("publishedAt", "desc"));
-    const snap = await getDocs(q);
-    return snap.docs.map((d) => ({ ...(d.data() as Omit<BlogPost, "slug">), slug: d.id }));
+    return dedupeBlogPosts(await readPublishedBlogPosts()).posts;
   } catch (err) {
     console.error("getServerBlogPosts failed:", err);
     return [];
+  }
+}
+
+/**
+ * Maps a duplicate post's slug to the canonical slug that replaced it, so an
+ * already-indexed duplicate URL can be redirected instead of 404ing.
+ */
+export async function getServerBlogAliases(): Promise<Record<string, string>> {
+  try {
+    return dedupeBlogPosts(await readPublishedBlogPosts()).aliases;
+  } catch (err) {
+    console.error("getServerBlogAliases failed:", err);
+    return {};
   }
 }
 

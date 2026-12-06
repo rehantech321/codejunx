@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "seed": "tsx scripts/seed-firestore.ts",
+    "seed:services": "tsx scripts/seed-services.ts",
+    "dedupe-blog": "tsx scripts/dedupe-blog-posts.ts",
     "migrate-blog": "tsx scripts/migrate-blog-posts.ts"
   },
   "dependencies": {

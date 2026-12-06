@@ -126,10 +126,16 @@ export default function Footer() {
           <p className="text-xs text-muted">
             &copy; {new Date().getFullYear()} CodeJunx. All rights reserved.
           </p>
-          <div className="flex items-center gap-5">
-            <Link href="/privacy" className="text-xs text-muted transition-colors hover:text-teal">
-              Privacy Policy
-            </Link>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            {FOOTER_LINKS.legal.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-xs text-muted transition-colors hover:text-teal"
+              >
+                {link.label}
+              </Link>
+            ))}
             <p className="text-xs text-muted">Built for developers who ship.</p>
           </div>
         </div>

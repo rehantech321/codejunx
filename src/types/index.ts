@@ -98,6 +98,12 @@ export interface Stat {
   label: string;
   value: number;
   suffix?: string;
+  /**
+   * Decimal places to display. Stats with decimals (e.g. an average rating)
+   * are rendered statically rather than counted up, since the count-up
+   * animation works on whole numbers.
+   */
+  decimals?: number;
 }
 
 export type OrderType = "purchase" | "service_request" | "download" | "account_deletion";

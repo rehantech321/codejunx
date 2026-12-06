@@ -54,7 +54,7 @@ export default async function Home() {
       <TechMarquee />
       <FeaturedProjects initialProjects={projects} />
       <ServicesPreview initialServices={services} />
-      <StatsBar />
+      <StatsBar projects={projects} />
       <TestimonialsCarousel />
       <FinalCTA />
     </>

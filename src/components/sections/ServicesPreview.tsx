@@ -34,7 +34,9 @@ export function ServicesPreview({ initialServices = [] }: { initialServices?: Se
           return (
             <Reveal key={service.slug} delay={i * 0.1} className="h-full">
               <Link
-                href="/services"
+                // Straight to the contact form: "Get a quote" should start a
+                // conversation, not bounce the visitor to another index page.
+                href="/contact"
                 className="group flex h-full flex-col rounded-2xl border border-white/8 bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40 hover:shadow-card-hover"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal/10 text-teal transition-colors group-hover:bg-teal/20">

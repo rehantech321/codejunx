@@ -23,7 +23,9 @@ export default async function BlogIndexPage() {
 
   return (
     <div className="grid-pattern relative">
-      <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
+      {/* Widened from max-w-5xl so the listing can run four cards per row
+          on desktop without squeezing them. */}
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeading
           as="h1"
           eyebrow="Resources"

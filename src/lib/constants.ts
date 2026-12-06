@@ -17,6 +17,7 @@ export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "Services", href: "/services" },
+  { label: "About", href: "/about" },
   { label: "Team", href: "/team" },
   { label: "Contact", href: "/contact" },
 ];
@@ -28,10 +29,16 @@ export const FOOTER_LINKS = {
     { label: "Dashboard", href: "/dashboard" },
   ],
   company: [
+    { label: "About Us", href: "/about" },
     { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
     { label: "Sign In", href: "/login" },
     { label: "Create Account", href: "/signup" },
+  ],
+  // Rendered in the footer's bottom bar next to the copyright line.
+  legal: [
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Service", href: "/terms" },
   ],
 };
 

@@ -328,70 +328,84 @@ export const projects: Project[] = [
   },
 ];
 
+/**
+ * The canonical service catalogue.
+ *
+ * Services are admin-managed in Firestore (collection `services`); this array
+ * is the seed/source of truth for them. After editing it, push the changes
+ * live with:
+ *
+ *   ADMIN_EMAIL=you@example.com ADMIN_PASSWORD=... npm run seed:services
+ *
+ * `slug` is the Firestore document id — keep existing slugs stable so live
+ * entries are updated in place rather than duplicated.
+ */
 export const services: Service[] = [
   {
-    slug: "website-development",
-    title: "Website Development",
+    slug: "custom-web-app-development",
+    title: "Custom Web App Development",
     description:
-      "Custom, high-performance websites built with the MERN stack or Next.js — from marketing sites to full web apps.",
+      "Full-stack web applications built with Next.js or the MERN stack — from dashboards and portals to complete SaaS products.",
     icon: "Code2",
     deliverables: [
       "Responsive UI across all devices",
-      "SEO-optimized structure",
-      "CMS or admin panel (optional)",
-      "Deployment & handover",
+      "Database design and admin panel",
+      "SEO-optimized, production-ready build",
+      "Deployment and full source handover",
     ],
   },
   {
-    slug: "flutter-app-development",
-    title: "Flutter App Development",
+    slug: "mobile-app-development",
+    title: "Mobile App Development",
     description:
-      "Cross-platform mobile apps for iOS & Android from a single Flutter codebase, with polished UI and native performance.",
+      "Cross-platform iOS and Android apps from a single Flutter or React Native codebase, with polished UI and native performance.",
     icon: "Smartphone",
     deliverables: [
-      "Single codebase for iOS & Android",
-      "App store submission support",
-      "API/backend integration",
+      "One codebase for iOS and Android",
+      "Backend and API integration",
       "Push notifications setup",
+      "App store submission support",
     ],
   },
   {
-    slug: "website-deployment",
+    slug: "api-development-integration",
+    title: "API Development & Integration",
+    description:
+      "REST APIs built from scratch, plus integration of payments, auth, maps, messaging and any third-party service your product depends on.",
+    icon: "ServerCog",
+    deliverables: [
+      "REST API design and implementation",
+      "Authentication and role-based access",
+      "Third-party and payment integrations",
+      "API documentation",
+    ],
+  },
+  {
+    // Existing Firestore document — keep this slug so the live entry is
+    // updated in place instead of a duplicate being created alongside it.
+    slug: "website-deploy-on-vercel",
     title: "Website Deployment",
     description:
-      "Get your project live on Vercel, Netlify, or Hostinger with proper domains, SSL, environment configs, and CI/CD.",
+      "Get your project live on Vercel, Netlify or Hostinger with your own domain, SSL, environment variables and CI/CD configured.",
     icon: "Rocket",
     deliverables: [
-      "Domain & DNS configuration",
-      "SSL & environment setup",
-      "CI/CD pipeline",
-      "Performance & security checks",
+      "Domain and DNS configuration",
+      "SSL and environment setup",
+      "CI/CD pipeline from your repository",
+      "Post-launch checks",
     ],
   },
   {
-    slug: "custom-ui-ux-design",
-    title: "Custom UI/UX Design",
+    slug: "maintenance-support",
+    title: "Maintenance & Support",
     description:
-      "Modern, conversion-focused interface design in Figma — wireframes to high-fidelity prototypes ready for development.",
-    icon: "PenTool",
-    deliverables: [
-      "Wireframes & user flows",
-      "High-fidelity Figma prototypes",
-      "Design system & component library",
-      "Developer handoff specs",
-    ],
-  },
-  {
-    slug: "bug-fixing-optimization",
-    title: "Bug Fixing & Optimization",
-    description:
-      "Squash bugs and speed up your existing codebase — performance audits, refactors, and Lighthouse score improvements.",
+      "Ongoing care for a live product — bug fixes, dependency and security updates, performance tuning and small feature work.",
     icon: "Wrench",
     deliverables: [
-      "Full bug triage & fixes",
-      "Performance profiling",
-      "Code refactor recommendations",
-      "Before/after performance report",
+      "Bug triage and fixes",
+      "Dependency and security updates",
+      "Performance profiling and tuning",
+      "Priority support channel",
     ],
   },
 ];
