@@ -60,7 +60,7 @@ export function AdminSignIn() {
           </div>
         </div>
         <h1 className="mt-4 font-display text-xl font-bold text-heading">Admin Access</h1>
-        <p className="mt-2 text-sm text-muted-light">Sign in with an admin account to continue.</p>
+        <p className="mt-2 text-sm text-muted-light">Sign in with an admin account to continue</p>
 
         <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4 text-left">
           <Input
