@@ -84,6 +84,17 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetBrainsMono.variable}`}
     >
+      <head>
+        {/* Google AdSense. Rendered as a plain tag in the server HTML (rather
+            than via next/script) because the ad loader must be present in the
+            initial <head> for crawling and verification. `async` keeps it off
+            the critical path. */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3825293464201702"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-screen bg-navy font-body text-[17px] leading-relaxed text-white antialiased">
         <AuthProvider>
           <StoreProvider>
