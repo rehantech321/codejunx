@@ -15,7 +15,12 @@ export function ServiceCard({
   const Icon = getServiceIcon(service.icon, service.slug);
 
   return (
-    <div className="group flex h-full flex-col rounded-2xl border border-white/8 bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40 hover:shadow-card-hover">
+    // id + scroll-mt: site search has no per-service route, so its results
+    // deep-link to /services#<slug> and must clear the sticky header.
+    <div
+      id={service.slug}
+      className="group flex h-full scroll-mt-28 flex-col rounded-2xl border border-white/8 bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40 hover:shadow-card-hover"
+    >
       <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal/10 text-teal transition-colors group-hover:bg-teal/20">
         <Icon className="h-6 w-6" />
       </div>
