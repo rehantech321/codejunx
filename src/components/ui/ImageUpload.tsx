@@ -5,6 +5,30 @@ import Image from "next/image";
 import { toast } from "sonner";
 import { ImagePlus, Loader2, X } from "lucide-react";
 import { uploadImage } from "@/lib/storage";
+import { formatBytes, type EncodeResult } from "@/lib/image-encode";
+
+/**
+ * Tells the admin what happened to the file they picked: converted and how
+ * much smaller, or left alone and why (SVG, animated GIF, a browser that
+ * can't encode WebP).
+ */
+function reportEncoding(result: EncodeResult) {
+  if (!result.converted) {
+    toast.info(`Uploaded original — ${result.reason ?? "not converted"}`);
+    return;
+  }
+  const saved = result.originalBytes - result.bytes;
+  const percent = result.originalBytes > 0 ? Math.round((saved / result.originalBytes) * 100) : 0;
+  toast.success(
+    `Converted to WebP — ${formatBytes(result.originalBytes)} → ${formatBytes(result.bytes)}` +
+      (percent > 0 ? ` (${percent}% smaller)` : ""),
+    {
+      description: result.resized
+        ? `Resized to ${result.width}×${result.height}`
+        : undefined,
+    }
+  );
+}
 
 export function ImageUploadSingle({
   label,
@@ -45,7 +69,7 @@ export function ImageUploadSingle({
               if (!file) return;
               setUploading(true);
               try {
-                onChange(await uploadImage(file, folder));
+                onChange(await uploadImage(file, folder, reportEncoding));
               } catch (err) {
                 console.error("Image upload failed:", err);
                 const code = (err as { code?: string })?.code;
@@ -112,7 +136,7 @@ export function ImageUploadMulti({
                 if (!file) return;
                 setUploading(true);
                 try {
-                  onChange([...values, await uploadImage(file, folder)]);
+                  onChange([...values, await uploadImage(file, folder, reportEncoding)]);
                 } catch (err) {
                   console.error("Image upload failed:", err);
                   const code = (err as { code?: string })?.code;

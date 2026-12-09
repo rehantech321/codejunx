@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { uploadImage } from "@/lib/storage";
+import { formatBytes } from "@/lib/image-encode";
 
 function ToolbarButton({
   onClick,
@@ -103,7 +104,13 @@ export function RichTextEditor({
       const file = input.files?.[0];
       if (!file) return;
       try {
-        const url = await uploadImage(file, "blog");
+        const url = await uploadImage(file, "blog", (result) => {
+          if (result.converted) {
+            toast.success(
+              `Converted to WebP — ${formatBytes(result.originalBytes)} → ${formatBytes(result.bytes)}`
+            );
+          }
+        });
         editor.chain().focus().setImage({ src: url }).run();
       } catch {
         toast.error("Image upload failed", { description: "Please try again." });
