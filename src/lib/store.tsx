@@ -375,7 +375,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     async (input: NewBlogPostInput): Promise<BlogPost> => {
       const existingSlugs = new Set(blogPosts.map((p) => p.slug));
       const slug = input.slug ? uniqueSlug(input.slug, existingSlugs) : uniqueSlug(input.title, existingSlugs);
-      const post: BlogPost = { ...input, slug };
+      // createdAt orders posts that share a publishedAt date (which is
+      // date-only) — see sortBlogPostsByDate.
+      const post: BlogPost = { ...input, slug, createdAt: input.createdAt ?? Date.now() };
       await setDoc(doc(db, "blogPosts", slug), stripUndefinedDeep(omitSlug(post)));
       return post;
     },
@@ -390,10 +392,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
       const existingSlugs = new Set(blogPosts.map((p) => p.slug));
       const batch = writeBatch(db);
+      // One timestamp for the whole import: posts within a batch have no
+      // meaningful order between them (they fall back to title), but a later
+      // import still sorts above an earlier one for the same publishedAt date.
+      const importedAt = Date.now();
       const posts = inputs.map((input) => {
         const slug = uniqueSlug(input.slug || input.title, existingSlugs);
         existingSlugs.add(slug);
-        const post: BlogPost = { ...input, slug };
+        const post: BlogPost = { ...input, slug, createdAt: input.createdAt ?? importedAt };
         batch.set(doc(db, "blogPosts", slug), stripUndefinedDeep(omitSlug(post)));
         return post;
       });

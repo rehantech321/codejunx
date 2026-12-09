@@ -1,6 +1,33 @@
 import type { BlogPost } from "@/types";
 
 /**
+ * Orders posts newest first.
+ *
+ * `publishedAt` is a date only (`YYYY-MM-DD`, enforced by the JSON importer),
+ * so it cannot separate posts published on the same day — and bulk imports
+ * give whole batches the same date. `createdAt` is a millisecond timestamp
+ * written when a post is created, and breaks those ties by actual time.
+ * Posts imported before `createdAt` existed simply fall through to the title,
+ * which at least keeps their order stable rather than arbitrary.
+ *
+ * The SAME comparator has to run on the server read and on the live client
+ * list. Firestore's `orderBy("publishedAt")` resolves same-day ties by
+ * document id, so without this the hydrated list would visibly reshuffle
+ * same-day posts a moment after the page loads.
+ */
+export function sortBlogPostsByDate(posts: BlogPost[]): BlogPost[] {
+  return [...posts].sort((a, b) => {
+    const dateDiff = (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "");
+    if (dateDiff !== 0) return dateDiff;
+
+    const createdDiff = (b.createdAt ?? 0) - (a.createdAt ?? 0);
+    if (createdDiff !== 0) return createdDiff;
+
+    return (a.title ?? "").localeCompare(b.title ?? "");
+  });
+}
+
+/**
  * Collapses blog posts that are the same article published twice.
  *
  * The CMS has historically produced duplicates — e.g.

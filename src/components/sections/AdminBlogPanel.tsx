@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { AdminBlogForm } from "./AdminBlogForm";
 import { useStore, type NewBlogPostInput } from "@/lib/store";
+import { sortBlogPostsByDate } from "@/lib/blog-content";
 import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 10;
@@ -168,9 +169,9 @@ export function AdminBlogPanel() {
   const [page, setPage] = useState(1);
   const fileInput = useRef<HTMLInputElement>(null);
 
-  const filteredPosts = blogPosts
-    .filter((post) => post.status === statusFilter)
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  // Same comparator as the public listing, so the admin sees posts in the
+  // order visitors do — and so a post with no publishedAt can't throw here.
+  const filteredPosts = sortBlogPostsByDate(blogPosts.filter((post) => post.status === statusFilter));
   const totalPages = Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE));
   // Clamp so deleting the last post on the final page doesn't strand the
   // admin on an empty page.

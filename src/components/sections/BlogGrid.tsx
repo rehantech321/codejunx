@@ -8,7 +8,7 @@ import type { BlogPost } from "@/types";
 import { Reveal } from "@/components/shared/Reveal";
 import { Button } from "@/components/ui/Button";
 import { useStore } from "@/lib/store";
-import { dedupeBlogPosts } from "@/lib/blog-content";
+import { dedupeBlogPosts, sortBlogPostsByDate } from "@/lib/blog-content";
 import { shouldBypassImageOptimizer } from "@/lib/utils";
 
 /** Posts shown per "page" — 20 up front, then 20 more per click. */
@@ -21,9 +21,15 @@ export function BlogGrid({ initialPosts = [] }: { initialPosts?: BlogPost[] }) {
   // posts, regardless of who's currently signed in.
   // Dedupe here rather than in the store: the admin panel shares that
   // listener and must keep seeing both copies so a duplicate can be deleted.
-  const posts = dedupeBlogPosts(
-    (loadingBlogPosts ? initialPosts : livePosts).filter((p) => p.status === "published")
-  ).posts;
+  // Newest first. The store's listener has no orderBy — Firestore hands back
+  // documents in id (slug) order — so without this the grid silently
+  // reshuffled into alphabetical order the moment the live snapshot replaced
+  // the server-rendered list.
+  const posts = sortBlogPostsByDate(
+    dedupeBlogPosts(
+      (loadingBlogPosts ? initialPosts : livePosts).filter((p) => p.status === "published")
+    ).posts
+  );
 
   const [visible, setVisible] = useState(PAGE_SIZE);
   const shown = posts.slice(0, visible);

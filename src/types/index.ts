@@ -171,7 +171,14 @@ export interface BlogPost {
   excerpt: string;
   category: string;
   targetKeyword: string;
+  /** Publication date, `YYYY-MM-DD`. Date only — it carries no time of day. */
   publishedAt: string;
+  /**
+   * Creation time in epoch milliseconds, used to order posts that share a
+   * `publishedAt` date. Optional: posts created before this field existed
+   * don't have it.
+   */
+  createdAt?: number;
   readTime: string;
   content: string;
   status: BlogStatus;

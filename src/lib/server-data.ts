@@ -2,7 +2,7 @@ import "server-only";
 import { collection, doc, getDoc, getDocs, orderBy, query, where } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import type { BlogPost, CustomPage, Project, Service, TeamMember } from "@/types";
-import { dedupeBlogPosts } from "@/lib/blog-content";
+import { dedupeBlogPosts, sortBlogPostsByDate } from "@/lib/blog-content";
 
 /**
  * Server-side (SSR/SSG/ISR) one-time reads of the public catalog, so search
@@ -86,7 +86,11 @@ async function readPublishedBlogPosts(): Promise<BlogPost[]> {
  */
 export async function getServerBlogPosts(): Promise<BlogPost[]> {
   try {
-    return dedupeBlogPosts(await readPublishedBlogPosts()).posts;
+    // Re-sorted in JS even though the query is already ordered: Firestore
+    // breaks same-date ties by document id, and the client list breaks them
+    // by createdAt. Running the one comparator in both places keeps the
+    // server HTML and the hydrated list identical.
+    return sortBlogPostsByDate(dedupeBlogPosts(await readPublishedBlogPosts()).posts);
   } catch (err) {
     console.error("getServerBlogPosts failed:", err);
     return [];
