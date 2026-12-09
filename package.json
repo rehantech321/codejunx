@@ -10,7 +10,8 @@
     "seed": "tsx scripts/seed-firestore.ts",
     "seed:services": "tsx scripts/seed-services.ts",
     "dedupe-blog": "tsx scripts/dedupe-blog-posts.ts",
-    "migrate-blog": "tsx scripts/migrate-blog-posts.ts"
+    "migrate-blog": "tsx scripts/migrate-blog-posts.ts",
+    "fix-image-cache": "tsx scripts/fix-image-cache-headers.ts"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.20",
