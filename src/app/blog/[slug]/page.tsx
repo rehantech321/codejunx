@@ -17,7 +17,11 @@ import {
 import { SITE_URL } from "@/lib/constants";
 import { shouldBypassImageOptimizer } from "@/lib/utils";
 
-export const revalidate = 1800;
+// ISR: 24h, to stay inside Vercel's 200k/month ISR-write limit (267 blog
+// pages dominate that budget). Unlike the listings, this body has no live
+// client listener, so redeploy to publish an edit immediately.
+// See the ISR note in src/lib/server-data.ts.
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   const posts = await getServerBlogPosts();

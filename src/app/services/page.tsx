@@ -5,7 +5,9 @@ import { ServiceJsonLd } from "@/components/shared/JsonLd";
 import { getServerServices } from "@/lib/server-data";
 import { SITE_URL } from "@/lib/constants";
 
-export const revalidate = 1800;
+// ISR: 24h. Kept long deliberately to stay inside Vercel's 200k/month
+// ISR-write limit — see the ISR note in src/lib/server-data.ts.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "Next.js, MERN & Flutter Development Services | CodeJunx",

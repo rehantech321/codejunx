@@ -4,7 +4,9 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { getServerProjects } from "@/lib/server-data";
 import { PROJECT_CATEGORIES, SITE_URL } from "@/lib/constants";
 
-export const revalidate = 1800; // ISR: re-fetch the catalog at most every 30 min
+// ISR: 24h. Kept long deliberately to stay inside Vercel's 200k/month
+// ISR-write limit — see the ISR note in src/lib/server-data.ts.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "Buy Next.js, MERN & Flutter Source Code | CodeJunx",

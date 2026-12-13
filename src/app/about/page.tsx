@@ -19,7 +19,9 @@ import { getServerProjects, getServerServices } from "@/lib/server-data";
 import { getHeroStats } from "@/lib/site-stats";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/constants";
 
-export const revalidate = 1800;
+// ISR: 24h. Kept long deliberately to stay inside Vercel's 200k/month
+// ISR-write limit — see the ISR note in src/lib/server-data.ts.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "About CodeJunx — Source Code Marketplace & Dev Studio",

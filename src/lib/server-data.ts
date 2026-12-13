@@ -9,6 +9,30 @@ import { dedupeBlogPosts, sortBlogPostsByDate } from "@/lib/blog-content";
  * engines and social crawlers get fully-rendered HTML on first load. Client
  * components layer live `onSnapshot` updates on top of this initial data
  * (see `useStore()` + the `loadingProjects`/`loadingServices` flags).
+ *
+ * ── ISR window (why every page uses `revalidate = 86400`) ──────────────────
+ *
+ * Vercel's Hobby plan allows 200,000 ISR writes a month, and every single
+ * page regeneration is one write. This site prerenders ~275 routes (267 of
+ * them blog posts). On the 30-minute window used previously that worked out
+ * to 275 × 48 = 13,200 regenerations a day — about 396,000 a month, which is
+ * what blew the quota and stopped pages updating.
+ *
+ * A 24-hour window brings that to ~275 a day, roughly 8,000 a month.
+ *
+ * Going this long costs almost no freshness, because the prerendered HTML is
+ * only ever a first paint: every listing (projects, services, team, blog,
+ * featured, project detail) re-renders from live Firestore data in the
+ * browser as soon as the snapshot arrives. A visitor never sees day-old
+ * content — only crawlers and the first frame use the cached HTML.
+ *
+ * The one exception is `/blog/[slug]`, whose article body is server-rendered
+ * with no client listener. An edited post can therefore take up to a day to
+ * change for logged-out visitors; redeploy to publish an edit immediately.
+ *
+ * If you later need instant updates without a redeploy, the fix is on-demand
+ * revalidation (`revalidatePath()` from a route handler the admin calls after
+ * saving) — not a shorter window, which simply re-breaks the quota.
  */
 
 export async function getServerProjects(): Promise<Project[]> {
